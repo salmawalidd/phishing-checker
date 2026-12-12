@@ -1,0 +1,150 @@
+{
+ "feed_poll_gaps": {},
+ "run_interval_hours": null,
+ "runs_full": 1,
+ "last_run_at": "2026-12-12T02:21:13",
+ "updated": "2026-12-12",
+ "last_finished_utc": "2026-12-12T02:45:47+00:00",
+ "study_start": "2026-12-12",
+ "runs": 1,
+ "rules_version": "bw-3.6 (2026-12-12)",
+ "finds": 5,
+ "new_this_week": 5,
+ "priority": {
+  "Low": 2,
+  "Medium": 2,
+  "High": 1
+ },
+ "dns_status": {
+  "live": 2,
+  "no-dns": 2,
+  "parked": 1
+ },
+ "active_now": 2,
+ "listed": 0,
+ "became_live": 0,
+ "went_inactive": 0,
+ "match_types": {
+  "name": 4,
+  "typo": 1
+ },
+ "channels": {
+  "new_domain_list_only": 5,
+  "certificate_logs_only": 0,
+  "both": 0,
+  "unknown": 0,
+  "ct_latin_query": 0,
+  "ct_arabic_query": 0
+ },
+ "by_brand": [
+  {
+   "brand": "Aramex",
+   "sector": "Post & delivery",
+   "finds": 3,
+   "active": 1,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 2,
+   "Low": 1
+  },
+  {
+   "brand": "Etisalat / e&",
+   "sector": "Telecom",
+   "finds": 1,
+   "active": 1,
+   "Listed": 0,
+   "High": 1,
+   "Medium": 0,
+   "Low": 0
+  },
+  {
+   "brand": "InstaPay",
+   "sector": "Payments",
+   "finds": 1,
+   "active": 0,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 1
+  }
+ ],
+ "clusters": [],
+ "lead_time": {
+  "basis": "OpenPhish + Phishing.Database snapshots at every run; same brand; find name = entry host or its parent",
+  "unit": "hours",
+  "finds_later_listed": 0,
+  "found_before_listing": 0,
+  "same_run": 0,
+  "listed_before_we_found": 0,
+  "pre_existing": 0,
+  "uncertain_dates": 0,
+  "date_only": 0,
+  "uncertain_reasons": {},
+  "median_hours_all": null,
+  "median_hours_ahead": null,
+  "mean_hours_ahead": null,
+  "all_lead_hours": [],
+  "google": {
+   "listed_at_detection": 0,
+   "listed_later": 0,
+   "not_checked_at_detection": 0,
+   "median_hours_later": null
+  }
+ },
+ "coverage": {
+  "unit": "reference entry = host + brand",
+  "listed_fakes": 0,
+  "evaluable": 0,
+  "covered": 0,
+  "uncertain": 0,
+  "share": null,
+  "ci": null,
+  "exact_host_covered": 0,
+  "exact_host_evaluable": 0,
+  "exact_host_share": null,
+  "fake_domains": 0,
+  "fake_domains_covered": 0,
+  "fake_domains_share": null,
+  "fake_domains_ci": null,
+  "date_only_excluded": 0,
+  "already_in_other_baseline": 0,
+  "misses": {},
+  "by_feed": {},
+  "by_brand": {},
+  "by_channel": {}
+ },
+ "precision": {
+  "labelled": 0
+ },
+ "cluster_quality": {
+  "reviewed": 0
+ },
+ "health": [
+  {
+   "date": "2026-12-12",
+   "run_at": "2026-12-12T02:21:13",
+   "mode": "full",
+   "finished_utc": "2026-12-12T02:45:47+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "38",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "21",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "not needed",
+   "dns_errors": "0",
+   "notes": "certificate logs: 2 of 40 searches failed"
+  }
+ ],
+ "sources_last_run": {
+  "new-domain list": "full",
+  "certificate logs": "partial",
+  "certificate searches": "38/40",
+  "OpenPhish": "full",
+  "Phishing.Database": "full",
+  "Google Safe Browsing": "not needed"
+ }
+}

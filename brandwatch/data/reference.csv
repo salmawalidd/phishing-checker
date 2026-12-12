@@ -1,0 +1,262 @@
+host,domain,brand,feed,first_seen,first_seen_at,baseline,prev_ok,prev_ok_at,outage_before,uncertain_reason,poll_gap_hours,example_url
+aramex.qt-tracking-au.com,qt-tracking-au.com,Aramex,openphish,2026-12-12,2026-12-12T02:45:19,yes,,,,,,https://aramex.qt-tracking-au.com/
+aramex.qr-tracking-au.com,qr-tracking-au.com,Aramex,openphish,2026-12-12,2026-12-12T02:45:19,yes,,,,,,https://aramex.qr-tracking-au.com/
+aramex.dispatchqq.com,dispatchqq.com,Aramex,openphish,2026-12-12,2026-12-12T02:45:19,yes,,,,,,https://aramex.dispatchqq.com/
+aramexaeo3.temp.swtest.ru,swtest.ru,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://aramexaeo3.temp.swtest.ru/caixa-vbvf/caixa-vbvfinal/home/espera2.html
+arena.vodafoneplay.gg,vodafoneplay.gg,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://arena.vodafoneplay.gg/games/getallgames/d773ca04-04b0-42f1-babc-6f124180b257
+e6isalate.za.com,e6isalate.za.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://e6isalate.za.com/auth/verify/sf_rand_string_lowercase6/amf3yw5kys5tlnntaxroqhn0b3jllmxvd2vzlmnvbq==
+emirates-post.cursoparatodos.com,cursoparatodos.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://emirates-post.cursoparatodos.com/nv6588123
+emirates-postmail-ae.umbler.net,emirates-postmail-ae.umbler.net,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://emirates-postmail-ae.umbler.net/bin/emiv2/app
+etisalat.ae-operaor.dactyloteam.fr,dactyloteam.fr,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://etisalat.ae-operaor.dactyloteam.fr/x/last/x/?utm_source=getresponse&utm_medium=email&utm_campaign=cp02wsn&utm_content=etisalat%20sent%20you%20304%20aed
+etisalatebills.com,etisalatebills.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://etisalatebills.com/adobe_year_2017
+geftvodavone.xyz,geftvodavone.xyz,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://geftvodavone.xyz/man/vodafone12/?devicemodel=&browser=firefox%20for%20mobile&ip=34.98.143.98&bemobdata=c=ca99a8e3-1cec-445f-a6ba-fc1161a6b5d8..l=b31ac5ad-3dc7-411b-9caf-5bf150b81ba5..a=0..b=0..r=http://www~bemob_dot~berm-utr~bemob_dot~info..ts=1710959111731
+instapayd.com,instapayd.com,InstaPay,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://instapayd.com/owa/9ef672d6a855a6d389f881d82b020c63/%60==%7c%60k)y@%5e6%5e0%7c&ka~0+9apzy+yye)%5ex$)96=&@p@p6&%7c6%5e)k+x&%60wa%5e0%7cpee6y9+$$xkzke%5e%5e$%7c%60k~~k%7c%60=$wa6ex.php?login=&.verify?service=mail&data:text/html;js6/main.jsp?sid=cagbepxxjcvpfthpngxxccgdqzimqqte&df=webmail126
+ip-037-201-132-146.um10.pools.vodafone-ip.de,vodafone-ip.de,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://ip-037-201-132-146.um10.pools.vodafone-ip.de/wordpress/wp-content/themes/twentytwentyone/soportecaxia/home/forma.html
+metis.alastyr.com,alastyr.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://metis.alastyr.com/~fidanuzm/?asp=mtgwnje0mzg4/@///pubg?i=&i=111194
+packetlinal2545packaginaramexs-b7d90a.ingress-daribow.ewp.live,packetlinal2545packaginaramexs-b7d90a.ingress-daribow.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://packetlinal2545packaginaramexs-b7d90a.ingress-daribow.ewp.live/sdedf/fedex_en
+04notifservicp0stalaramex10-bc6a03.ingress-erytho.ewp.live,04notifservicp0stalaramex10-bc6a03.ingress-erytho.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://04notifservicp0stalaramex10-bc6a03.ingress-erytho.ewp.live/app/aramex/loginservices/main/news/index.php
+ae-emiratespost-login.live,ae-emiratespost-login.live,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://ae-emiratespost-login.live/user_852326323sdf/fc54a
+aramex-b09d96.ingress-bonde.ewp.live,aramex-b09d96.ingress-bonde.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex-b09d96.ingress-bonde.ewp.live/sar/aramexx/clients/cc.php?verification
+aramex-b9833c.ingress-earth.ewp.live,aramex-b9833c.ingress-earth.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex-b9833c.ingress-earth.ewp.live/armex/confirm/auth.php?country.x=&locale-8731002x=e?_
+aramex-bd0770.ingress-baronn.ewp.live,aramex-bd0770.ingress-baronn.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex-bd0770.ingress-baronn.ewp.live/32468/ubec/aramex/clients/cc.php
+aramex-internationnal-a525a3.ingress-earth.easywp.com,aramex-internationnal-a525a3.ingress-earth.easywp.com,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex-internationnal-a525a3.ingress-earth.easywp.com/aramex/aramex/en/nv6588123
+aramex-si-b8b3a6.ingress-earth.ewp.live,aramex-si-b8b3a6.ingress-earth.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex-si-b8b3a6.ingress-earth.ewp.live/wp-content/aramex/aramex/clients/cc.php?verification
+aramextingpackageformulair-bb806d.ingress-florina.ewp.live,aramextingpackageformulair-bb806d.ingress-florina.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramextingpackageformulair-bb806d.ingress-florina.ewp.live/ddeded/aramex/aramex/hard_20210829_131552/zadarek21ab=1008654849/news
+aramex.valeriair.com,valeriair.com,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex.valeriair.com/.well-known/pki-validation/epostn/nv1608558
+aramexxdelivyonlinesupport-b29c67.ingress-earth.ewp.live,aramexxdelivyonlinesupport-b29c67.ingress-earth.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramexxdelivyonlinesupport-b29c67.ingress-earth.ewp.live/oss/oth/ssos_final/sso_final/sso/auth.php?country.x=&locale-8731002x=e?_
+aramex-za.tempurl.host,aramex-za.tempurl.host,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://aramex-za.tempurl.host/sg/50c3961d8e4a9632d87587be52ca074e/?ynds-pxwoluahdvadpw6d4hwcgdfjeleliur:hb0xretc-ntqi6hwsbhaj5busyciiptpc8jstih0dtmlpw7zfgn6ljzmnbq
+saudipostarabicsupport.kinsta.cloud,kinsta.cloud,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://saudipostarabicsupport.kinsta.cloud/sa/box_tracks/box_track/index
+businessonline.etisalat.ae.b2bportal-quickpay.maxlevel.xyz,maxlevel.xyz,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://businessonline.etisalat.ae.b2bportal-quickpay.maxlevel.xyz
+dev-services-aramexpay.copytradebinarias.com.br,copytradebinarias.com.br,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://dev-services-aramexpay.copytradebinarias.com.br/crm/clients/cc.php?verification
+dhlvodafone.increso.it,increso.it,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://dhlvodafone.increso.it/_/app?f=64d9d1c2ea01ec0018163957&t=gyrofakefy
+digital-mashreq-online-marouanetax95783928.codeanyapp.com,digital-mashreq-online-marouanetax95783928.codeanyapp.com,Mashreq,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://digital-mashreq-online-marouanetax95783928.codeanyapp.com/spaceship/spoofi/issued/6137a
+emiratepostmailservices.ml,emiratepostmailservices.ml,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratepostmailservices.ml/emirate/post/nv6588123
+emiratesnbd.com.ajayknitwears.com,ajayknitwears.com,Emirates NBD,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratesnbd.com.ajayknitwears.com/emiratesnbd.com/emiratenbd.htm
+emiratesnbdkyc.com,emiratesnbdkyc.com,Emirates NBD,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratesnbdkyc.com/d628ad9f7a1e818/finalerr.php?id=verification-email-err&v=obweb/common/banknet.jsf
+emiratesnbd-smart.portail-allocation.wstr.fr,wstr.fr,Emirates NBD,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratesnbd-smart.portail-allocation.wstr.fr/smart
+emiratespost.ae.parcel.emiratespost.viandjo.com,viandjo.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratespost.ae.parcel.emiratespost.viandjo.com/cgi-tki/f6ca051524fedac61fa0d51d5ef96fe1
+emiratespost.ga,emiratespost.ga,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratespost.ga/emirate/post/nv6588123
+emiratespost.tracking-delivery.nawabeen.com,nawabeen.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://emiratespost.tracking-delivery.nawabeen.com/a30abd9cae74b9aa525052f96c74ea0e
+epg.emiratespost.ae.parcel.24kservices.com,24kservices.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://epg.emiratespost.ae.parcel.24kservices.com/cgi-tki/0268f289925d7e642c4ee6f4e8cba7cd
+etinalat.skin,etinalat.skin,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etinalat.skin/?lang=en
+etisakat.autos,etisakat.autos,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisakat.autos/?lang=en
+etisakat.boats,etisakat.boats,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisakat.boats/?lang=ar
+etisalat-ae-emirates.com,etisalat-ae-emirates.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisalat-ae-emirates.com
+etisalat-amazonprime.com,etisalat-amazonprime.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisalat-amazonprime.com
+etisalat-bill.io,etisalat-bill.io,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisalat-bill.io/3179b995942af73/autherr.php
+etisalat-cgi0192.joymessage.eu,joymessage.eu,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisalat-cgi0192.joymessage.eu/login/login.php
+etisalat-ebill.innovandoenti.com,innovandoenti.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisalat-ebill.innovandoenti.com/etisalat
+etisalat.etisalat.ae.gbv.org.za,gbv.org.za,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisalat.etisalat.ae.gbv.org.za/etisalat-rd65
+etisallatss.com,etisallatss.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etisallatss.com
+etlsalat-mobileplans.com,etlsalat-mobileplans.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://etlsalat-mobileplans.com
+fawrymicrofinance.com,fawrymicrofinance.com,Fawry,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://fawrymicrofinance.com/wp-admin/images/about/assets/body
+freecoinsfreettooredoo.000webhostapp.com,freecoinsfreettooredoo.000webhostapp.com,Ooredoo,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://freecoinsfreettooredoo.000webhostapp.com/login.html
+instapay.brandme-eg.com,brandme-eg.com,InstaPay,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://instapay.brandme-eg.com
+login.vodafonemail.de,vodafonemail.de,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://login.vodafonemail.de
+mashreqqfj.com,mashreqqfj.com,Mashreq,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://mashreqqfj.com/672a0e68baba26c
+onlinembinstapay.gatewayportal.optimumproject.com.au,optimumproject.com.au,InstaPay,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://onlinembinstapay.gatewayportal.optimumproject.com.au/newmb
+parcel.emiratespost.ae.24kservices.com,24kservices.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://parcel.emiratespost.ae.24kservices.com/parcel-info/6830b74441e4bb4868005f3e5804af3d
+parcel.emiratespost.ae.bangerpickleball.com,bangerpickleball.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://parcel.emiratespost.ae.bangerpickleball.com/uae
+parcel-emiratespost.ae.btacent.com,btacent.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://parcel-emiratespost.ae.btacent.com/cgi-tki
+parcel.emiratespost.ae.oplosmarketing.co.ke,oplosmarketing.co.ke,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://parcel.emiratespost.ae.oplosmarketing.co.ke/uae
+parcel.emiratespost.ae.viandjo.com,viandjo.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://parcel.emiratespost.ae.viandjo.com/uae/af7d2c55dfc33206a39b8b819b36592c
+pay-emiratespostgroup.service.hmccglobal.com,hmccglobal.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://pay-emiratespostgroup.service.hmccglobal.com/mgoo
+payment.emiratespost.ae.uaemarketvape.com,uaemarketvape.com,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://payment.emiratespost.ae.uaemarketvape.com
+splonline.com.sa-shipment-parcels.prohoster.biz,prohoster.biz,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://splonline.com.sa-shipment-parcels.prohoster.biz/mail_track/be1fe304cfc8374de6ebf8093494d713/garcia.php
+splonline-sa-com.info,splonline-sa-com.info,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://splonline-sa-com.info/c8qc
+splsaudiapost.com,splsaudiapost.com,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://splsaudiapost.com/ronl/sms1.php
+portal-myvodafone.com,portal-myvodafone.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://portal-myvodafone.com
+quickpay-etlsalat.com,quickpay-etlsalat.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://quickpay-etlsalat.com
+salik-seraj.github.io,salik-seraj.github.io,Salik,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://salik-seraj.github.io/netflix-clone
+saudipost.barid15d.u10887362xl.ha004.t.justns.ru,justns.ru,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://saudipost.barid15d.u10887362xl.ha004.t.justns.ru/fwgq3kzu/sa/0e4fdef317c3a2d/index.php?particulier
+saudipostsas.kinsta.cloud,kinsta.cloud,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://saudipostsas.kinsta.cloud/wp-content/upgrade/data/postale/fbs
+saudipost-trackp15e.u11092666r2.ha004.t.justns.ru,justns.ru,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://saudipost-trackp15e.u11092666r2.ha004.t.justns.ru/pbbbzd664h/sp/sa/d9936b7e03debf1/index.php?particulier
+splonline.azurewebsites.net,splonline.azurewebsites.net,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://splonline.azurewebsites.net
+splonline-post-a05f83.ingress-baronn.easywp.com,splonline-post-a05f83.ingress-baronn.easywp.com,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://splonline-post-a05f83.ingress-baronn.easywp.com/wp-content/themes/twentytwentytwo/waybill/sms3.php
+sppurtearamexsadelvre-ba5281.ingress-daribow.ewp.live,sppurtearamexsadelvre-ba5281.ingress-daribow.ewp.live,Aramex,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://sppurtearamexsadelvre-ba5281.ingress-daribow.ewp.live/aramex/clients/cc.php
+storevodafone.it,storevodafone.it,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://storevodafone.it
+store.vodafoneplay.gg,vodafoneplay.gg,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://store.vodafoneplay.gg
+staging2.vodafonecampuslab.community,vodafonecampuslab.community,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://staging2.vodafonecampuslab.community
+staging-yourboxsaudipost.kinsta.cloud,kinsta.cloud,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://staging-yourboxsaudipost.kinsta.cloud/saudipost/884603e2cfbcc15a3c53d8a899efb28e
+tracking-2d2e5ca5-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-2d2e5ca5-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=pskz3jovtuzsew1976eipst1t8estsatwhnztludzsltg2ac8lakh8u1wk9uyzsgrylvzv4uhskyugerhogwcz85m1ri7cpycgxeqrb6ji1sjmo2qdcinxzs
+tracking-3e90abac-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-3e90abac-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=hckvj6cjr0dqsumbgpm2qsddh7gw2wacy0pgapqtifur5gednpxbpiyds5qvplvoquspg6inzu4rmsy7txheyyuhscexvi3unxffi1tcsvx2insd5kzxlpc7
+tracking-56686a1c-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-56686a1c-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=vofa9u3r9ssf9amoqwkwgidxdctqo4fqbcfllqgfha8le3jwmyx3fvl6hji3nwl3b6qirtps1lxwqqd0nhazdu7qgr9cxmm6tfte9to1rrglur5weveffors
+tracking-5a69dbff-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-5a69dbff-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=byepyey4cgnt1e3w7rl1z35yc0lhuk7orji38bnhoivfklvnvgufjkabaqhacgy6ububouup2yrijpgelvf8tohgcx0yaiuklduxys4ejfouy8mc71oaotpf
+tracking-5d482625-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-5d482625-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=xyct46ftlplqwqvubuzb3j1gny1zx8ynbkfb7szvdz9vncuwayh1sv2zfyew41ccumzqjrjfcwwbbisgkouzjnr4lejumf8yc9jqq1qwtm8vwsbk4arsopi3
+tracking-74689fce-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-74689fce-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=tm30tgjerm6pcnhuxjfiectcpi45elntaoorjb4ggurldncinjubib4evrjlqtui5ertajujc9g5jtuskh6okixdffttscqpmnbtz6nzakf702qur7zadxpr
+tracking-7effa9ab-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-7effa9ab-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=9v4socfrjb4cg5qbw2zx0uw34uioz8cvijsehlrwefidqmz8vyazlgjv6fbqlvxeasnqesxo1haygwgi9dtww9gtvdozkp8rpv59sugudlmdujirlji3bnyj
+tracking-80841a14-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-80841a14-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=miishe5gooewdmlizukfgbahxuhgb3fpdkkf22wmmrnixjvfgj9xwtimo8piyrxo8sufu6jnpifzkhjqfzpt9e82stchmnyff1nydac5nunwwbpu9xdzdov3
+tracking-84326d11-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-84326d11-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=xmb2qbukn3xuqe7r8vmalm19k4qq5oq8k5fec5edprjlxi6n6phfctcxhhwk39zvrywas26ob7rzperptjnposeeeivesmzbgxvv63rnkyackbw4qnt4hz3p
+tracking-9257ecdb-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-9257ecdb-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=3bmn54sut2jjf3rxepawzlddumpdveagpk0ve0xm7pmk6znwqlmdkqdzh1fabo9s2s1zvizeziktcgv9rgrwr7c0wfi7m09rdjdcgvgptozycgx5vrdflkjq
+tracking-c2348028-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-c2348028-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=mijpklyonsxcg1liwlzqslshhy1g35hgrbvhpk3potqiibuwd0vlbupptxnmaj4d9ji4adjnkgbpvbp4d8swjiibvbzdcd4b49srpvc0pmlkuxqlo8nnfcg5
+tracking-d90f4e05-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://tracking-d90f4e05-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=4ecybcs54pbopbhim3edzatvgqtjj6xku3kuponjjdxdzcohoq8nsr6fpucnup8uk70n0s5wit6zwbkxj6brfndslyktr4keuv0fhrfwb0u7ab6ikpqnvnx9
+update-info-vodafone-uk-england-cloud-domain.com,update-info-vodafone-uk-england-cloud-domain.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://update-info-vodafone-uk-england-cloud-domain.com
+user.events-vodafone.cz,events-vodafone.cz,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://user.events-vodafone.cz
+verify.vodafone-uk.com,vodafone-uk.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://verify.vodafone-uk.com
+vodafneresponse.shop,vodafneresponse.shop,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafneresponse.shop/wp-content/.../yu.html
+vodafoneaccountcheckup.misecure.com,misecure.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafoneaccountcheckup.misecure.com
+vodafone-account-support.com,vodafone-account-support.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-account-support.com
+vodafone.alerts-billing.com,alerts-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.alerts-billing.com
+vodafone.alerts-bills.com,alerts-bills.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.alerts-bills.com/account/index?a=2&id=edbf5c1afff19a7855eaad69b343be86edbf5c1afff19a7855eaad69b343be86&session=edbf5c1afff19a7855eaad69b343be86edbf5c1afff19a7855eaad69b343be86
+vodafone.amend-bill.com,amend-bill.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.amend-bill.com/?acc=2
+vodafone.amend-billing.com,amend-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.amend-billing.com/account/index?a=2&id=33be3115be
+vodafone.amend-bills.com,amend-bills.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.amend-bills.com/account/index?a=2
+vodafoneapp.com,vodafoneapp.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafoneapp.com
+vodafonea.top,vodafonea.top,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonea.top
+vodafone-auth.snjallboxid.is,snjallboxid.is,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-auth.snjallboxid.is/account/login?returnurl=/connect/authorize/callback?client_id=vodafone&redirect_uri=https://vodafone.snjallboxid.is/signin-oidc&response_type=code&scope=openid+profile+api+identityserverapi+offline_access&code_challenge=oze7f5l7_8xhgqperasxeil_6yqy0kyx03kuitus5my
+vodafone.bill-0991.com,bill-0991.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-0991.com/account/index?a_2&amp;id_3c7490c9395eca3aa2b08545cdc177723c7490c9395eca3aa2b08545cdc17772&amp;session_3c7490c9395eca3aa2b08545cdc177723c7490c9395eca3aa2b08545cdc17772
+vodafone.bill-2094.com,bill-2094.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-2094.com/account/index?a=2
+vodafone.bill-2293.com,bill-2293.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-2293.com/account/index?a=2&id=9830be00b286ba35ec
+vodafone.bill-2294.com,bill-2294.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-2294.com
+vodafone.bill-2901.com,bill-2901.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-2901.com/account/index?a=2&id=aff9c93f59578da6ac
+vodafone.bill-amend.com,bill-amend.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-amend.com/?acc=2
+vodafone.bill-fail.com,bill-fail.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-fail.com/account
+vodafone.bill-failure.com,bill-failure.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-failure.com/account?p=2
+vodafone.bill-incomplete.com,bill-incomplete.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-incomplete.com/?ac=2
+vodafone.billing-accounts.com,billing-accounts.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-accounts.com
+vodafone.billing-alert.com,billing-alert.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-alert.com
+vodafone.billing-amend.com,billing-amend.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-amend.com/account/index?a=2&id=b409c24db94c92
+vodafone.billing-attempted.com,billing-attempted.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-attempted.com
+vodafone.billing-incorrect.com,billing-incorrect.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-incorrect.com/account
+vodafone.billing-notice.com,billing-notice.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-notice.com/account
+vodafone.billing-notices.com,billing-notices.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-notices.com/account/index?a=2&id=38fd094d7d14
+vodafone.billing-options.com,billing-options.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-options.com/account/index?a=2&id=21991ee0f715
+vodafone.billing-problems.com,billing-problems.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-problems.com
+vodafone.billing-request.com,billing-request.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-request.com/?p=2
+vodafone.billing-requests.com,billing-requests.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-requests.com/account/index?a=2
+vodafone.billing-requirement.com,billing-requirement.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-requirement.com/account/index?a=2
+vodafone-billing-secured.com,vodafone-billing-secured.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-billing-secured.com
+vodafone.billing-verify.uk,billing-verify.uk,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-verify.uk/account/index?a=2&id=181d7b462d2c382a029d3614eef494f4181d7b462d2c382a029d3614eef494f4&session=181d7b462d2c382a029d3614eef494f4181d7b462d2c382a029d3614eef494f4
+vodafone.billing-view.com,billing-view.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.billing-view.com/account/index?a=2
+vodafone-bill-payments.com,vodafone-bill-payments.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-bill-payments.com
+vodafone.bill-referral.com,bill-referral.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-referral.com/?p=2
+vodafone.bill-register.com,bill-register.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-register.com/account/index?a=2&id=07badcfc5f6bd6
+vodafone.bill-review.com,bill-review.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bill-review.com
+vodafone.bills-due.com,bills-due.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-due.com/account/index?a=2
+vodafone.bills-incomplete.com,bills-incomplete.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-incomplete.com/account/index?a=2&id=7a4cd228083
+vodafone.bills-manager.com,bills-manager.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-manager.com
+vodafone.bills-outstanding.com,bills-outstanding.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-outstanding.com
+vodafone.bills-redirect.com,bills-redirect.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-redirect.com/?p=2
+vodafone.bills.ref-135.com,ref-135.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills.ref-135.com
+vodafone.bills-repaying.com,bills-repaying.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-repaying.com
+vodafone.bills-unpaid.com,bills-unpaid.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.bills-unpaid.com/account/index?a=2&id=0c4784e70d351d4
+vodafone-business.develop-a.website,develop-a.website,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-business.develop-a.website
+vodafonebusinessevents.com,vodafonebusinessevents.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonebusinessevents.com
+vodafonecampuslab.community,vodafonecampuslab.community,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonecampuslab.community
+vodafonecard.ml,vodafonecard.ml,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonecard.ml
+vodafone.co.uk-directdebits.com,uk-directdebits.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.co.uk-directdebits.com
+vodafone.co.uk-myaccount.com,uk-myaccount.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.co.uk-myaccount.com
+vodafone.co.uk.mybilldetails.com,mybilldetails.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.co.uk.mybilldetails.com
+vodafone.co.uk-myebill.com,uk-myebill.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.co.uk-myebill.com
+vodafone.co.uk-recentbill.com,uk-recentbill.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.co.uk-recentbill.com
+vodafone.co.uk-securelogin.com,uk-securelogin.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.co.uk-securelogin.com
+vodafone-demo-01.srv-07.maxifi.net,maxifi.net,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-demo-01.srv-07.maxifi.net
+vodafone.due-balances.com,due-balances.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.due-balances.com/account/index?a=2
+vodafone.due-bills.com,due-bills.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.due-bills.com/account/index?a=2
+vodafone.ebill-update.com,ebill-update.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.ebill-update.com
+vodafone.ebill-updateform.com,ebill-updateform.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.ebill-updateform.com
+vodafone.esmbranding.com,esmbranding.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.esmbranding.com
+vodafone.failed-billings.com,failed-billings.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.failed-billings.com/account/index?a=2&id=a32262f20768d211aee0ab87566f4984a32262f20768d211aee0ab87566f4984&session=a32262f20768d211aee0ab87566f4984a32262f20768d211aee0ab87566f4984
+vodafonegroup.cyou,vodafonegroup.cyou,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonegroup.cyou
+vodafone-help-billing.com,vodafone-help-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-help-billing.com
+vodafone.id-billing.com,id-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.id-billing.com
+vodafone.incomplete-bill.com,incomplete-bill.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.incomplete-bill.com/account/index?a=2&id=73859fe04aba
+vodafone-internet.it,vodafone-internet.it,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-internet.it
+vodafone-mail-de.brimble.app,brimble.app,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-mail-de.brimble.app
+vodafonemobile.top,vodafonemobile.top,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonemobile.top
+vodafone.mybill-support.com,mybill-support.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.mybill-support.com
+vodafonepartner.online,vodafonepartner.online,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonepartner.online
+vodafone.pay-balance.com,pay-balance.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.pay-balance.com
+vodafone.pay-contract.com,pay-contract.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.pay-contract.com
+vodafone.paying-accounts.com,paying-accounts.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.paying-accounts.com/account/index?a=2
+vodafone.payment-failure.com,payment-failure.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.payment-failure.com
+vodafone.payment-registration.com,payment-registration.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.payment-registration.com/account/index?a=2
+vodafone.payment-requirement.com,payment-requirement.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.payment-requirement.com/account/index?a=2
+vodafone.payment-retry.com,payment-retry.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.payment-retry.com/account?p=2
+vodafone-payments.com,vodafone-payments.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-payments.com
+vodafone.payment-tracking.com,payment-tracking.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.payment-tracking.com/?v=2
+vodafoneplay.gg,vodafoneplay.gg,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafoneplay.gg/vodafone-eg-b2b/games_detail?id=89134492
+vodafone-point-gifts.com,vodafone-point-gifts.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-point-gifts.com
+vodafone.profile-22934.com,profile-22934.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.profile-22934.com/?acc=2
+vodafone.profile-billing.com,profile-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.profile-billing.com
+vodafone.referred-bills.com,referred-bills.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.referred-bills.com/account/?p=2
+vodafone.registered-payments.com,registered-payments.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.registered-payments.com/account/index?a=2
+vodafone.register-payments.com,register-payments.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.register-payments.com/account/index?a=2
+vodafone.review-accounts.com,review-accounts.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.review-accounts.com/account/index?a=2
+vodafone.review-billing.com,review-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.review-billing.com
+vodafone.review-bills.com,review-bills.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.review-bills.com/account/index?a=2
+vodafone.review-contract.com,review-contract.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.review-contract.com/account/index?a=2
+vodafone-schedule.com,vodafone-schedule.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-schedule.com
+vodafone-schedules.com,vodafone-schedules.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-schedules.com
+vodafone.serversproduction.com,serversproduction.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.serversproduction.com/guids/core/assets/rx654654654au/dhl
+vodafone-ukservices.com,vodafone-ukservices.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-ukservices.com
+vodafone.updating-profile.com,updating-profile.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.updating-profile.com
+vodafone.updts.live,updts.live,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.updts.live
+vodafone.verify-bill.link,verify-bill.link,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.verify-bill.link/account/index?a=2&id=a8233f0c04644d7e5b1a8f63e6274ad1a8233f0c04644d7e5b1a8f63e6274ad1&session=a8233f0c04644d7e5b1a8f63e6274ad1a8233f0c04644d7e5b1a8f63e6274ad1
+vodafone.view-billing.com,view-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone.view-billing.com/account/index?a=2
+vodafonexouk.buzz,vodafonexouk.buzz,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafonexouk.buzz/c
+voda-fone.xyz,voda-fone.xyz,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://voda-fone.xyz/index/dhlpost/register
+vodafone-zahlungen.info,vodafone-zahlungen.info,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodafone-zahlungen.info/dkb/a1b2c3/5fbe98b6c1f4ebd061bc624264a34b72/login
+vodavonegg.xyz,vodavonegg.xyz,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://vodavonegg.xyz/MAN/red/?devicemodel=Apple%20Macintosh&browser=Safari&ip=164.92.212.136&bemobdata=c%3D0ba4df1b-cda2-43f2-8027-b490e232e3e1..l%3D54d9aed7-2408-4ee6-aad2-432a2328c9f1..a%3D0..b%3D0..ts%3D1711532044700
+www.berater-vodafone.de,berater-vodafone.de,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.berater-vodafone.de/christopher-kuhnert
+www.ebill.etisalat.ae.crownmanconsulting.com,crownmanconsulting.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.ebill.etisalat.ae.crownmanconsulting.com
+www.emirates.post.delivery.ae.gbpanel.in,gbpanel.in,Emirates Post,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.emirates.post.delivery.ae.gbpanel.in/pay/portail.php
+www.etisalataae.com,etisalataae.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.etisalataae.com
+www.etisalat.ae.dcm1.eim.ae.securityglobal.cl,securityglobal.cl,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.etisalat.ae.dcm1.eim.ae.securityglobal.cl
+www.etisalatcallfrontiers.com,etisalatcallfrontiers.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.etisalatcallfrontiers.com
+www.vodafone.bill-0991.com,bill-0991.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bill-0991.com
+www.vodafone.bill-2901.com,bill-2901.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bill-2901.com/account/index?a=2&id=e4ab9fff3cb38b
+www.vodafone.bill-amend.com,bill-amend.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bill-amend.com/?acc=2
+www.vodafone.bill-incomplete.com,bill-incomplete.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bill-incomplete.com
+www.vodafone.billing-accounts.com,billing-accounts.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.billing-accounts.com
+www.vodafone.billing-redirects.com,billing-redirects.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.billing-redirects.com/account/index?a=2&id=e99fb84cad97508462e3e5084c311a53e99fb84cad97508462e3e5084c311a53&session=e99fb84cad97508462e3e5084c311a53e99fb84cad97508462e3e5084c311a53
+www.vodafone.billing-view.com,billing-view.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.billing-view.com/account/index?a=2
+www.vodafone.bill-review.com,bill-review.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bill-review.com
+www.vodafone.bills-due.com,bills-due.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bills-due.com
+www.vodafone.bills-outstanding.com,bills-outstanding.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bills-outstanding.com/account/index?a=2&id=19c8bc
+www.vodafone.bills-repaying.com,bills-repaying.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bills-repaying.com/account/index?a=2&id=db6514633
+www.vodafone.bills-review.com,bills-review.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.bills-review.com
+www.vodafone-billuk.com,vodafone-billuk.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone-billuk.com
+www.vodafonegroupinvestors.com,vodafonegroupinvestors.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafonegroupinvestors.com
+www.vodafone.incomplete-bill.com,incomplete-bill.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.incomplete-bill.com/account/index?a=2&id=c18f8a9e
+www.vodafone.pay-balance.com,pay-balance.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.pay-balance.com
+www.vodafone.pay-contract.com,pay-contract.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.pay-contract.com
+www.vodafone.registered-payments.com,registered-payments.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.registered-payments.com
+www.vodafone.register-payments.com,register-payments.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.register-payments.com
+www.vodafone.review-accounts.com,review-accounts.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.review-accounts.com/account/index?a=2
+www.vodafone.serversproduction.com,serversproduction.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.vodafone.serversproduction.com/guids/core/assets/rx654654654au/dhl/info.php
+www.yana.etisalat.etisalat.ae.yanashinkina.com,yanashinkina.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,https://www.yana.etisalat.etisalat.ae.yanashinkina.com
+testselfcare.myvodafone.com.ws,myvodafone.com.ws,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://testselfcare.myvodafone.com.ws
+tracking-5b8f70db-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://tracking-5b8f70db-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=sscjiowvml1qhruzckgpmemujbjf6vr47nhctacldrxkbww7up6rmaoxy64us1rqbw17fylpveu4x8ednxv50e1tyzsrquxhrqzaw7vymlazkpgueksscakd
+tracking-77c37205-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://tracking-77c37205-splonline-com-sa.totalbuildingservices.eu
+tracking-d18b9087-splonline-com-sa.totalbuildingservices.eu,totalbuildingservices.eu,Saudi Post (SPL),phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://tracking-d18b9087-splonline-com-sa.totalbuildingservices.eu/index.html?clientpackage=vqs16qpit4jqelmtuersdp2qxqvwgoor188dxzgvdmkhxbanbchhwfshkpb8z0nyolnmdnzmjp1cxf2mzeuektmwdd4rzortcrbftxc0gqv7lwsh3cfepeel
+vodafone.22vodabills.com,22vodabills.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.22vodabills.com
+vodafone.account-bill.com,account-bill.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.account-bill.com/account
+vodafone.bill-attempted.com,bill-attempted.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.bill-attempted.com/account/index?a=2&id=36af8eb6a504315cc85be02b0d9902fb36af8eb6a504315cc85be02b0d9902fb&session=36af8eb6a504315cc85be02b0d9902fb36af8eb6a504315cc85be02b0d9902fb
+vodafone.billing-attempt.com,billing-attempt.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.billing-attempt.com/account
+vodafone-billinginfo.com,vodafone-billinginfo.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone-billinginfo.com
+vodafone.bills-access.com,bills-access.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.bills-access.com
+vodafone.bills-repay.com,bills-repay.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.bills-repay.com/account
+vodafone.digital-hub.tech,digital-hub.tech,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.digital-hub.tech
+vodafone.gdn,vodafone.gdn,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.gdn
+vodafone.nftviewer.app,nftviewer.app,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.nftviewer.app
+vodafone-nz.sopranodesign.com,sopranodesign.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone-nz.sopranodesign.com
+vodafone.proxy.archetypeweb.co,archetypeweb.co,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.proxy.archetypeweb.co
+vodafone.request-billing.com,request-billing.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.request-billing.com
+vodafone.scralead.com,scralead.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.scralead.com
+vodafone.services-ssl.web01.site-manager.eu,site-manager.eu,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.services-ssl.web01.site-manager.eu
+vodafone-sim-update.top,vodafone-sim-update.top,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone-sim-update.top
+vodafone.snjallboxid.is,snjallboxid.is,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.snjallboxid.is
+vodafone-support.top,vodafone-support.top,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone-support.top
+vodafoneupdatepayment.com,vodafoneupdatepayment.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafoneupdatepayment.com
+vodafone.verify-bill.uk,verify-bill.uk,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.verify-bill.uk/account
+vodafone.view-tariff.com,view-tariff.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone.view-tariff.com/account
+vodafone-workplace.com,vodafone-workplace.com,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://vodafone-workplace.com
+wincom.vodafonebusinesspartner.it,vodafonebusinesspartner.it,Vodafone,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://wincom.vodafonebusinesspartner.it
+www.b2bportal-quickpay-businessonline-etisalat.ae.comseal.xyz,comseal.xyz,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.b2bportal-quickpay-businessonline-etisalat.ae.comseal.xyz
+www.efisalat.autos,efisalat.autos,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.efisalat.autos
+www.etiqalat.lol,etiqalat.lol,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.etiqalat.lol
+www.etisalat-amazonprime.com,etisalat-amazonprime.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.etisalat-amazonprime.com/amazon/ae/etisalat/en
+www.etisalat.security.eacg.co.tz,eacg.co.tz,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.etisalat.security.eacg.co.tz
+www.etlsalat.barjolo.com,barjolo.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.etlsalat.barjolo.com
+yana.etisalat.etisalat.ae.yanashinkina.com,yanashinkina.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://yana.etisalat.etisalat.ae.yanashinkina.com
