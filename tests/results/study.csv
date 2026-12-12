@@ -1,0 +1,75 @@
+test,result,detail
+"Day 1: planted fakes found, ordinary names ignored",PASS,11
+"CT searches include every Arabic brand name (xn-- form), joined and hyphenated",PASS,"(21, 40)"
+Arabic-name certificate find recorded with its query (provenance),PASS,"['arabic:xn--mgba3aj3fl', 'ct']"
+Hyphenated Arabic query matches certificate names (hyphens kept),PASS,
+"Partial CT failure reported as partial, not 'answered'",PASS,"('partial', 39, 40)"
+Homograph domain (Cyrillic а) caught,PASS,"['Aramex', 'homograph']"
+Arabic domain caught,PASS,ارامكس
+Own server + MX + action word + new -> High,PASS,resolves to its own server +2; MX configured +1; action word 'delivery' +1; registered 1 day before detection +1
+Rules version stamped on every find,PASS,bw-3.6 (2026-12-12)
+Certificate-log finds keep the CT timestamp,PASS,"['ct', '2026-12-05T08:00:00']"
+New-domain finds keep the list date,PASS,
+Parked -> Low,PASS,parked −1; action word 'secure' +1; registered 1 day before detection +1
+Not live yet but deceptive set-up -> Medium,PASS,action word 'pay' +1; risky ending .top +1; registered 1 day before detection +1
+Every find has a written reason,PASS,
+"Platform site: owner = the site, platform recorded",PASS,"['aramex-track.ewp.live', 'ewp.live', 'hosted']"
+"Platform site: no registry lookup, no e-mail point",PASS,site published on web.app +2
+Engine score kept separately,PASS,"{'Critical': 7, 'Medium': 3, 'Low': 1}"
+urlscan submitted only for active Medium+ finds,PASS,"['https://aramex-delivery-ae.com/', 'https://vodafone-eg-bill.xyz/', 'https://aramex-track.ewp.live/', 'https://myvodafone-eg.web.app/']"
+Same server (non-CDN IP) -> one cluster,PASS,only one member so far
+Cloudflare-hosted find not clustered on day 1 (fixture must exist),PASS,
+"Failed DNS check is recorded as check_error, and not read as a change",PASS,"[['2026-12-08', '2026-12-08T04:17:00', 'etisallat-offer.com', 'Etisalat / e&', 'check_error', 'inconclusive', 'unknown', '', '', '', 'not listed']]"
+Day 2: missing list day written in notes,PASS,new-domain list not available (HTTP 503) | certificate logs: 1 of 40 searches failed
+Weaponisation: dormant find became live,PASS,1
+"Listed by Google -> 'Listed' (threat intel), not 'confirmed impersonation'",PASS,on threat intelligence: Google; resolves to its own server +
+Overlap: source text regenerated from both channels,PASS,certificate logs + new-domain list
+Overlap: a find seen by both channels is recorded once with both,PASS,"['ct;nrd', '2026-12-07T11:00:00']"
+Allowlisted established domains are never reported,PASS,
+First DNS state preserved after it changes,PASS,
+Same server -> cluster with reason,PASS,"['C-09815', 'shared server 45.9.1.10']"
+Another site on the same platform does NOT confirm ours,PASS,"['', 'Medium']"
+Platform sites are never clustered by the platform's servers,PASS,
+Two finds on the same Cloudflare IP are NOT one operator (both fixtures must exist),PASS,"['', '']"
+Registrar default DNS -> +1 not +2 (fixture must exist),PASS,resolves via the registrar's default DNS (may be a placeholder) +1; MX configured +1; action word 'parcel' +1; registered 1 day before detection +1
+Day 3: missed list day caught up,PASS,2026-12-08;2026-12-07
+Same name servers + registrar within 14 days -> cluster,PASS,shared registration set-up: name servers + registrar (Evil Registrar LLC)
+urlscan verdict picked up next day -> Listed,PASS,"['malicious', 'Listed']"
+No duplicates,PASS,22
+Running twice on one day does nothing,PASS,
+Google partial failure reported as partial,PASS,"('partial', 'certificate logs: 1 of 40 searches failed | Google Safe Browsing partial (12 of 21 checks)')"
+'Became active' needs an observed inactive state (not after unknown),PASS,"['unknown', '']"
+www. and bare name from one certificate = one find,PASS,
+Went inactive recorded (alert stays),PASS,"['2026-12-10', 'Listed']"
+Observation history is append-only,PASS,"[['2026-12-08', 'live'], ['2026-12-09', 'live'], ['2026-12-10', 'no-dns']]"
+"Lead time in hours: aramex-parcel-ae found 12-08 04:17, listed 12-09 04:17 -> 24 h ahead",PASS,"{'basis': 'OpenPhish + Phishing.Database snapshots at every run; same brand; find name = entry host or its parent', 'unit': 'hours', 'finds_later_listed': 1, 'f"
+Coverage with interval and explained misses,PASS,"{'unit': 'reference entry = host + brand', 'listed_fakes': 7, 'evaluable': 7, 'covered': 2, 'uncertain': 0, 'share': 0.286, 'ci': [0.082, 0.641], 'exact_host_co"
+"Lead time: a find already on a feed at baseline is pre-existing, not a negative lead",PASS,"{'pre_existing': 1, 'listed_before_we_found': 0, 'all_lead_hours': [24.0]}"
+Lead time: Google reported apart (censored),PASS,"{'listed_at_detection': 0, 'listed_later': 0, 'not_checked_at_detection': 0, 'median_hours_later': None}"
+Channel contribution by query script,PASS,"{'new_domain_list_only': 17, 'certificate_logs_only': 4, 'both': 1, 'unknown': 0, 'ct_latin_query': 3, 'ct_arabic_query': 2}"
+Summary counts,PASS,"{'finds': 22, 'listed': 5, 'active_now': 8, 'became_live': 1, 'went_inactive': 1}"
+Channel contribution and overlap,PASS,"{'new_domain_list_only': 17, 'certificate_logs_only': 4, 'both': 1, 'unknown': 0, 'ct_latin_query': 3, 'ct_arabic_query': 2}"
+Coverage per feed and per brand,PASS,"{'openphish': {'n': 3, 'covered': 1, 'uncertain': 0, 'share': 0.333}, 'phishdb': {'n': 4, 'covered': 1, 'uncertain': 0, 'share': 0.25}}"
+Run time stamp for freshness,PASS,2026-12-12T01:58:49+00:00
+Data-health log shows the failed day honestly,PASS,"['yes', 'no', 'yes', 'yes']"
+Small study -> ALL finds labelled (no sampling),PASS,"(22, 22)"
+"Design file written (census, evidence links shown) and kept off the sheet",PASS,"['host', 'brand', 'stratum', 'N_h', 'n_h', 'design', 'evidence_links', 'seed']"
+Two brands on one host -> two review rows,PASS,
+"Labelling sheet is blind (no priority, reasons, intel or scores)",PASS,"['host', 'brand', 'screenshot', 'urlscan_search', 'virustotal', 'google_report', 'label', 'reason', 'label2']"
+"Strict precision headline + broad second, both with intervals",PASS,"{'judged': 21, 'precision': 0.571, 'precision_broad': 0.857}"
+Precision per priority level,PASS,"{'Listed': {'n': 5, 'precision': 0.6, 'ci': [0.231, 0.882]}, 'Low': {'n': 4, 'precision': 0.25, 'ci': [0.046, 0.699]}, 'High': {'n': 3, 'precision': 0.667, 'ci'"
+Precision at every score threshold,PASS,"[(-1, 21, 0.571), (0, 21, 0.571), (1, 19, 0.579), (2, 16, 0.625), (3, 11, 0.727)]"
+"'unknown' not judged, 'inactive' counts against",PASS,"{'impersonation': 12, 'suspicious': 6, 'legitimate': 2, 'unknown': 1, 'inactive': 1}"
+Cluster review measured,PASS,"{'metric': 'manual cluster precision', 'unit': 'cluster', 'reviewed': 2, 'related': 1, 'precision': 0.5, 'ci': [0.095, 0.905]}"
+AUC of URL model vs priority points computed,PASS,"(0.708, 0.812)"
+"Review described as score-blind, not evidence-blind",PASS,"score-blind with a standard evidence protocol: reviewers saw no priority, points"
+"Cluster metric named 'manual cluster precision', unit = cluster",PASS,
+Cohen's kappa for second labeller,PASS,0.925
+Wilson interval known value (8/10 -> 0.49–0.94),PASS,"[0.49, 0.943]"
+AUC known value,PASS,
+"Labels joined on host + brand (same host, two brands)",PASS,"{'High': {'n': 1, 'precision': 1.0, 'ci': [0.207, 1]}, 'Low': {'n': 1, 'precision': 0.0, 'ci': [0, 0.793]}, 'Listed': {'n': 1, 'precision': 0.0, 'ci': [0, 0.793"
+Priority AUC uses raw points only (listing not added),PASS,"(0.833, 0.5)"
+Score thresholds do not force listed finds in,PASS,"{'min_points': 3, 'n': 2, 'precision': 0.5, 'ci': [0.095, 0.905]}"
+Precision by threat-intel status reported apart,PASS,"{'listed': {'n': 1, 'precision': 0.0, 'ci': [0, 0.793]}, 'not listed': {'n': 4, 'precision': 0.5, 'ci': [0.15, 0.85]}}"
+"Stratified sample -> population-weighted precision (0.625, not 0.75)",PASS,"(0.625, [0.25, 1.0], 'stratified sample (design-weighted, stratified bootstrap CI)')"
+"Allowlist provenance: count, rules version and input hash recorded",PASS,"(55, 55)"

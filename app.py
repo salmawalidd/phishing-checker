@@ -1,7 +1,8 @@
 # Phishing Link Checker – web app (bachelor thesis "Cybersecurity in Digital Marketing", GIU 2026)
-# Built from the dashboard notebook (cells E1–E4) + the platform additions (live check, feedback, About tab).
+# Built from the dashboard notebook (cells E1–E4) + the platform additions (live check, feedback, Brand Watch tab, About tab).
 # Needs in the same folder: engine_v4.joblib, dataset_v4.csv, common.py, features_v4.py, extract_features.py, live_check.py, feedback.py
-# Optional settings (environment variables): GSB_API_KEY (Google Safe Browsing), HF_TOKEN + FEEDBACK_REPO (to keep the feedback)
+# Optional settings (environment variables): GSB_API_KEY (Google Safe Browsing), HF_TOKEN + FEEDBACK_REPO (to keep the feedback),
+#   BRANDWATCH_DATA_URL (where the daily Brand Watch results are published)
 
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")   # small servers: one thread is faster than many
@@ -624,6 +625,413 @@ def gsb_attr(show):
                 f'Google cannot guarantee that its information is complete and error-free.</p>')
     return ""
 
+import datetime as dt
+from pathlib import Path
+from urllib.parse import quote
+# Step B – The Brand Watch tab (second branch). It only READS what the daily GitHub job saves
+# (brandwatch/data/flagged.csv, runs.csv, summary.json): from BRANDWATCH_DATA_URL if set, else the local folder.
+import io, json, time as _time
+import requests as _rq
+
+BW_URL = os.environ.get("BRANDWATCH_DATA_URL", "").strip().rstrip("/")
+BW_LOCAL = Path("brandwatch/data")
+_bw = {"at": 0.0, "data": None}
+PERIODS = {"Last 7 days": 7, "Last 30 days": 30, "Whole study": None}
+PRIOS = ["Listed", "High", "Medium", "Low"]
+PRIO_CLS = {"Listed": "critical", "High": "high", "Medium": "medium", "Low": "low"}
+STATUS_TXT = {"live": "Resolves to its own server", "hosted": "Site on a hosting platform", "default-dns": "Registrar default DNS",
+              "parked": "Parked / for sale", "no-dns": "No address yet", "unknown": "DNS unknown", "": "Not checked"}
+STATUS_FILTER = {"Active (own server or platform)": ["live", "hosted"], "Registrar default DNS": ["default-dns"],
+                 "Parked / for sale": ["parked"], "No address yet": ["no-dns"]}
+ACTIVE = ("live", "hosted")
+HOW_TXT = {"name": "brand name", "lookalike": "look-alike letters", "homograph": "other-alphabet letters",
+           "typo": "typo of the brand", "arabic": "Arabic brand name"}
+BW_COLS = ["host", "domain", "platform", "brand", "country", "sector", "keyword", "match_type", "action_word", "source", "first_seen",
+           "registered", "age_days", "registrar", "abuse_email", "nameservers", "ips", "mx", "dns_status", "became_live",
+           "went_inactive", "channels", "intel_status", "rules_version",
+           "model_score", "model_level", "google_first", "openphish_first", "phishdb_first", "urlscan_uuid",
+           "urlscan_verdict", "urlscan_title", "priority", "points", "reasons", "cluster", "cluster_reason"]
+try:
+    from brandwatch.brands import BRANDS as BW_BRANDS
+    from brandwatch.match import decode_idn
+except Exception:
+    BW_BRANDS, decode_idn = [], (lambda h: h)
+
+def bw_load(force=False):
+    """(finds, runs, summary, where) – cached for 10 minutes."""
+    if not force and _bw["data"] is not None and _time.time() - _bw["at"] < 600:
+        return _bw["data"]
+    f = runs = None; s = {}; where = ""
+    if BW_URL:
+        try:
+            get = lambda n: _rq.get(f"{BW_URL}/{n}", timeout=10, headers={"Cache-Control": "no-cache"})
+            r1, r2, r3 = get("flagged.csv"), get("runs.csv"), get("summary.json")
+            if r1.status_code == 200 and r2.status_code == 200:
+                f = pd.read_csv(io.StringIO(r1.text), dtype=str, keep_default_na=False)
+                runs = pd.read_csv(io.StringIO(r2.text), dtype=str, keep_default_na=False)
+                s = r3.json() if r3.status_code == 200 else {}
+                where = "online"
+        except Exception as e:
+            print("Brand Watch: could not read", BW_URL, e)
+    if f is None and (BW_LOCAL / "flagged.csv").exists():
+        f = pd.read_csv(BW_LOCAL / "flagged.csv", dtype=str, keep_default_na=False)
+        runs = pd.read_csv(BW_LOCAL / "runs.csv", dtype=str, keep_default_na=False)
+        p = BW_LOCAL / "summary.json"
+        s = json.loads(p.read_text()) if p.exists() else {}
+        where = "local copy"
+    if f is not None:
+        for c in BW_COLS:
+            if c not in f:
+                f[c] = ""
+        f.loc[f["priority"] == "Confirmed", "priority"] = "Listed"          # older data
+        f.loc[~f["priority"].isin(PRIOS), "priority"] = "Low"
+        for c in ("first_dns_status",):
+            if c not in f: f[c] = ""
+        _bw.update(at=_time.time(), data=(f, runs, s, where))
+    return (f, runs, s, where)
+
+def defang(h):
+    return html.escape(str(h)).replace(".", "[.]")            # shown as text, never as a link to the fake site
+
+def _choices(col):
+    f = bw_load()[0]
+    return ["All"] + (sorted(x for x in f[col].unique() if x) if f is not None and len(f) else [])
+
+def bw_brands():  return _choices("brand")
+def bw_sectors(): return _choices("sector")
+
+def _pill(p, pts=""):
+    extra = f'<span class="pts">score {pts}</span>' if pts not in ("", None) and p != "Listed" else ""
+    return f'<span class="pill {PRIO_CLS.get(p, "low")}">{p}</span>{extra}'
+
+def _chip(text, cls=""):
+    return f'<span class="chip {cls}">{html.escape(text)}</span>'
+
+def _ci(ci):
+    return f" (95% CI {ci[0]:.0%}–{ci[1]:.0%})" if ci else ""
+
+def _daily_svg(f, last, start, days=30):
+    end = dt.date.fromisoformat(last)
+    days = min(days, max(14, (end - dt.date.fromisoformat(start)).days + 1))   # a short study shows 14 days, not 30
+    dates = [(end - dt.timedelta(days=days - 1 - i)).isoformat() for i in range(days)]
+    cnt = {d: {p: 0 for p in PRIOS} for d in dates}
+    for d, p in zip(f["first_seen"], f["priority"]):
+        if d in cnt:
+            cnt[d][p] += 1
+    mx = max([sum(v.values()) for v in cnt.values()] + [1])
+    W, H, L, B = 480, 190, 26, 24
+    bw = (W - L) / days
+    colors = {"Listed": "#8E1B1B", "High": "#C2410C", "Medium": "#B7791F", "Low": "#AEB8C4"}
+    bars = ""
+    for i, d in enumerate(dates):
+        y = H - B
+        for p in PRIOS[::-1]:
+            v = cnt[d][p]
+            if v:
+                h = v / mx * (H - B - 10)
+                y -= h
+                bars += (f'<rect x="{L + i * bw + 1:.1f}" y="{y:.1f}" width="{bw - 2:.1f}" height="{h:.1f}" rx="1.5" '
+                         f'fill="{colors[p]}"><title>{d}: {v} {p}</title></rect>')
+    ticks = "".join(f'<text x="{L + i * bw + bw / 2:.1f}" y="{H - 6}" text-anchor="middle">{dates[i][5:]}</text>'
+                    for i in range(0, days, 7 if days > 14 else 2))
+    grid = (f'<line x1="{L}" x2="{W}" y1="{H - B}" y2="{H - B}" stroke="#D5DCE4"/>'
+            f'<text x="{L - 6}" y="{14}" text-anchor="end">{mx}</text><text x="{L - 6}" y="{H - B}" text-anchor="end">0</text>')
+    return f'<svg viewBox="0 0 {W} {H}" class="daily" role="img" aria-label="New finds per day">{grid}{bars}{ticks}</svg>'
+
+def _brand_bars(v):
+    g = v.groupby("brand")["priority"].value_counts().unstack(fill_value=0).reindex(columns=PRIOS, fill_value=0)
+    if g.empty:
+        return '<p class="sub">No finds in this selection.</p>'
+    g["total"] = g.sum(axis=1)
+    g = g.sort_values(["Listed", "High", "total"], ascending=False)
+    mx = max(int(g["total"].max()), 1)
+    out = ""
+    for b, r in g.iterrows():
+        segs = "".join(f'<span class="s-{PRIO_CLS[p]}" style="width:{r[p] / mx * 100:.1f}%" title="{p}: {int(r[p])}"></span>'
+                       for p in PRIOS if r[p])
+        hot = int(r["Listed"] + r["High"])
+        out += (f'<div class="bwrow"><span class="bn">{html.escape(b)}</span><span class="bt">{segs}</span>'
+                f'<span class="bv">{int(r["total"])} <em>· {hot} urgent</em></span></div>')
+    return out
+
+def _act_links(r):
+    """Reporting is never automatic: the links sit behind a 'check the evidence first' step and open a form or an
+    e-mail draft that a person must still send."""
+    url = f"https://{r['host']}/"
+    links = [f'<a href="https://safebrowsing.google.com/safebrowsing/report_phish/?url={quote(url)}" target="_blank" rel="noopener">Report to Google</a>']
+    if r["abuse_email"]:
+        subj = quote(f"Possible brand-impersonation concern: {r['domain']}")
+        body = quote(f"Hello,\n\nWe identified the domain {r['domain']} (registered {r['registered'] or 'recently'}) as a "
+                     f"potential brand-impersonation concern involving {r['brand']}.\n\nIt matched these indicators:\n"
+                     f"{r['reasons']}\n\nWe have not independently established malicious ownership or intent. Could your "
+                     f"abuse team please review the domain and check whether it violates your abuse policies?\n\nThank you.\n")
+        links.append(f'<a href="mailto:{html.escape(r["abuse_email"])}?subject={subj}&amp;body={body}">Email registrar abuse</a>')
+    if r["urlscan_uuid"]:
+        links.append(f'<a href="https://urlscan.io/result/{html.escape(r["urlscan_uuid"])}/" target="_blank" rel="noopener">Safe screenshot</a>')
+    inner = "".join(f"<div>{l}</div>" for l in links)
+    return (f'<details class="act-d"><summary>Review &amp; report</summary><p class="lmuted">Only after checking the '
+            f'evidence: a false report can harm a real business.</p>{inner}</details>')
+
+def _evidence(r):
+    ev = []
+    if r["google_first"]:    ev.append(_chip(f"Google Safe Browsing · {r['google_first']}", "bad"))
+    if r["openphish_first"]: ev.append(_chip(f"OpenPhish · {r['openphish_first']}", "bad"))
+    if r["phishdb_first"]:   ev.append(_chip(f"Phishing.Database · {r['phishdb_first']}", "bad"))
+    if r["urlscan_verdict"] == "malicious": ev.append(_chip("urlscan: malicious", "bad"))
+    elif r["urlscan_verdict"] == "pending": ev.append(_chip("urlscan: scan pending"))
+    if not ev: ev.append('<span class="lmuted">not listed by threat intelligence</span>')
+    ch = [c for c in str(r.get("channels", "")).split(";") if c]
+    if ch:
+        nm = {"nrd": "new-domain list", "ct": "certificate log"}
+        ev.append(f'<div class="lmuted">found via {" + ".join(nm.get(c, c) for c in ch)}</div>')
+    try:
+        ev.append(f'<div class="lmuted">URL model {float(r["model_score"]):.0%}</div>')
+    except ValueError:
+        pass
+    return "".join(ev)
+
+def _feed_rows(v, limit=120):
+    order = {p: i for i, p in enumerate(PRIOS)}
+    v = v.assign(_o=v["priority"].map(order), _p=pd.to_numeric(v["points"], errors="coerce").fillna(0))
+    v = v.sort_values(["_o", "_p", "first_seen"], ascending=[True, False, False]).head(limit)
+    rows = ""
+    for _, r in v.iterrows():
+        st = r["dns_status"]
+        label = f"Site on {r['platform']}" if st == "hosted" and r["platform"] else STATUS_TXT.get(st, st)
+        chips = [_chip(label, "bad" if st in ACTIVE else "")]
+        if r["became_live"]: chips.append(_chip(f"became active {r['became_live']}", "bad"))
+        if r["went_inactive"]: chips.append(_chip(f"went inactive {r['went_inactive']}"))
+        if r["mx"] == "yes" and st not in ("parked", "hosted"): chips.append(_chip("MX configured"))
+        if r["match_type"] != "name": chips.append(_chip(HOW_TXT.get(r["match_type"], r["match_type"]), "warn"))
+        if r["cluster"]: chips.append(_chip(f"cluster {r['cluster']}", "clu"))
+        reg = f" · registered {r['registered']}" if r["registered"] else ""
+        shown = decode_idn(r["host"])
+        idn = f'<div class="lmuted idn">{defang(r["host"])}</div>' if shown != r["host"] else ""
+        rows += (f'<tr><td>{_pill(r["priority"], r["points"])}</td>'
+                 f'<td><code dir="auto">{defang(shown)}</code>{idn}<div class="why">{html.escape(r["brand"])} · {html.escape(r["sector"])} · '
+                 f'found {r["first_seen"]} via {html.escape(r["source"])}{reg}</div><div class="chips">{"".join(chips)}</div></td>'
+                 f'<td class="reasons-cell">{html.escape(r["reasons"])}</td><td>{_evidence(r)}</td>'
+                 f'<td class="act">{_act_links(r)}</td></tr>')
+    return rows
+
+def _clusters_html(v):
+    c = v[v["cluster"] != ""]
+    if c.empty:
+        return '<p class="sub">No two finds share a server or a registration set-up yet.</p>'
+    cards = ""
+    for cid, g in sorted(c.groupby("cluster"), key=lambda x: -x[1]["host"].nunique())[:9]:
+        sites = list(dict.fromkeys(g["host"]))                 # a find = website + brand: count each website once
+        hosts = "".join(f"<li><code dir='auto'>{defang(decode_idn(h))}</code></li>" for h in sites[:6])
+        more = f"<li class='lmuted'>+{len(sites) - 6} more</li>" if len(sites) > 6 else ""
+        cards += (f'<div class="ccard"><div class="ctop"><b>{cid}</b><span>{len(sites)} websites</span></div>'
+                  f'<div class="sub">{html.escape(", ".join(sorted(g["brand"].unique())))} · '
+                  f'{g["first_seen"].min()} → {g["first_seen"].max()}</div>'
+                  f'<div class="cwhy">{html.escape(g["cluster_reason"].iloc[0])}</div><ul>{hosts}{more}</ul></div>')
+    return f'<div class="cgrid">{cards}</div>'
+
+SRC_NAMES = ["new-domain list", "certificate logs", "OpenPhish", "Phishing.Database", "Google Safe Browsing"]
+DOT = {"full": "ok", "partial": "part", "unavailable": "bad", "not configured": "off", "not run": "off", "not needed": "off"}
+FINE = ("full", "not needed", "not run")   # "not needed" = nothing was due; "not run" = not part of this run's mode
+
+def _src_state(run):
+    """Per-source state of one run: full | partial | unavailable | not configured (same rules as measures.source_status)."""
+    g = lambda k, d="": str(run.get(k, d) or d)
+    try:
+        ok, n = int(float(g("ct_ok", "0"))), int(float(g("ct_searches", "0")))
+    except ValueError:
+        ok, n = 0, 0
+    ct = g("ct_status") or ("not run" if n == 0 else "full" if ok == n else "partial" if ok else "unavailable")
+    yn = lambda k: "full" if g(k) == "yes" else ("not run" if g(k) == "not run" else "unavailable")
+    return {"new-domain list": yn("nrd_ok"), "certificate logs": ct, "OpenPhish": yn("openphish_ok"),
+            "Phishing.Database": yn("phishdb_ok"),
+            "Google Safe Browsing": g("google_status") or ("full" if g("google_ok", "yes") == "yes" else "unavailable"),
+            "_ct": f"{ok}/{n}"}
+
+def _gaps_txt(s):
+    """The real observation intervals of the feeds, from summary['feed_poll_gaps']."""
+    g = s.get("feed_poll_gaps") or {}
+    if not g:
+        return ""
+    med = max(v["median"] for v in g.values()); mx = max(v["max"] for v in g.values())
+    over = sum(v.get("over_9h", 0) for v in g.values())
+    return (f" (feeds read every {med:g} h in the median, longest gap {mx:g} h"
+            + (f"; {over} gaps over 9 h" if over else "") + ")")
+
+def _hrs(h):
+    """Hours as plain words: '18 h', or '2.5 days' from 48 hours on."""
+    return f"{h:g} h" if abs(h) < 48 else f"{h / 24:.1f} days"
+
+def _quality_html(s, runs):
+    lt = s.get("lead_time") or s.get("early_warning") or {}
+    cv, pr, cq, ch = s.get("coverage", {}), s.get("precision", {}), s.get("cluster_quality", {}), s.get("channels", {})
+    med = lt.get("median_hours_ahead")
+    feeds = "; ".join(f'{k}: {v["covered"]} of {v["n"]}' for k, v in (cv.get("by_feed") or {}).items())
+    gl = lt.get("google") or {}
+    gtxt = (f' Google (reported apart – only checked once Brand Watch has a find): {gl.get("listed_at_detection", 0)} already '
+            f'listed when found, {gl.get("listed_later", 0)} listed later.') if gl else ""
+    pre = lt.get("pre_existing", 0)
+    auc_t = lambda k: f'{pr[k]:.2f}' if pr.get(k) is not None else "–"
+    an = pr.get("auc_n") or {}
+    cards = [
+        ("Threat-intelligence lead time", f'{lt.get("found_before_listing", 0)} of {lt.get("finds_later_listed", 0)}',
+         "finds that later appeared on OpenPhish or Phishing.Database were reported here first"
+         + (f" – median {_hrs(med)} earlier" if med is not None else "")
+         + f' ({lt.get("same_run", 0)} in the same run, {lt.get("listed_before_we_found", 0)} listed before we found them). '
+           f'Times of our runs, not the start of an attack' + _gaps_txt(s) + '.'
+         + (f' {lt["uncertain_dates"]} with an uncertain listing time (a failed or missed poll) are left out.' if lt.get("uncertain_dates") else "")
+         + (f" {pre} {'was' if pre == 1 else 'were'} already on a feed when the study began and {'is' if pre == 1 else 'are'} left out." if pre else "") + gtxt),
+        ("Reference-feed coverage", f'{cv["share"]:.0%}' if cv.get("share") is not None else "–",
+         f'{cv.get("covered", 0)} of {cv.get("evaluable", cv.get("listed_fakes", 0))} brand copies (site + brand) that newly appeared on the reference feeds were reported first, '
+         f'for the same brand{_ci(cv.get("ci"))}' + (f" ({feeds})" if feeds else "")
+         + (f'; same exact site name: {cv["exact_host_covered"]} of {cv.get("exact_host_evaluable", "–")}' if cv.get("exact_host_covered") is not None else "")
+         + (f'; {cv["uncertain"]} undecidable after a failed or missed poll, left out of the share' if cv.get("uncertain") else "")
+         + (f'; {cv["already_in_other_baseline"]} already in the other feed at the start, left out' if cv.get("already_in_other_baseline") else "")
+         + ". Coverage of these feeds, not of all phishing."),
+        ("Precision (strict)", f'{pr["precision"]:.0%}' if pr.get("precision") is not None else "–",
+         (f'impersonation among {pr["judged"]} reviewed finds{_ci(pr.get("ci"))}; with "suspicious" counted: '
+          f'{pr["precision_broad"]:.0%}{_ci(pr.get("ci_broad"))}' + (f'; reviewer agreement κ = {pr["kappa"]}' if pr.get("kappa") is not None else "")
+          + (f'; κ {pr["kappa_note"]} (raw agreement {pr["raw_agreement"]:.0%})' if pr.get("kappa_note") else "")
+          + ". Review: " + ("design-weighted sample" if "stratified" in pr.get("design", "") else "all finds") + ", score-blind.")
+         if pr.get("precision") is not None else "Score-blind manual review is added at the end of the study."),
+        ("Rule score vs URL model", f'{auc_t("auc_priority_points")} vs {auc_t("auc_model_score")}',
+         f'AUC on the review labels ({pr.get("auc_basis", "reviewed finds")}; impersonation vs legitimate; 1 = perfect, 0.5 = chance), points alone – threat-intel '
+         f'listing is not included. Among finds not listed by threat intel: {auc_t("auc_priority_points_not_listed")}. '
+         f'Points + listing combined: {auc_t("auc_points_plus_intel")}.'
+         + (f' Based on {an.get("impersonation", 0)} impersonation vs {an.get("legitimate", 0)} legitimate.' if an else "")),
+        ("Collection channels", f'{ch.get("new_domain_list_only", 0)} / {ch.get("certificate_logs_only", 0)} / {ch.get("both", 0)}',
+         "finds seen only in the new-domain list / only in certificate logs / in both"
+         + (f'; certificate finds from Latin searches {ch.get("ct_latin_query", 0)}, from Arabic-name searches {ch.get("ct_arabic_query", 0)}' if "ct_latin_query" in ch else "")),
+        ("Lifecycle", f'{s.get("became_live", 0)} ↑ {s.get("went_inactive", 0)} ↓',
+         "became active after an observed inactive state / went inactive (going offline does not make an alert wrong; "
+         "failed checks are logged, never read as offline)"),
+        ("Manual cluster precision", f'{cq["precision"]:.0%}' if cq.get("precision") is not None else "–",
+         (f'{cq.get("related", 0)} of {cq.get("reviewed", 0)} reviewed clusters judged related{_ci(cq.get("ci"))}. '
+          "Unit: one cluster. Does not measure related finds split across clusters." ) if cq.get("reviewed") else "Clusters are reviewed by hand at the end."),
+    ]
+    q = "".join(f'<div class="qcard"><span class="k">{k}</span><b>{v}</b><span class="h">{html.escape(h)}</span></div>' for k, v, h in cards)
+    thr, _last = [], None
+    for t in pr.get("by_threshold") or []:          # show a threshold only where it changes which finds count
+        if t["n"] != _last: thr.append(t); _last = t["n"]
+    bi = pr.get("by_intel") or {}
+    intel = (" Separately, by threat-intel status: " + "; ".join(f'{k} {v["precision"]:.0%} of {v["n"]}' for k, v in bi.items()) + ".") if bi else ""
+    thr_html = ("<h4>Precision at each score threshold (manual review)</h4>"
+                f"<p class='lmuted'>Raw Brand Impersonation Priority Score points only – listed finds are not pushed to the top.{intel} "
+                f"Method: {html.escape(pr.get('design', ''))}; {html.escape(pr.get('blinding', ''))}.</p>"
+                "<table class='by'><thead><tr><th>Score ≥</th><th>Reviewed</th>"
+                "<th>Strict precision</th><th>95% CI</th></tr></thead><tbody>"
+                + "".join(f"<tr><td>{'all' if t['min_points'] < 0 else t['min_points']}</td><td>{t['n']}</td><td>{t['precision']:.0%}</td>"
+                          f"<td>{_ci(t['ci']).replace(' (95% CI ', '').rstrip(')')}</td></tr>" for t in thr)
+                + "</tbody></table>") if thr else ""
+    misses = cv.get("misses") or {}
+    miss = ("<p class='sub'><b>Why listed brand copies were missed:</b> " + "; ".join(f"{html.escape(k)} ({v})" for k, v in misses.items()) + ".</p>") if misses else ""
+    dots = ""
+    for _, r in runs.tail(10).iterrows():
+        st = _src_state(r)
+        cell = lambda n: (f'<span class="dot2 {DOT.get(st[n], "bad")}" title="{st[n]}"></span>'
+                          + (f'<span class="lmuted"> {st["_ct"]}</span>' if n == "certificate logs" else ""))
+        when = (str(r.get("run_at", "") or r["date"])[5:16].replace("T", " ") + (" · light" if r.get("mode") == "light" else ""))
+        dots += (f'<tr><td class="num">{html.escape(when)}</td>' + "".join(f'<td>{cell(n)}</td>' for n in SRC_NAMES)
+                 + f'<td class="lmuted">{html.escape(r.get("notes", ""))}</td></tr>')
+    health = (f'<div class="tablewrap"><table class="by health"><thead><tr><th>Run</th><th>Domains</th><th>Certs</th><th>OpenPhish</th>'
+              f'<th>PhishDB</th><th>Google</th><th>Notes</th></tr></thead><tbody>{dots}</tbody></table></div>'
+              '<p class="lmuted"><span class="dot2 ok"></span> full · <span class="dot2 part"></span> partial · <span class="dot2 bad"></span> unavailable · '
+              '<span class="dot2 off"></span> not configured or nothing to check. Certificates: successful / planned searches (Latin + Arabic).</p>')
+    method = ("<details class='method'><summary>How the Brand Impersonation Priority Score works</summary><table class='by'><tbody>"
+              "<tr><td><b>Listed</b></td><td>threat intelligence (Google, OpenPhish, Phishing.Database, urlscan) lists it as malicious. "
+              "That is a known threat, not proof that it impersonates the brand – only manual review establishes that.</td></tr>"
+              "<tr><td>+2</td><td>resolves to its own server, or a site published on a hosting platform</td></tr>"
+              "<tr><td>+1</td><td>resolves only via the registrar's default DNS (often a placeholder page)</td></tr>"
+              "<tr><td>+1</td><td>MX configured (mail routing set up – not proof that mail is sent)</td></tr>"
+              "<tr><td>+1</td><td>deceptive spelling: look-alike letters, other-alphabet letters or a typo</td></tr>"
+              "<tr><td>+1</td><td>action word next to the brand (login, pay, track, parcel, verify …)</td></tr>"
+              "<tr><td>+1</td><td>risky ending (≥90% phishing in our 22,256-link research dataset – a balanced, constructed "
+              "dataset, so this is not the real-world share of phishing on that ending)</td></tr>"
+              "<tr><td>+1</td><td>registered in the last 30 days</td></tr>"
+              "<tr><td>−1</td><td>parked or for sale</td></tr>"
+              "<tr><td colspan='2'>High ≥ 4 · Medium 2–3 · Low ≤ 1. The weights are expert-set, not a probability: their value is "
+              "checked against blind review (table above). The URL model's score is shown but not used, because every find contains "
+              "a brand name, which the model already treats as a phishing sign. Optional urlscan.io screenshots are submitted as "
+              "'unlisted' scans of the suspected site only – never customer or confidential links.</td></tr></tbody></table></details>")
+    return f'<div class="qgrid">{q}</div>{thr_html}{miss}{method}<h4>Data sources, last 10 runs</h4>{health}'
+
+def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole study"):
+    f, runs, s, where = bw_load()
+    if f is None or runs is None or len(runs) == 0:
+        return ('<div class="result"><section class="block"><h3>Brand Watch is not connected yet</h3>'
+                '<p class="sub">The daily job has not saved any results yet, or BRANDWATCH_DATA_URL is not set. '
+                'See the setup guide, part E.</p></section></div>'), None
+    last = runs["date"].max()
+    v = f
+    if brand not in ("All", None):  v = v[v["brand"] == brand]
+    if sector not in ("All", None): v = v[v["sector"] == sector]
+    if prio not in ("All", None):   v = v[v["priority"] == prio]
+    if status not in ("All", None):
+        v = v[v["dns_status"].isin(STATUS_FILTER.get(status, [status]))]
+    days = PERIODS.get(period)
+    if days:
+        v = v[v["first_seen"] >= (dt.date.fromisoformat(last) - dt.timedelta(days=days - 1)).isoformat()]
+    pc = v["priority"].value_counts()
+    act = int(pc.get("Listed", 0) + pc.get("High", 0))
+    latest = runs.iloc[-1]
+    srcs = _src_state(latest)
+    down = [f"{n} {st}" + (f" ({srcs['_ct']})" if n == "certificate logs" and st == "partial" else "")
+            for n, st in srcs.items() if not n.startswith("_") and st not in FINE]
+    health = (f'<span class="health ok">● every source that was needed answered fully on the last run</span>' if not down
+              else f'<span class="health warn">● last run: {html.escape("; ".join(down))}</span>')
+    stale = ""
+    fin = latest.get("finished_utc", "") if hasattr(latest, "get") else ""
+    try:
+        age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(fin)).total_seconds() / 3600 if fin else None
+    except ValueError:
+        age_h = None
+    if age_h is not None and age_h > 14:                   # runs every 6 hours: two missed runs in a row
+        span = f"{age_h / 24:.1f} days" if age_h >= 48 else f"{age_h:.0f} hours"
+        stale = (f'<div class="stale">⚠ No successful run for {span} (last: {html.escape(fin)} UTC). '
+                 f'These results may be out of date – check the Actions tab on GitHub.</div>')
+    strip = "".join(f'<span class="s-{PRIO_CLS[p]}" style="width:{pc.get(p, 0) / max(len(v), 1) * 100:.2f}%"></span>' for p in PRIOS)
+    legend = "".join(f'<span class="lg"><i class="s-{PRIO_CLS[p]}"></i>{p} <b>{int(pc.get(p, 0))}</b></span>' for p in PRIOS)
+    week_ago = (dt.date.fromisoformat(last) - dt.timedelta(days=6)).isoformat()
+    lt, cv = (s.get("lead_time") or s.get("early_warning") or {}), s.get("coverage", {})
+    med = lt.get("median_hours_ahead")
+    kpis = [
+        (int(v["dns_status"].isin(ACTIVE).sum()), "active suspected copies", "own server or a hosting-platform site"),
+        (int(pc.get("Listed", 0)), "listed by threat intel", "Google, phishing feeds or urlscan"),
+        (int((v["first_seen"] >= week_ago).sum()), "new this week", f"since {week_ago}"),
+        (int((v["became_live"] != "").sum()), "became active later", "no address when found, active later"),
+        (int(v.loc[v["cluster"] != "", "cluster"].nunique()), "infra clusters", "shared server or set-up – a lead"),
+        (_hrs(med) if med is not None else "–", "ahead of the feeds", "median threat-intel lead time"),
+    ]
+    k_html = "".join(f'<div class="kpi"><b>{x}</b><span class="k">{k}</span><span class="h">{h}</span></div>' for x, k, h in kpis)
+    scope = "" if (brand, sector, prio, status) == ("All",) * 4 else " (filtered)"
+    feed = _feed_rows(v)
+    table = (f'<div class="tablewrap"><table class="alerts feed"><thead><tr><th>Priority</th><th>Website (as text) · details</th><th>Why</th>'
+             f'<th>Evidence</th><th>What to do</th></tr></thead><tbody>{feed}</tbody></table></div>'
+             if feed else '<p class="sub">No finds match these filters.</p>')
+    more = f'<p class="sub">Showing the 120 most urgent of {len(v)}; all are in the download.</p>' if len(v) > 120 else ""
+    page = (f'<div class="result bw">'
+            f'{stale}<section class="summary bwhero"><div class="herotop"><h2>{act} suspected brand cop{"ies" if act != 1 else "y"} need{"" if act != 1 else "s"} review{scope}</h2>{health}</div>'
+            f'<p class="sub">Watching {len(BW_BRANDS)} Egyptian and Gulf brands since {s.get("study_start", runs["date"].min())} · '
+            f'{len(runs)} runs ({s.get("runs_full", len(runs))} full daily runs + 6-hourly checks) · last run {html.escape((s.get("last_run_at", "") or last)[:16].replace("T", " "))} UTC ({where}) · rules {html.escape(s.get("rules_version", "") or "–")} · {len(v)} finds{" in this selection" if scope or days else ""}. '
+            f'Found automatically, so each is a suspected copy – check the evidence before acting. Shown as text only – never open them.</p>'
+            f'<div class="stack">{strip}</div><div class="legend">{legend}</div><div class="kpis">{k_html}</div></section>'
+            f'<div class="two bw2"><section class="block"><h3>Threats by brand</h3><p class="sub">Coloured by priority.</p>{_brand_bars(v)}</section>'
+            f'<section class="block"><h3>New finds per day</h3><p class="sub">Coloured by priority (up to the last 30 days).</p>{_daily_svg(v, last, s.get("study_start") or runs["date"].min())}</section></div>'
+            f'<section class="block"><h3>Threat feed</h3><p class="sub">Ordered by the Brand Impersonation Priority Score. '
+            f'"Review &amp; report" opens a report form or an e-mail draft for a person to check and send – never the site itself.</p>{table}{more}</section>'
+            f'<section class="block"><h3>Shared-infrastructure clusters</h3><p class="sub">Finds that share a server, or the same name '
+            f'servers and registrar within 14 days. A lead for investigation, not proof of one attacker.</p>{_clusters_html(v)}</section>'
+            f'<section class="block"><h3>How well Brand Watch works</h3><p class="sub">Whole study, recomputed every morning. '
+            f'Unit: one unique suspected copy (name + brand).</p>'
+            f'{_quality_html(s, runs)}</section></div>')
+    out = Path("brand_watch_report.csv")
+    cols = ["priority", "points", "reasons", "host", "brand", "sector", "first_seen", "channels", "ct_queries", "registered", "dns_status",
+            "first_dns_status", "became_live", "went_inactive", "mx", "match_type", "intel_status", "google_first",
+            "openphish_first", "phishdb_first", "urlscan_verdict", "model_score", "registrar", "abuse_email", "cluster",
+            "cluster_reason", "rules_version"]
+    cols = [c for c in cols if c in v]
+    v[cols].to_csv(out, index=False, encoding="utf-8-sig")
+    return page, str(out)
+
 # Step E4 – The interface: 'Check one link' + 'Check a list' (dashboard) + 'About', then launch
 
 CSS = """
@@ -788,7 +1196,59 @@ CSS += """
 .about h3{font-size:18px;margin:22px 0 6px} .about h3:first-child{margin-top:0}
 .about ul{margin:6px 0 0 18px;padding:0} .about li{margin:3px 0} .about a{color:var(--brand)}
 .about table{border-collapse:collapse;font-size:14px;margin-top:8px} .about td,.about th{padding:6px 14px 6px 0;border-bottom:1px solid #EEF1F4;text-align:left}
-@media (max-width:760px){ .lrow{grid-template-columns:1fr;gap:4px} }
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:30px;line-height:1.05;font-weight:700;color:var(--ink)} .kpi .k{font-weight:600;font-size:14px} .kpi .h{font-size:12.5px;color:var(--muted);line-height:1.35}
+.s-critical{background:#8E1B1B} .s-high{background:#C2410C} .s-medium{background:#B7791F} .s-low{background:#AEB8C4}
+.bwhero .herotop{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.health{font-size:13px;font-weight:600;white-space:nowrap} .health.ok{color:var(--safe)} .health.warn{color:#9A5B00}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:-8px 0 4px;font-size:13px;color:var(--muted)}
+.legend .lg{display:inline-flex;align-items:center;gap:6px} .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend b{color:var(--ink)}
+.bwrow{display:grid;grid-template-columns:118px 1fr 112px;gap:12px;align-items:center;padding:5px 0;font-size:14px}
+.bwrow .bt{display:flex;height:14px;background:#EEF1F4;border-radius:7px;overflow:hidden} .bwrow .bt span{display:block;height:100%}
+.bwrow .bv{font-variant-numeric:tabular-nums} .bwrow em{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:4px}
+.two.bw2{grid-template-columns:1fr 1fr}
+svg.daily{width:100%;height:auto;font-family:inherit} svg.daily text{font-size:10.5px;fill:#6B7A8C}
+.tablewrap{overflow-x:auto}
+table.feed td{font-size:13.5px} table.feed .reasons-cell{font-size:12.5px;color:#3C4A5C;max-width:230px;line-height:1.45}
+table.feed .act div{margin-bottom:4px} table.feed .act a{color:var(--brand);font-weight:600;font-size:12.5px;text-decoration:none}
+.pts{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#EEF1F4;color:#3C4A5C;margin:0 4px 4px 0}
+.chip.bad{background:var(--crit-bg);color:var(--crit)} .chip.warn{background:var(--med-bg);color:#6E4C06} .chip.clu{background:#EAF1FA;color:var(--brand)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ccard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.ccard .ctop{display:flex;justify-content:space-between;font-size:14px} .ccard .ctop span{color:var(--muted);font-size:12.5px}
+.ccard .cwhy{font-size:12.5px;color:var(--brand);margin:6px 0} .ccard ul{margin:4px 0 0 16px;padding:0;font-size:12.5px} .ccard code{font-size:12px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 10px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.qcard .k{font-weight:600;font-size:13.5px} .qcard b{font-size:26px;line-height:1.1} .qcard .h{font-size:12.5px;color:var(--muted);line-height:1.4}
+.stale{background:var(--med-bg);color:#6E4C06;border:1px solid #E8C77A;border-radius:12px;padding:12px 16px;font-weight:600;margin-bottom:12px}
+.dot2.part{background:#D08A1E!important} .dot2.off{background:#C5CBD3!important}
+details.act-d summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:12.5px} details.act-d p{font-size:11.5px!important;margin:4px 0}
+details.method{margin:10px 0 14px;font-size:13.5px} details.method summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.bw h4{font-size:14px;margin:14px 0 6px}
+table.health,table.health *{font-family:inherit!important} table.health td,table.health th{font-size:12.5px;padding:6px 8px;white-space:nowrap;text-align:left!important} table.health td:last-child{white-space:normal}
+.idn{font-size:11.5px;margin-top:2px}
+#bwbar2{margin-top:-14px!important} .dot2{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dot2.ok{background:var(--safe)} .dot2.bad{background:var(--crit)}
+.warnline{color:#6E4C06!important}
+#bwbar,#bwbar2{align-items:flex-end;gap:12px;background:transparent!important;border:none!important;box-shadow:none!important}
+#bwbar .block,#bwbar .form,#bwbar2 .block,#bwbar2 .form{background:transparent!important;border:none!important;box-shadow:none!important}
+#bwbar .wrap,#bwbar2 .wrap{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+.result table.alerts,.result table.by{border:none!important;box-shadow:none!important;outline:none!important}
+.result table.alerts tr,.result table.by tr{border-left:none!important;border-right:none!important}
+#bwrefresh{background:var(--brand)!important;color:#fff!important;border:none!important;border-radius:10px!important;font-weight:600!important;min-height:42px}
+@media (max-width:760px){ .lrow{grid-template-columns:1fr;gap:4px} .bwrow{grid-template-columns:1fr} .two.bw2{grid-template-columns:1fr}
+  .tab-container{flex-wrap:wrap!important;white-space:normal!important;row-gap:4px}
+  .tab-container button{padding:6px 8px!important;font-size:13.5px!important}
+  .gradio-container,.main,.wrap,.contain{min-width:0!important;max-width:100vw!important}
+  #bwbar,#bwbar2{flex-wrap:wrap!important} #bwbar>*,#bwbar2>*{min-width:100%!important}
+  #bwbar .form,#bwbar2 .form{flex-wrap:wrap!important;gap:6px 10px!important}
+  #bwbar .form>*,#bwbar2 .form>*{min-width:calc(50% - 5px)!important;flex:1 1 calc(50% - 5px)!important;padding:4px 0!important}
+  #bwbar,#bwbar2{gap:6px!important;margin-top:0!important} }
+@media (max-width:480px){ #tabs .tab-wrapper .tab-container button{padding:8px 6px!important;font-size:12.5px!important} }
 """
 
 LIVE_LABEL = ("Also run the live check – sends the cleaned link to Google Safe Browsing and its domain name to the "
@@ -825,6 +1285,13 @@ link contains private information.</li>
 <li>The engine was trained on {ENG.get("dev_links", 0):,} links; phishing changes fast, so it needs regular retraining.</li></ul>
 <p class="lmuted">Bachelor thesis prototype, Business Informatics, German International University (GIU), 2026. Method extends Dirchaoui et al. (2026).</p>
 </div>"""
+
+# Page margins on phones. Gradio prefixes everything in CSS with its own container classes, so rules about the outer
+# page itself have to go into the page head instead.
+MOBILE_HEAD = """<style>.gradio-container.gradio-container{max-width:min(980px,100vw)!important;min-width:0!important}
+@media (max-width:480px){
+  .gradio-container.gradio-container{padding-left:8px!important;padding-right:8px!important}
+  .gradio-container .main{padding-left:4px!important;padding-right:4px!important} }</style>"""
 
 # keep the page in light mode, so the colours always look as designed
 HEAD = """<script>
@@ -867,7 +1334,7 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
     </header>""")
 
     with gr.Tabs(elem_id="tabs"):
-        with gr.Tab("Check one link"):
+        with gr.Tab("Check a link"):
             gr.HTML(elem_classes="plain", padding=False, value="""<p class="lead">Paste a link from an ad, comment,
             message or email. A machine-learning engine rates its risk from the URL text alone and shows you why.</p>""")
             with gr.Row(elem_id="checkbar", equal_height=True):
@@ -887,7 +1354,7 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
                 fb_send = gr.Button("Send feedback", elem_id="fbbtn")
                 fb_status = gr.HTML(elem_classes="plain", padding=False)
 
-        with gr.Tab("Check a list (dashboard)"):
+        with gr.Tab("Check a list"):
             gr.HTML(elem_classes="plain", padding=False, value="""<p class="lead">Check all links of a campaign at once –
             for example the links in your ads, in comments under your posts, or in influencer posts. Upload a CSV or Excel
             file with a <b>url</b> column (extra columns such as <b>channel</b> are kept), or paste one link per line.</p>""")
@@ -909,7 +1376,20 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
             alerts_out = gr.HTML(elem_classes="plain", padding=False)
             report_out = gr.File(label="Download the full report (CSV, opens in Excel)", elem_id="report")
 
-        with gr.Tab("About & privacy"):
+        with gr.Tab("Brand Watch"):
+            gr.HTML('<div class="lead">Every morning: new websites that copy Egyptian and Gulf brands – checked, prioritised, grouped and ready to report.</div>', elem_classes="plain", padding=False)
+            with gr.Row(elem_id="bwbar"):
+                bw_brand = gr.Dropdown(bw_brands(), value="All", label="Brand", scale=2)
+                bw_sector = gr.Dropdown(bw_sectors(), value="All", label="Sector", scale=2)
+                bw_prio = gr.Dropdown(["All"] + PRIOS, value="All", label="Priority", scale=2)
+            with gr.Row(elem_id="bwbar2"):
+                bw_status = gr.Dropdown(["All"] + list(STATUS_FILTER), value="All", label="Website status", scale=2)
+                bw_period = gr.Dropdown(list(PERIODS), value="Whole study", label="Period", scale=2)
+                bw_refresh = gr.Button("Refresh", elem_id="bwrefresh", scale=2)
+            bw_out = gr.HTML(elem_classes="plain", padding=False)
+            bw_file = gr.File(label="Download these finds (CSV, opens in Excel)", elem_id="report")
+
+        with gr.Tab("About"):
             gr.HTML(about_html(), elem_classes="plain", padding=False)
 
     gr.HTML(elem_classes="plain", padding=False, value=f"""<div class="app-foot">How it works: each link is cleaned with the
@@ -925,6 +1405,11 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
     check_button.click(check_one, [url_input, live_one], one_out)
     url_input.submit(check_one, [url_input, live_one], one_out)
     fb_send.click(send_feedback, [last, fb_answer, fb_comment], [last, fb_status])
+    bw_in = [bw_brand, bw_sector, bw_prio, bw_status, bw_period]
+    for ev in (bw_brand.change, bw_sector.change, bw_prio.change, bw_status.change, bw_period.change):
+        ev(bw_view, bw_in, [bw_out, bw_file])
+    bw_refresh.click(lambda *a: (bw_load(force=True), bw_view(*a))[1], bw_in, [bw_out, bw_file])
+    demo.load(bw_view, bw_in, [bw_out, bw_file])
     file_in.change(group_choices, file_in, group_in)
     list_button.click(check_list, [file_in, paste_in, group_in, live_list], [summary_out, alerts_out, report_out])
     demo_button.click(lambda: "demo_campaign_links.csv", None, file_in)
@@ -933,5 +1418,5 @@ if __name__ == "__main__":
     # Render gives the port in $PORT and needs 0.0.0.0; on your laptop it opens http://127.0.0.1:7860
     import os
     on_server = "PORT" in os.environ
-    demo.queue(default_concurrency_limit=2).launch(theme=THEME, css=CSS, head=HEAD, ssr_mode=False,
+    demo.queue(default_concurrency_limit=2).launch(theme=THEME, css=CSS, head=HEAD + MOBILE_HEAD, ssr_mode=False,
                 server_name="0.0.0.0" if on_server else "127.0.0.1", server_port=int(os.environ.get("PORT", 7860)))

@@ -1,0 +1,26 @@
+PASS match aramex-track-parcel.com 
+PASS match vodafone-eg-bill.xyz 
+PASS match em1ratespost.top 
+PASS match vodafcne-cash.com 
+PASS match banquemisr-login.net 
+PASS Arabic brand name in an IDN host 
+PASS Arabic everyday word is not a brand (طلبات = 'orders' is not matched) 
+PASS no match egypthosts.com 
+PASS no match vodafone.ua 
+PASS no match etisalat.com.ng 
+PASS no match ooredoo.tn 
+PASS no match yodafone.cn 
+PASS no match vodafone.com.eg 
+PASS no match www.aramex.com 
+PASS no match cib.com.eg 
+PASS no match postmaster.com 
+PASS no match datalabs.net 
+PASS no match wesalik.com 
+PASS no match instagram.com 
+PASS no match github.io 
+PASS keyword glued to an action word still caught (saliktopup) 
+PASS short keyword not inside a word ('cib' in 'ascibe') 
+PASS Platform site owner = full host 
+PASS Normal site owner = registered domain 
+PASS Netlify counted as platform 
+TOTAL 25 / 25

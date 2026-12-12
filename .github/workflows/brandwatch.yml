@@ -1,0 +1,90 @@
+# Brand Watch – two speeds on GitHub's free servers; results saved in brandwatch/data/
+#   full  run once a day  04:17 UTC: new-domain list, re-checks of earlier finds, urlscan, and everything below
+#   light run every 6 h   10:17, 16:17, 22:17 UTC: certificate-log candidates and the two feeds; new candidates get
+#                         DNS + registry enrichment; Google checks; scoring
+# Why: each source is checked about as often as it changes (the new-domain list is daily; the feeds update every few
+# hours; the average phishing campaign lasts about 21 hours). Minute 17 avoids GitHub's busy start of the hour.
+# Times stay in UTC on purpose: runs are then exactly 6 hours apart all year (a local-time schedule would give 5- and
+# 7-hour gaps on the nights clocks change) and match the UTC-dated new-domain files. 04:17 UTC = 06:17 Cairo in winter
+# (07:17 during Egyptian summer time).
+name: Brand Watch
+
+on:
+  schedule:                         # one line per occurrence, so each run knows which occurrence it belongs to
+    - cron: "17 4 * * *"            # full
+    - cron: "17 10 * * *"           # light
+    - cron: "17 16 * * *"           # light
+    - cron: "17 22 * * *"           # light
+  workflow_dispatch:                # "Run workflow" button for a manual run
+    inputs:
+      mode:
+        description: "full or light"
+        required: true
+        default: "full"
+        type: choice
+        options: [full, light]
+
+permissions:
+  contents: write                   # needed to save the results back into the repository
+  actions: read                     # needed to read this run's creation time
+
+concurrency:
+  group: brandwatch                 # never two runs at once (they would write the same files)
+  cancel-in-progress: false
+  queue: max                        # queue up to 100 waiting runs (default: a newer run replaces a pending one).
+                                    # GitHub may still delay or drop scheduled events and does not strictly
+                                    # guarantee order: the real gaps between feed downloads are recorded, and a
+                                    # gap over 9 hours makes a new listing's time "uncertain"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the same libraries as the platform
+        run: pip install -r requirements.txt
+
+      - name: Choose the mode and the scheduled occurrence
+        id: mode
+        run: |
+          case "${{ github.event.schedule }}" in
+            "17 4 * * *")  echo "mode=full"  >> "$GITHUB_OUTPUT"; echo "at=04:17" >> "$GITHUB_OUTPUT" ;;
+            "17 10 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=10:17" >> "$GITHUB_OUTPUT" ;;
+            "17 16 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=16:17" >> "$GITHUB_OUTPUT" ;;
+            "17 22 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=22:17" >> "$GITHUB_OUTPUT" ;;
+            *)             echo "mode=${{ inputs.mode || 'full' }}" >> "$GITHUB_OUTPUT"; echo "at=" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: When GitHub created this run
+        id: created
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # the scheduled occurrence is worked out from the CREATION time, so a run that waits long in the queue keeps
+        # its own date; if the lookup fails the run still goes ahead and its notes say the time was reconstructed
+        run: echo "at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Run Brand Watch
+        env:
+          GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
+          URLSCAN_API_KEY: ${{ secrets.URLSCAN_API_KEY }}   # optional: safe screenshots; leave the secret out to skip
+        run: python -m brandwatch.pipeline ${{ steps.mode.outputs.mode }} "${{ steps.mode.outputs.at }}" "${{ steps.created.outputs.at }}"
+
+      - name: Save the results
+        run: |
+          git config user.name "brand-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brandwatch/data
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Brand Watch ${{ steps.mode.outputs.mode }} run $(date -u +%FT%H:%M) [skip render]"
+            git pull --rebase
+            git push
+          fi

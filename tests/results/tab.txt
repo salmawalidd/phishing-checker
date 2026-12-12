@@ -1,0 +1,32 @@
+engine: Hybrid (stacked) | 47 features | cost threshold 0.19
+                                                                      test result                                                                   detail
+0             Headline counts Listed + High, says 'suspected' and 'review'   PASS                                     8 suspected brand copies need review
+1                Report links sit behind a 'check the evidence first' step   PASS                                                                       22
+2   Score terms: Listed, MX configured, Brand Impersonation Priority Score   PASS                                                                         
+3                                                      Rules version shown   PASS                                                                         
+4                                            No link points at a fake site   PASS                                                                       52
+5                               Google report link carries the encoded URL   PASS                                                                         
+6                                         Registrar abuse e-mail prefilled   PASS                                                                         
+7                                             Arabic domain shown readably   PASS                                                                         
+8                                              Every feed row has a reason   PASS                                                                       22
+9                                       Registrar e-mail is non-accusatory   PASS                                                                         
+10              Health headline shows partial sources (not 'all answered')   PASS                                                                         
+11                      Health table has a partial state and search counts   PASS                                                                         
+12                                           Measures renamed and caveated   PASS                                                                         
+13                              Download = all finds with readable columns   PASS             ['priority', 'points', 'reasons', 'host', 'brand', 'sector']
+14                                                            Brand filter   PASS                                                                        8
+15                                                           Sector filter   PASS                                  {'Al Rajhi Bank', 'CIB', 'Banque Misr'}
+16                                                         Priority filter   PASS                                                                        5
+17                                                           Status filter   PASS                                                       {'live', 'hosted'}
+18                                   Platform site shown with its platform   PASS                                                                         
+19                                                           Period filter   PASS                                                                         
+20                                                 Empty selection handled   PASS                                                                         
+21                          Clusters shown with evidence, framed as a lead   PASS                                                                         
+22                Quality section: renamed measures, intervals, thresholds   PASS                                                                         
+23                                       Feed rows show collection channel   PASS                                                                         
+24                                                        Dropdown choices   PASS  ['All', 'Bank', 'Government', 'Payments', 'Post & delivery', 'Telecom']
+25                                           Stale data warning after 36 h   PASS                                                                         
+26                                                   No warning when fresh   PASS                                                                         
+27                     Older data format still loads (Confirmed -> Listed)   PASS                                     0 suspected brand copies need review
+28                                               No data: friendly message   PASS                                                                         
+TOTAL 29 / 29

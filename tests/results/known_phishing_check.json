@@ -1,0 +1,36 @@
+{
+ "source": "Phishing.Database phishing-links-ACTIVE.txt (GitHub mitchellkrogza/Phishing.Database)",
+ "downloaded": "2026-12-06",
+ "input_file": "pdb_active.txt",
+ "input_sha256": "be4a179b3ac92b7135595b459c2c9867fe681c12209489dd99517db8407a67c6",
+ "raw_lines": 789054,
+ "unique_hosts": 430046,
+ "matched_hosts": 239,
+ "brands_with_matches": 11,
+ "by_brand": {
+  "Vodafone": 146,
+  "Etisalat / e&": 27,
+  "Saudi Post (SPL)": 25,
+  "Emirates Post": 16,
+  "Aramex": 14,
+  "InstaPay": 3,
+  "Emirates NBD": 3,
+  "Mashreq": 2,
+  "Salik": 1,
+  "Fawry": 1,
+  "Ooredoo": 1
+ },
+ "by_match_type": {
+  "name": 223,
+  "typo": 16
+ },
+ "brands_without_matches": [
+  "CIB",
+  "Banque Misr",
+  "Egypt Post",
+  "Talabat",
+  "Al Rajhi Bank",
+  "Absher"
+ ],
+ "rules_version": "bw-3.6 (2026-12-12)"
+}

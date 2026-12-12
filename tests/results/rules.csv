@@ -1,0 +1,73 @@
+test,result,detail
+"Google with nothing to check = 'not needed', not 'full'",PASS,not needed
+A feed's baseline is ITS first successful download (OpenPhish day 1),PASS,"[['aramex-old-op.com', 'aramex-old-op.com', 'Aramex', 'openphish', '2026-12-01', '2026-12-01T04:17:00', 'yes', '', '', '', '', '', 'https://aramex-old-op.com/']]"
+Initial DNS failures are counted in the run's dns_errors,PASS,1
+Initial failed check logged as check_error with dns_check,PASS,"[['2026-12-01', '2026-12-01T04:17:00', 'aramex-track-one.com', 'Aramex', 'check_error', 'inconclusive', 'unknown', '', '', 'no', 'not listed']]"
+"Feed that failed on day 1: its first successful snapshot (day 2) is baseline, not 'new'",PASS,"['aramex-old-pdb.com', 'Aramex', 'phishdb', '2026-12-02', '2026-12-02T04:17:00', 'yes', '', '', '', '', '', 'https://aramex-old-pdb.com/']"
+"New OpenPhish entry on day 2: not baseline, previous download recorded",PASS,"['aramex-new-op.com', 'Aramex', 'openphish', '2026-12-02', '2026-12-02T04:17:00', 'no', '2026-12-01', '2026-12-01T04:17:00', 'no', '', '24.0', 'https://aramex-new-op.com/']"
+Entry first seen after an outage records the gap (prev_ok = last good download),PASS,"['aramex-gap-op.com', 'Aramex', 'openphish', '2026-12-04', '2026-12-04T04:17:00', 'no', '2026-12-02', '2026-12-02T04:17:00', 'yes', 'failed_poll', '48.0', 'https://aramex-gap-op.com/']"
+"Lead time: entry from a feed's first snapshot is pre-existing, never a negative lead",PASS,"{'basis': 'OpenPhish + Phishing.Database snapshots at every run; same brand; find name = entry host or its parent', 'unit': 'hours', 'finds_later_listed': 0, 'found_before_listing': 0, 'same_run': 0, "
+"Lead time: listing seen after an outage is 'uncertain', left out",PASS,"{'basis': 'OpenPhish + Phishing.Database snapshots at every run; same brand; find name = entry host or its parent', 'unit': 'hours', 'finds_later_listed': 0, 'found_before_listing': 0, 'same_run': 0, "
+"Coverage: find made inside an outage window is 'uncertain', not counted as covered",PASS,"{'unit': 'reference entry = host + brand', 'listed_fakes': 2, 'evaluable': 1, 'covered': 0, 'uncertain': 1, 'share': 0.0, 'ci': [0, 0.793], 'exact_host_covered': 0, 'exact_host_evaluable': 1, 'exact_h"
+Coverage excludes both feeds' baseline entries,PASS,2
+Coverage keeps one entry per host + brand (two brands on one host = two entries),PASS,4
+A find for one brand never covers another brand on the same host,PASS,"{'Aramex': {'n': 3, 'covered': 2}, 'Vodafone': {'n': 1, 'covered': 0}}"
+A sub-name find never covers a sibling (a.evil vs b.evil),PASS,"{'unit': 'reference entry = host + brand', 'listed_fakes': 4, 'evaluable': 4, 'covered': 2, 'uncertain': 0, 'share': 0.5, 'ci': [0.15, 0.85], 'exact_host_covered': 1, 'exact_host_evaluable': 4, 'exact"
+A registered-domain find covers a name under it; exact-host coverage reported apart,PASS,1
+Shared identity rule,PASS,"['login.aramex-track.com', 'aramex-track.com']"
+"Kappa undefined (one category only) -> None, not 1.0",PASS,
+Kappa still computed normally,PASS,0.5
+AUC unweighted,PASS,0.5
+Design-weighted AUC uses pair weights,PASS,0.75
+"CT parser: Arabic punycode, www and wildcard collapse to one site with the EARLIEST log time",PASS,"{'xn--mgba3aj3fl.com': '2026-12-08T07:00:00', 'nolog.xn--mgba3aj3fl.com': ''}"
+CT parser: old certificates and unrelated names dropped; malformed rows skipped,PASS,"{'xn--mgba3aj3fl.com': '2026-12-08T07:00:00', 'nolog.xn--mgba3aj3fl.com': ''}"
+CT parser: validity start is never stored as a log time,PASS,
+CT parser: hyphenated Arabic punycode matched,PASS,{'xn----0mc2ap2ene.net': '2026-12-09T11:00:00'}
+CT parser: unexpected answer = failed search,PASS,
+CT parser: invalid JSON = failed search,PASS,
+"DNS: no name server answered (NoNameservers) -> unknown, not no-dns",PASS,"{'dns_status': 'unknown', 'dns_check': 'inconclusive', 'ips': '', 'ipv6': '', 'mx': 'no', 'nameservers': 'ns1.example.net', 'ns_ok': 'yes'}"
+"DNS: address lookup timed out -> unknown, even when NS answered",PASS,"{'dns_status': 'unknown', 'dns_check': 'inconclusive', 'ips': '', 'ipv6': '', 'mx': 'no', 'nameservers': 'ns1.example.net', 'ns_ok': 'yes'}"
+"DNS: NXDOMAIN -> no-dns (definite), check complete",PASS,"{'dns_status': 'no-dns', 'dns_check': 'complete', 'ips': '', 'ipv6': '', 'mx': 'no', 'nameservers': '', 'ns_ok': 'yes'}"
+DNS: name exists but no address records -> no-dns,PASS,"{'dns_status': 'no-dns', 'dns_check': 'complete', 'ips': '', 'ipv6': '', 'mx': 'no', 'nameservers': 'ns1.example.net', 'ns_ok': 'yes'}"
+"DNS: IPv6-only host -> live, IPv6 kept separately",PASS,"{'dns_status': 'live', 'dns_check': 'complete', 'ips': '', 'ipv6': '2001:db8::1', 'mx': 'no', 'nameservers': 'ns1.example.net', 'ns_ok': 'yes'}"
+"DNS: address known but NS lookup failed -> live, check partial, name servers NOT confirmed",PASS,"{'dns_status': 'live', 'dns_check': 'partial', 'ips': '203.0.113.5', 'ipv6': '', 'mx': 'no', 'nameservers': '', 'ns_ok': 'no'}"
+"Priority: live with unconfirmed name servers earns +1 (default-DNS weight), not +2",PASS,"('Low', 1, 'resolves; name servers not confirmed +1')"
+"DNS: complete lookup -> name servers confirmed, +2",PASS,"({'dns_status': 'live', 'dns_check': 'complete', 'ips': '203.0.113.5', 'ipv6': '', 'mx': 'no', 'nameservers': 'ns1.example.net', 'ns_ok': 'yes'}, ('Medium', 2, 'resolves to its own server +2'))"
+DNS: platform site with failed lookups -> unknown,PASS,"{'dns_status': 'unknown', 'dns_check': 'inconclusive', 'ips': '', 'ipv6': '', 'mx': 'no', 'nameservers': '', 'ns_ok': 'n/a'}"
+Arabic brand name in an IDN host is matched,PASS,xn--mgba3aj3fl
+Certificate find without log time (two searches) does not crash; log time stays empty,PASS,"{'domain': 'aramex-blank.com', 'platform': '', 'brand': 'Aramex', 'country': 'Gulf + Egypt', 'sector': 'Post & delivery', 'keyword': 'aramex', 'match_type': 'name', 'action_word': '', 'source': 'certi"
+One website matching two brands is not a cluster with itself,PASS,"['', '']"
+Same site's two rows share the cluster of a second website,PASS,"['C-1A65B', 'C-1A65B', 'C-1A65B']"
+Google 'listed later' needs a real 'not listed' at detection; failed checks reported apart,PASS,"{'listed_at_detection': 0, 'listed_later': 1, 'not_checked_at_detection': 1, 'median_hours_later': 72.0}"
+"Evidence-blind sheet: screenshot image link, no verdict pages or reputation links",PASS,"['host', 'brand', 'screenshot', 'label', 'reason', 'label2']"
+"Light run: no new-domain list, no re-checks, marked 'light' in slot 1",PASS,"{'mode': 'light', 'slot': '1', 'nrd_ok': 'not run', 'rechecked': 0}"
+Light run: certificate find time-stamped to the second,PASS,2026-12-05T10:17:00
+A second run for the same scheduled occurrence is skipped,PASS,
+"Feed entry after a run where the feed FAILED -> uncertain, reason failed_poll",PASS,"{'domain': 'aramex-out.com', 'brand': 'Aramex', 'feed': 'openphish', 'first_seen': '2026-12-05', 'first_seen_at': '2026-12-05T10:17:00', 'baseline': 'no', 'prev_ok': '2026-12-04', 'prev_ok_at': '2026-"
+"Feed entry after normal 6-hourly runs -> outage_before = no, previous download time kept",PASS,"{'domain': 'aramex-h4.com', 'brand': 'Aramex', 'feed': 'openphish', 'first_seen': '2026-12-05', 'first_seen_at': '2026-12-05T16:17:00', 'baseline': 'no', 'prev_ok': '2026-12-05', 'prev_ok_at': '2026-1"
+"Lead time measured in hours at 6-hour resolution (found 10:17, listed 16:17 -> 6 h)",PASS,[6.0]
+"Full run is not blocked by a delayed light run in the same slot, and catches up the new-domain list",PASS,"{'mode': 'full', 'slot': '0', 'nrd_days': '2026-12-05'}"
+Only one full run per day,PASS,
+"Summary reports full runs, last run time and the run interval",PASS,"{'runs_full': 7, 'last_run_at': '2026-12-06T04:17:00', 'run_interval_hours': 24.0}"
+"Workflow: one schedule line per occurrence, the occurrence passed to the run, waiting runs kept in order (queue: max)",PASS,
+Unknown mode is refused,PASS,
+Delayed run keeps its occurrence (10:17 at 12:40 = slot 1) and the 16:17 run still runs,PASS,"('2026-12-06T10:17:00', '2')"
+"Feed entry after a dropped run (12 h without a download) -> uncertain, reason missed_poll, gap recorded",PASS,"{'domain': 'aramex-miss.com', 'brand': 'Aramex', 'feed': 'openphish', 'first_seen': '2026-12-07', 'first_seen_at': '2026-12-07T04:17:00', 'baseline': 'no', 'prev_ok': '2026-12-06', 'prev_ok_at': '2026"
+Feed entry after a normal 6-hour gap -> not uncertain,PASS,"{'domain': 'aramex-h4.com', 'brand': 'Aramex', 'feed': 'openphish', 'first_seen': '2026-12-05', 'first_seen_at': '2026-12-05T16:17:00', 'baseline': 'no', 'prev_ok': '2026-12-05', 'prev_ok_at': '2026-1"
+"Summary reports each feed's REAL download gaps (median, 90th percentile, longest, gaps over 9 h)",PASS,"{'openphish': {'n': 9, 'median': 8.4, 'p90': 33.6, 'max': 48.0, 'over_9h': 4}, 'phishdb': {'n': 9, 'median': 8.4, 'p90': 25.200000000000003, 'max': 30.0, 'over_9h': 4}}"
+Certificate searches start at a different keyword in each run of the same day,PASS,"['mashreq', 'xn--mgbaaacno0aq9ojdfbt6b4af']"
+"Google returns nothing for the URLs asked -> 'unavailable', not 'full'",PASS,unavailable
+"A find made in this run is checked by Google once (at detection), not again in the same run",PASS,1
+"Coverage share = covered / (covered + missed); the uncertain entry is reported apart, not in the denominator",PASS,"{'unit': 'reference entry = host + brand', 'listed_fakes': 3, 'evaluable': 2, 'covered': 1, 'uncertain': 1, 'share': 0.5, 'ci': [0.095, 0.905], 'exact_host_covered': 1, 'exact_host_evaluable': 2, 'exa"
+"Cross-feed baseline: left out of overall coverage and lead time (pre-existing), kept in the per-feed figure",PASS,"({'unit': 'reference entry = host + brand', 'listed_fakes': 0, 'evaluable': 0, 'covered': 0, 'uncertain': 0, 'share': None, 'ci': None, 'exact_host_covered': 0, 'exact_host_evaluable': 0, 'exact_host_"
+Date-only records: no invented midnight time; left out of lead time and coverage and counted,PASS,"(1, 1)"
+Find stamped when its certificate search returned; feed entry when the feed snapshot was retrieved; neither is the run start,PASS,"{'run_at': '2026-12-08T10:17:00', 'found': '2026-12-08T10:37:00', 'listed': '2026-12-08T11:02:00', 'op': '2026-12-08T11:02:00', 'g': '2026-12-08T11:04:00'}"
+"Poll gap measured between the two feed retrievals, not between run starts",PASS,"('6.8', 6.8)"
+"Lead time = feed observation time − Brand Watch observation time (same run: minutes, not 0)",PASS,"(0.4, [6.0, 0.4])"
+A run records GitHub's creation time and its start delay,PASS,"{'queued_at': '2026-12-08T10:18:30', 'start_delay_min': 0}"
+A scheduled run WITHOUT a creation time says its occurrence was reconstructed,PASS,
+"Run created 9 Dec 04:20 but started 10 Dec 05:00 -> occurrence 9 Dec 04:17, delay noted; the 10 Dec full run still runs",PASS,"('2026-12-09T04:17:00', '2026-12-10T04:17:00')"
+Last good download with no recorded time: no invented midnight; gap unknown; listing uncertain (unknown_poll_time),PASS,"{'domain': 'aramex-leg.com', 'brand': 'Aramex', 'feed': 'openphish', 'first_seen': '2026-12-02', 'first_seen_at': '2026-12-02T10:17:00', 'baseline': 'no', 'prev_ok': '2026-12-01', 'prev_ok_at': '', 'o"
+Parent of a baseline host is pre-existing in lead time AND coverage (one rule); the other feed's own figure keeps it,PASS,"({'unit': 'reference entry = host + brand', 'listed_fakes': 0, 'evaluable': 0, 'covered': 0, 'uncertain': 0, 'share': None, 'ci': None, 'exact_host_covered': 0, 'exact_host_evaluable': 0, 'exact_host_"
+"Per feed, the same rule applies to the feed's own baseline",PASS,"{'openphish': {'n': 0, 'covered': 0, 'uncertain': 0, 'share': None}}"
+Workflow passes GitHub's creation time of the run (actions: read) to the pipeline,PASS,

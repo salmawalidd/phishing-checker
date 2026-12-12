@@ -1,0 +1,12 @@
+{
+ "source": "github.com/zer0h/top-1000000-domains",
+ "downloaded": "2026-12-06",
+ "input_file": "top1m.txt",
+ "input_sha256": "f20cbd5f1b4d975135d6ccf7fe776e4ce681f86003641e70df651eb98824362c",
+ "input_lines": 1000000,
+ "unique_domains": 1000000,
+ "normalisation": "strip spaces, lower-case, drop trailing dot, de-duplicate; IDN decoded by the matcher",
+ "matches": 55,
+ "rules_version": "bw-3.6 (2026-12-12)",
+ "built_utc": "2026-12-12T01:57:45+00:00"
+}
