@@ -2,8 +2,8 @@
 import os, sys, re, json, time, glob, types
 import numpy as np, pandas as pd
 os.chdir(sys.argv[1]); sys.path.insert(0, sys.argv[1])
-os.environ.pop("GSB_API_KEY", None); os.environ.pop("HF_TOKEN", None); os.environ.pop("FEEDBACK_REPO", None)
-import app, live_check as L, feedback as FB
+os.environ.pop("GSB_API_KEY", None); 
+import app, live_check as L
 import requests
 gr = app.gr
 R = []
@@ -32,7 +32,7 @@ rec("Fidelity", "Share of phishing per level (test)", "Critical 96.9%, Low 6.1%"
     ", ".join(f"{l} {share[l]*100:.1f}%" for l in app.LEVELS), abs(share["Critical"] - .969) < .002 and abs(share["Low"] - .061) < .002))
 
 # ---------------- B. the 32 acceptance scenarios (live check off) ----------------
-A = lambda u: app.check_one(u, False)[0]
+A = lambda u: app.check_one(u, False)
 CL = lambda f, p, g=None: app.check_list(f, p, g, False)
 GC = app.group_choices
 known_test = sorted(app.TEST_URLS)[0]; train = [u for u in app.KNOWN if u not in app.TEST_URLS][0]
@@ -81,7 +81,7 @@ rec('List','Demo campaign list','34 links, simulated channel',lambda:(lambda r:(
 
 # ---------------- C. live check against the REAL network here (blocked) – must fail safely ----------------
 os.environ["GSB_API_KEY"] = "test-key"
-page = app.check_one("https://www.google.com/search", True)[0]
+page = app.check_one("https://www.google.com/search", True)
 rec("Live, real network", "Services unreachable", "Page works; says unavailable",
     lambda: (re.sub("<[^>]+>", " ", page[page.find("Live check"):page.find("Live check")+900])[:150],
              "Live check" in page and "unavailable" in page.lower() or "did not answer" in page or "could not be reached" in page))
@@ -129,44 +129,42 @@ def live_txt(s):
 def one(u): return app.check_one(u, True)
 
 reset(); SIM.update(gsb="ok", boot="ok", rdap={"brand-new-shop.com": ("days", 3)})
-p, st, *_ = one("https://brand-new-shop.com/offer")
+p = one("https://brand-new-shop.com/offer")
 rec("Live, simulated", "New domain (3 days), not listed", "Not listed + 'registered 3 days ago' + advice",
     lambda: (live_txt(p)[:150], "Not on Google" in p and "3 days ago" in p and "Combined advice" in p and "Advisory provided by" not in p))
 rec("Live, simulated", "Request body format", "client + threatInfo per Google docs",
     lambda: (list(SENT[0].keys()), set(SENT[0]) == {"client", "threatInfo"} and SENT[0]["threatInfo"]["threatEntries"] == [{"url": "https://brand-new-shop.com/offer"}]
              and SENT[0]["threatInfo"]["platformTypes"] == ["ANY_PLATFORM"]))
-rec("Live, simulated", "Feedback state", "level, score, live info stored",
-    lambda: (st, st["level"] in app.LEVELS and st["safe_browsing"] == "not_listed" and st["domain_age_days"] == 3))
-reset(); p = one("https://phish-login-verify.xyz/signin")[0]
+reset(); p = one("https://phish-login-verify.xyz/signin")
 rec("Live, simulated", "Listed by Google (phishing)", "Warning + qualifying words + attribution + learn-more link",
     lambda: (live_txt(p)[:150], "Suspected phishing" in p and "Advisory provided by" in p and L.ADVISORY in p and "antiphishing.org" in p
              and "Treat it as Critical" in p))
-reset(); p = one("https://phish-malw.xyz/a")[0]
+reset(); p = one("https://phish-malw.xyz/a")
 rec("Live, simulated", "Two threat types", "Both shown, one attribution", lambda: (live_txt(p)[:150], "Suspected phishing" in p and "Possible malware" in p and p.count("Advisory provided by") == 1))
 for code, word in ((400, "rejected"), (403, "not allowed"), (429, "quota"), ("timeout", "did not answer"), ("badjson", "unreadable")):
-    reset(); SIM["gsb"] = code; p = one("https://www.example.com/a")[0]
+    reset(); SIM["gsb"] = code; p = one("https://www.example.com/a")
     rec("Live, simulated", f"Safe Browsing error: {code}", f"says '{word}', page still works", lambda p=p, word=word: (live_txt(p)[:120], word in p and "risk</h2>" in p))
 SIM["gsb"] = "ok"
-os.environ.pop("GSB_API_KEY"); reset(); p = one("https://www.example.com/a")[0]
-rec("Live, simulated", "No API key set", "says not set up, no request sent", lambda: (live_txt(p)[:100], "not set up" in p and not SENT))
+os.environ.pop("GSB_API_KEY"); reset(); p = one("https://www.example.com/a")
+rec("Live, simulated", "No API key set", "says switched off, no request sent", lambda: (live_txt(p)[:100], "switched off" in p and not SENT))
 os.environ["GSB_API_KEY"] = "test-key"
-reset(); SIM["rdap"] = {"example.com": ("days", 9000)}; p = one("https://www.example.com/login")[0]
+reset(); SIM["rdap"] = {"example.com": ("days", 9000)}; p = one("https://www.example.com/login")
 rec("Live, simulated", "Old domain", "'about 24 years ago – established'", lambda: (live_txt(p)[:150], "years ago" in p and "established" in p))
 for beh, word in ((("404",), "not found in the registry"), (("nodate",), "does not publish"), (("timeout",), "did not answer"), (("500",), "error 500"), (("dateonly",), "2025-01-02")):
-    reset(); SIM["rdap"] = {"test-domain.com": beh}; p = one("https://test-domain.com/x")[0]
+    reset(); SIM["rdap"] = {"test-domain.com": beh}; p = one("https://test-domain.com/x")
     rec("Live, simulated", f"RDAP: {beh[0]}", f"shows '{word}'", lambda p=p, word=word: (live_txt(p)[:140], word in p))
-reset(); p = one("https://shop.example.eg/x")[0]
+reset(); p = one("https://shop.example.eg/x")
 rec("Live, simulated", "Ending without RDAP (.eg)", "says the registry does not offer RDAP", lambda: (live_txt(p)[:140], "does not offer RDAP" in p))
-reset(); SIM["boot"] = "fail"; p = one("https://www.example.com/x")[0]
+reset(); SIM["boot"] = "fail"; p = one("https://www.example.com/x")
 rec("Live, simulated", "Registry directory down", "says could not be reached", lambda: (live_txt(p)[:140], "could not be reached" in p))
 SIM["boot"] = "ok"
-reset(); SIM["rdap"] = {"wixsite.com": ("days", 3)}; p = one("https://someone.wixsite.com/paypal/login")[0]
+reset(); SIM["rdap"] = {"wixsite.com": ("days", 3)}; p = one("https://someone.wixsite.com/paypal/login")
 rec("Live, simulated", "Hosting platform (wixsite.com, 3 days old)", "age shown as the platform's, no new-website warning",
     lambda: (live_txt(p)[:160], "the hosting platform" in p and "Brand-new" not in p and "only 3 days" not in p))
-reset(); p = one("https://bit.ly/phish123")[0]
+reset(); p = one("https://bit.ly/phish123")
 rec("Live, simulated", "Shortened link listed by Google", "Can't judge + Google warning + no age lookup", lambda: (live_txt(p)[:160], "judge" in h2(p) and "Suspected phishing" in p and "Not checked for shortened" in p))
 reset(); SIM["rdap"] = {"tld-test.com": ("days", 2)}
-p = one("https://tld-test.com/login?utm_source=fb")[0]
+p = one("https://tld-test.com/login?utm_source=fb")
 rec("Live, simulated", "Tracking tags not sent to Google", "cleaned link sent", lambda: (SENT[0]["threatInfo"]["threatEntries"], SENT[0]["threatInfo"]["threatEntries"] == [{"url": "https://tld-test.com/login"}]))
 reset(); one("https://www.example.com/cache"); n1 = len(SENT); one("https://www.example.com/cache")
 rec("Live, simulated", "Caching", "second check sends no new request", lambda: (f"{n1} then {len(SENT)}", n1 == 1 and len(SENT) == 1))
@@ -186,17 +184,8 @@ t0 = time.time(); s, a, path = app.check_list(None, big, None, True); el = time.
 rec("Live list", "600 links (2 Safe Browsing requests, age capped at 100)", "< 60 s, 2 requests", lambda: (f"{el:.1f}s, {len(SENT)} requests, ages {r.domain_age_days.notna().sum()}",
     len(SENT) == 2 and r.domain_age_days.notna().sum() <= 100 and el < 60))
 
-# ---------------- E. feedback ----------------
-reset(); p, st, *_ = one("https://www.example.com/fb")
-rec("Feedback", "No answer chosen", "asks to choose", lambda: err(lambda: app.send_feedback(st, None, ""), "choose an answer"))
-rec("Feedback", "Before any check", "asks to check first", lambda: err(lambda: app.send_feedback(None, "Not sure", ""), "check a link first"))
-st2, msg = app.send_feedback(st, app.FEEDBACK_CHOICES[1], "  I know this one  ")
-rows = [json.loads(l) for l in open(FB.FILE, encoding="utf-8")]
-rec("Feedback", "Saved locally (no token)", "1 line with answer + link", lambda: (rows[-1], len(rows) == 1 and rows[-1]["answer"] == app.FEEDBACK_CHOICES[1]
-    and rows[-1]["link"] == "https://www.example.com/fb" and rows[-1]["comment"] == "I know this one" and "time_utc" in rows[-1]))
-st3, msg2 = app.send_feedback(st2, app.FEEDBACK_CHOICES[1], "")
-rec("Feedback", "Double click", "not saved twice", lambda: (msg2, "Already saved" in msg2 and len(open(FB.FILE).readlines()) == 1))
-rec("Feedback", "New check resets", "can send again", lambda: (lambda s: (s.get("sent"), not s.get("sent")))(one("https://www.example.com/fb2")[1]))
+# ---------------- E. no feedback form ----------------
+rec("No feedback", "Feedback form removed", "no feedback UI or storage", lambda: ("", not hasattr(app, "send_feedback") and "Send feedback" not in open(app.__file__, encoding="utf-8").read()))
 
 out = pd.DataFrame(R); out.to_csv(sys.argv[2], index=False)
 print(out.groupby("area")["pass"].value_counts().unstack(fill_value=0))

@@ -34,7 +34,7 @@ def safe_browsing(urls):
     urls = list(dict.fromkeys(u for u in urls if u))
     key = gsb_key()
     if not key:
-        return {u: {"status": "off", "threats": [], "note": "Google Safe Browsing is not set up (no API key)."} for u in urls}
+        return {u: {"status": "off", "threats": [], "note": "Google’s unsafe-site check is switched off on this server."} for u in urls}
     out, todo, now = {}, [], time.time()
     with _lock:
         for u in urls:
