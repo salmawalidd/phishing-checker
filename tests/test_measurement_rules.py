@@ -271,6 +271,9 @@ rec("Workflow: one schedule line per occurrence, the occurrence passed to the ru
     all(f'"17 {h} * * *"' in yml for h in (4, 10, 16, 22)) and all(f'echo "at={t}"' in yml for t in ("04:17", "10:17", "16:17", "22:17"))
     and 'python -m brandwatch.pipeline ${{ steps.mode.outputs.mode }} "${{ steps.mode.outputs.at }}"' in yml
     and "group: brandwatch" in yml and "queue: max" in yml and "cancel-in-progress: false" in yml, "")
+rec("Workflow: hourly backup trigger stands for the latest occurrence, using the creation time (looked up first)",
+    '"47 * * * *"' in yml and 'CREATED: ${{ steps.created.outputs.at }}' in yml
+    and yml.index("When GitHub created this run") < yml.index("Choose the mode and the scheduled occurrence"), "")
 try:
     P.run(now=dt.datetime(2026, 12, 7, 4, 17), mode="hourly", **kw); bad = False
 except ValueError:
@@ -427,6 +430,14 @@ nl = sum(1 for _, _, sc in P.ct_queries() if sc == "latin")
 rec("Run where crt.sh answers every Latin search with an empty list: not 'full', empty answers counted and noted",
     k1["ct_status"] == "partial" and k1["ct_empty"] == nl and k1["ct_ok"] == len(P.ct_queries()) - nl
     and "came back empty" in k1["notes"], {k: k1[k] for k in ("ct_status", "ct_ok", "ct_empty", "ct_rows", "notes")})
+# hourly backup trigger (dates after every other scenario, so no earlier test is affected)
+b1 = run_at("2027-01-20T10:47:00", "light", "10:17")      # backup makes up a dropped 10:17 run
+b2 = run_at("2027-01-20T11:30:00", "light", "10:17")      # GitHub's late 10:17 run afterwards: skipped
+b3 = run_at("2027-01-21T00:47:00", "light", "22:17")      # after midnight: belongs to the PREVIOUS day's 22:17
+rec("Backup run makes up a dropped occurrence; the late original is then skipped; after midnight = previous day's 22:17",
+    b1 is not None and b1["scheduled_at"] == "2027-01-20T10:17:00" and b2 is None
+    and b3 is not None and b3["scheduled_at"] == "2027-01-20T22:17:00",
+    (b1 and b1["scheduled_at"], b2, b3 and b3["scheduled_at"]))
 shutil.rmtree(P.DATA, ignore_errors=True); P.DATA = keep
 
 print("TOTAL", sum(1 for r in R if r[1] == "PASS"), "/", len(R))

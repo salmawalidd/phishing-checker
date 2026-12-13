@@ -15,6 +15,10 @@ on:
     - cron: "17 10 * * *"           # light
     - cron: "17 16 * * *"           # light
     - cron: "17 22 * * *"           # light
+    - cron: "47 * * * *"            # backup, every hour: GitHub delays and drops scheduled runs (12 Dec: two of three
+                                    # light runs never started). The backup stands for the LATEST occurrence at or
+                                    # before its creation time; if that occurrence already ran, the run stops at once
+                                    # ("Already ran ..."), so a dropped run is made up within about an hour.
   workflow_dispatch:                # "Run workflow" button for a manual run
     inputs:
       mode:
@@ -57,12 +61,27 @@ jobs:
       - name: Install the same libraries as the platform
         run: pip install -r requirements.txt
 
+      - name: When GitHub created this run
+        id: created
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # the scheduled occurrence is worked out from the CREATION time, so a run that waits long in the queue keeps
+        # its own date; if the lookup fails the run still goes ahead and its notes say the time was reconstructed
+        run: echo "at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at || true)" >> "$GITHUB_OUTPUT"
+
       - name: Choose the mode and the scheduled occurrence
         id: mode
         env:
           AT_IN: ${{ inputs.at }}
+          CREATED: ${{ steps.created.outputs.at }}
         run: |
           case "${{ github.event.schedule }}" in
+            "47 * * * *")  # backup: latest occurrence at or before the run's creation time (UTC)
+                           h=$(date -u -d "${CREATED:-now}" +%H 2>/dev/null || date -u +%H); h=$((10#$h))
+                           if   [ $h -ge 4 ]  && [ $h -lt 10 ]; then echo "mode=full"  >> "$GITHUB_OUTPUT"; echo "at=04:17" >> "$GITHUB_OUTPUT"
+                           elif [ $h -ge 10 ] && [ $h -lt 16 ]; then echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=10:17" >> "$GITHUB_OUTPUT"
+                           elif [ $h -ge 16 ] && [ $h -lt 22 ]; then echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=16:17" >> "$GITHUB_OUTPUT"
+                           else                                     echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=22:17" >> "$GITHUB_OUTPUT"; fi ;;
             "17 4 * * *")  echo "mode=full"  >> "$GITHUB_OUTPUT"; echo "at=04:17" >> "$GITHUB_OUTPUT" ;;
             "17 10 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=10:17" >> "$GITHUB_OUTPUT" ;;
             "17 16 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=16:17" >> "$GITHUB_OUTPUT" ;;
@@ -72,14 +91,6 @@ jobs:
                            case "$AT_IN" in 04:17|10:17|16:17|22:17) echo "at=$AT_IN" >> "$GITHUB_OUTPUT" ;;
                                             *) echo "at=" >> "$GITHUB_OUTPUT" ;; esac ;;
           esac
-
-      - name: When GitHub created this run
-        id: created
-        env:
-          GH_TOKEN: ${{ github.token }}
-        # the scheduled occurrence is worked out from the CREATION time, so a run that waits long in the queue keeps
-        # its own date; if the lookup fails the run still goes ahead and its notes say the time was reconstructed
-        run: echo "at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at || true)" >> "$GITHUB_OUTPUT"
 
       - name: Run Brand Watch
         env:
