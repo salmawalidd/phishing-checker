@@ -7,7 +7,7 @@ Hyphenated Arabic query matches certificate names (hyphens kept),PASS,
 Homograph domain (Cyrillic а) caught,PASS,"['Aramex', 'homograph']"
 Arabic domain caught,PASS,ارامكس
 Own server + MX + action word + new -> High,PASS,resolves to its own server +2; MX configured +1; action word 'delivery' +1; registered 1 day before detection +1
-Rules version stamped on every find,PASS,bw-3.6 (2026-12-12)
+Rules version stamped on every find,PASS,bw-3.7 (2026-12-13)
 Certificate-log finds keep the CT timestamp,PASS,"['ct', '2026-12-05T08:00:00']"
 New-domain finds keep the list date,PASS,
 Parked -> Low,PASS,parked −1; action word 'secure' +1; registered 1 day before detection +1
@@ -50,7 +50,7 @@ Channel contribution by query script,PASS,"{'new_domain_list_only': 17, 'certifi
 Summary counts,PASS,"{'finds': 22, 'listed': 5, 'active_now': 8, 'became_live': 1, 'went_inactive': 1}"
 Channel contribution and overlap,PASS,"{'new_domain_list_only': 17, 'certificate_logs_only': 4, 'both': 1, 'unknown': 0, 'ct_latin_query': 3, 'ct_arabic_query': 2}"
 Coverage per feed and per brand,PASS,"{'openphish': {'n': 3, 'covered': 1, 'uncertain': 0, 'share': 0.333}, 'phishdb': {'n': 4, 'covered': 1, 'uncertain': 0, 'share': 0.25}}"
-Run time stamp for freshness,PASS,2026-12-12T01:58:49+00:00
+Run time stamp for freshness,PASS,2026-12-13T00:41:34+00:00
 Data-health log shows the failed day honestly,PASS,"['yes', 'no', 'yes', 'yes']"
 Small study -> ALL finds labelled (no sampling),PASS,"(22, 22)"
 "Design file written (census, evidence links shown) and kept off the sheet",PASS,"['host', 'brand', 'stratum', 'N_h', 'n_h', 'design', 'evidence_links', 'seed']"

@@ -1,4 +1,4 @@
-# Brand Watch tests (rules bw-3.6)
+# Brand Watch tests (rules bw-3.7)
 
 Scenario-based functional tests: they check that the code does what it was designed to do. They do NOT measure how
 accurate Brand Watch is – that comes from the real study and the manual review.

@@ -1,4 +1,4 @@
-# Brand Watch v3.6 – simulated 5-day study with the REAL engine; network sources replaced by controlled test data.
+# Brand Watch v3.7 – simulated 5-day study with the REAL engine; network sources replaced by controlled test data.
 import os, sys, json, shutil, datetime as dt, random
 root = sys.argv[1]; os.chdir(root); sys.path.insert(0, root)
 import pandas as pd
@@ -29,7 +29,7 @@ def fake_nrd(day):
     return normal + DAYS.get(d, []), True, "ok"
 CT_EXTRA = {}
 CT_SEEN = []
-def fake_ct(kw, since):
+def fake_ct(kw, since, **k):
     CT_SEEN.append(kw)
     if kw == "talabat": return {}, False, "crt.sh failed (timeout)"
     if kw == "xn--mgba3aj3fl": return {"xn--mgba3aj3fl.com": "2026-12-05T10:00:00", "www.xn--mgba3aj3fl.com": "2026-12-05T10:00:00"}, True, "ok"   # ارامكس

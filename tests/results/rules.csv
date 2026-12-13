@@ -23,6 +23,8 @@ Design-weighted AUC uses pair weights,PASS,0.75
 CT parser: old certificates and unrelated names dropped; malformed rows skipped,PASS,"{'xn--mgba3aj3fl.com': '2026-12-08T07:00:00', 'nolog.xn--mgba3aj3fl.com': ''}"
 CT parser: validity start is never stored as a log time,PASS,
 CT parser: hyphenated Arabic punycode matched,PASS,{'xn----0mc2ap2ene.net': '2026-12-09T11:00:00'}
+"CT: prefix search ('aramex%', which crt.sh can answer) and the raw certificate count is returned",PASS,"('aramex%', (7,))"
+CT: an EMPTY answer to a Latin search is a failed search; an Arabic name may truly have none,PASS,"(({}, False, ""crt.sh gave an empty answer for 'aramex' (counted as failed)""), ({}, True, '0 certificates, 0 new names'))"
 CT parser: unexpected answer = failed search,PASS,
 CT parser: invalid JSON = failed search,PASS,
 "DNS: no name server answered (NoNameservers) -> unknown, not no-dns",PASS,"{'dns_status': 'unknown', 'dns_check': 'inconclusive', 'ips': '', 'ipv6': '', 'mx': 'no', 'nameservers': 'ns1.example.net', 'ns_ok': 'yes'}"
@@ -71,3 +73,4 @@ Last good download with no recorded time: no invented midnight; gap unknown; lis
 Parent of a baseline host is pre-existing in lead time AND coverage (one rule); the other feed's own figure keeps it,PASS,"({'unit': 'reference entry = host + brand', 'listed_fakes': 0, 'evaluable': 0, 'covered': 0, 'uncertain': 0, 'share': None, 'ci': None, 'exact_host_covered': 0, 'exact_host_evaluable': 0, 'exact_host_"
 "Per feed, the same rule applies to the feed's own baseline",PASS,"{'openphish': {'n': 0, 'covered': 0, 'uncertain': 0, 'share': None}}"
 Workflow passes GitHub's creation time of the run (actions: read) to the pipeline,PASS,
+"Run where crt.sh answers every Latin search with an empty list: not 'full', empty answers counted and noted",PASS,"{'ct_status': 'partial', 'ct_ok': 21, 'ct_empty': 19, 'ct_rows': 0, 'notes': 'occurrence reconstructed from the start time (run creation time not available) | certificate logs: 19 of 40 searches faile"

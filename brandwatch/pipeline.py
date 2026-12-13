@@ -35,7 +35,7 @@ FLAG_COLS = ["host", "domain", "platform", "brand", "country", "sector", "keywor
 REF_COLS = ["host", "domain", "brand", "feed", "first_seen", "first_seen_at", "baseline", "prev_ok", "prev_ok_at",
             "outage_before", "uncertain_reason", "poll_gap_hours", "example_url"]
 RUN_COLS = ["date", "run_at", "scheduled_at", "queued_at", "start_delay_min", "slot", "mode", "finished_utc", "rules_version", "nrd_days", "nrd_names", "nrd_ok", "ct_ok", "ct_searches",
-            "ct_skipped", "ct_arabic_ok", "ct_arabic_searches", "ct_names", "ct_status", "google_status", "dns_errors", "candidates", "new_finds", "rechecked", "became_live", "went_inactive", "openphish_ok",
+            "ct_skipped", "ct_arabic_ok", "ct_arabic_searches", "ct_rows", "ct_empty", "ct_names", "ct_status", "google_status", "dns_errors", "candidates", "new_finds", "rechecked", "became_live", "went_inactive", "openphish_ok",
             "phishdb_ok", "google_ok", "urlscan_submitted", "seconds", "notes",
             # when each source was actually observed (its answer returned) – not the run start
             "nrd_checked_at", "ct_started_at", "ct_finished_at", "openphish_checked_at", "phishdb_checked_at", "google_checked_at"]
@@ -216,7 +216,7 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
     # rotate the order at EVERY run (day x 4 + slot), so a time-out never keeps hitting the same searches
     shift = (today.toordinal() * 4 + int(SLOT)) * 7 % len(kws)
     kws = kws[shift:] + kws[:shift]
-    ct_ok = ct_ar_ok = ct_names = ct_skipped = 0
+    ct_ok = ct_ar_ok = ct_names = ct_skipped = ct_rows = ct_empty = 0
     ct_ar_n = sum(1 for _, _, sc in kws if sc == "arabic")
     if ct:
         since, ct_end = today - dt.timedelta(days=3), time.time() + CT_BUDGET
@@ -224,10 +224,13 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
         for i, (brand, kw, script) in enumerate(kws):
             if time.time() > ct_end:
                 ct_skipped += 1; continue
-            hosts, ok, note = S.fetch_ct(kw, since)
-            if not ok and time.time() + 90 < ct_end:              # one retry: crt.sh often fails once, then answers
-                time.sleep(CT_PAUSE); hosts, ok, note = S.fetch_ct(kw, since)
+            res = S.fetch_ct(kw, since, latin=script == "latin")
+            if not res[1] and time.time() + 90 < ct_end:          # one retry: crt.sh often fails once, then answers
+                time.sleep(CT_PAUSE); res = S.fetch_ct(kw, since, latin=script == "latin")
+            hosts, ok, note = res[:3]
             got_at = stamp()
+            ct_rows += res[3] if len(res) > 3 else 0              # raw certificates returned (visible in runs.csv)
+            ct_empty += (not ok) and "empty answer" in note
             ct_ok += ok; ct_ar_ok += ok and script == "arabic"; ct_names += len(hosts)
             for h, logged in hosts.items():
                 for m in match_host(h):
@@ -236,9 +239,11 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
             if i < len(kws) - 1:
                 time.sleep(CT_PAUSE)
         ct_t1 = stamp()
-        say(f"  certificate logs: {ct_ok}/{len(kws)} searches worked ({ct_ar_ok}/{ct_ar_n} Arabic), {ct_names} names")
+        say(f"  certificate logs: {ct_ok}/{len(kws)} searches worked ({ct_ar_ok}/{ct_ar_n} Arabic), "
+            f"{ct_rows} certificates, {ct_names} names")
         if ct_ok < len(kws):
             notes.append(f"certificate logs: {len(kws) - ct_ok} of {len(kws)} searches failed"
+                         + (f" ({ct_empty} came back empty – crt.sh did not really answer)" if ct_empty else "")
                          + (f" ({ct_skipped} skipped, time limit)" if ct_skipped else ""))
 
     # a find seen again through the OTHER channel: record the overlap (needed to compare the channels)
@@ -447,7 +452,7 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
                "rules_version": RULES_VERSION, "nrd_days": ";".join(nrd_days), "nrd_names": nrd_names,
                "nrd_ok": ("yes" if (want[0].isoformat() in nrd_days or want[0].isoformat() in done_days) else "no") if full else "not run",
                "ct_ok": ct_ok, "ct_searches": len(kws) if ct else 0, "ct_skipped": ct_skipped, "ct_arabic_ok": ct_ar_ok,
-               "ct_arabic_searches": ct_ar_n if ct else 0, "ct_names": ct_names, "ct_status": ct_status,
+               "ct_arabic_searches": ct_ar_n if ct else 0, "ct_rows": ct_rows if ct else 0, "ct_empty": ct_empty, "ct_names": ct_names, "ct_status": ct_status,
                "google_status": google_status, "dns_errors": dns_errors, "candidates": len(cands),
                "new_finds": len(rows), "rechecked": len(recheck), "became_live": became, "went_inactive": gone,
                "openphish_ok": "yes" if feeds_ok.get("openphish") else "no",

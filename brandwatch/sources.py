@@ -41,19 +41,27 @@ def fetch_nrd(day):
 #    Catches fakes on sub-domains and free hosting (aramex-pay.some-host.com) that the domain list cannot see.
 CRT_URL = "https://crt.sh/"
 
-def fetch_ct(keyword, since):
-    """{name: first log time} for certificates logged since `since` whose names contain `keyword` (a Latin word, or an
-    Arabic brand name in xn-- form – hyphens inside xn-- labels are meaningful, so the raw name is checked as well).
-    crt.sh allows ~5 requests a minute. Note: sites on platforms with wildcard certificates (*.web.app) never appear
-    under their own name here – a stated blind spot of this channel."""
+def fetch_ct(keyword, since, latin=True):
+    """({name: first log time}, ok, note, raw rows) for certificates logged since `since` whose names START with
+    `keyword` (a Latin word, or an Arabic brand name in xn-- form – hyphens inside xn-- labels are meaningful, so the
+    raw name is checked as well). crt.sh allows ~5 requests a minute.
+    bw-3.7, after the first live run: crt.sh answered every substring search ('%aramex%') with an EMPTY list – such
+    searches are too heavy for it – and an empty list had been counted as success. Now (1) the search is a prefix
+    search ('aramex%'), which crt.sh can answer; names with the brand later in the name (secure-aramex.com) come only
+    from the new-domain list; and (2) an empty answer to a LATIN search counts as a failed search: every Latin keyword
+    has at least the brand's own certificates, so zero rows means crt.sh did not really answer. (An Arabic name may
+    truly have none.) Note: sites on platforms with wildcard certificates (*.web.app) never appear under their own name
+    here – a stated blind spot of this channel."""
     try:
-        r = _get(CRT_URL, timeout=60, tries=1,
-                 params={"q": f"%{keyword}%", "output": "json", "exclude": "expired", "deduplicate": "Y"})
+        r = _get(CRT_URL, timeout=90, tries=1,
+                 params={"q": f"{keyword}%", "output": "json", "exclude": "expired", "deduplicate": "Y"})
         rows = r.json()
     except Exception as e:
-        return {}, False, f"crt.sh failed for '{keyword}' ({e})"
+        return {}, False, f"crt.sh failed for '{keyword}' ({e})", 0
     if not isinstance(rows, list):
-        return {}, False, f"crt.sh gave an unexpected answer for '{keyword}'"
+        return {}, False, f"crt.sh gave an unexpected answer for '{keyword}'", 0
+    if latin and not rows:
+        return {}, False, f"crt.sh gave an empty answer for '{keyword}' (counted as failed)", 0
     hosts = {}           # name -> earliest CT LOG time (entry_timestamp); "" when crt.sh gave none
     for c in rows:
         if not isinstance(c, dict):
@@ -71,7 +79,7 @@ def fetch_ct(keyword, since):
             if n and "." in n and (keyword in n or keyword in n.replace("-", "").replace(".", "")):
                 old = hosts.get(n)
                 hosts[n] = logged if old is None else (min(old, logged) if old and logged else (old or logged))
-    return hosts, True, f"{len(hosts)} new certificate names"
+    return hosts, True, f"{len(rows)} certificates, {len(hosts)} new names", len(rows)
 
 # 3) Reference phishing lists – NOT used to collect or match candidate websites. They are used separately to record
 #    threat-intelligence status (the "Listed" level, triage) and to evaluate Brand Watch (lead time, coverage).

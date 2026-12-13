@@ -1,6 +1,6 @@
 # Brand Watch allowlist – popular, established domains that match a brand rule. Never reported.
 # 55 of 1,000,000 unique popular domains (github.com/zer0h/top-1000000-domains, downloaded 2026-12-06),
-# rules bw-3.6 (2026-12-12). Matching popular domains – not confirmed false positives. Provenance: allowlist_provenance.json
+# rules bw-3.7 (2026-12-13). Matching popular domains – not confirmed false positives. Provenance: allowlist_provenance.json
 # Regenerate with:  python -m brandwatch.make_allowlist <file> <source> <download date>
 al-rajhi.com
 alrajhi-capital.com

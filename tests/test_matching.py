@@ -20,6 +20,11 @@ rec("keyword glued to an action word still caught (saliktopup)", "Salik" in B("s
 # short keywords only at a word start
 rec("short keyword not inside a word ('cib' in 'ascibe')", not B("ascibe-tools.com") & {"CIB"}, B("ascibe-tools.com"))
 # platform owner rule
+# typo rule only at the start of a word (bw-3.7, after a false alarm in the first live run)
+rec("typo not inside a word ('etisanat' inside 'streetisanattitude')", not B("streetisanattitude.store"), B("streetisanattitude.store"))
+rec("typo touching a word edge still caught (my-etisallat, login.etisallat, myetisallat, vodafonne-eg, splsaudiapost)",
+    all("Etisalat / e&" in B(h) for h in ("my-etisallat.com", "login.etisallat.net", "myetisallat.com"))
+    and "Vodafone" in B("vodafonne-eg.com") and B("splsaudiapost.com"), B("splsaudiapost.com"))
 o, p = owner("aramex-track.web.app"); rec("Platform site owner = full host", o == "aramex-track.web.app" and p == "web.app", (o, p))
 o, p = owner("login.aramex-track.com"); rec("Normal site owner = registered domain", o == "aramex-track.com" and p == "", (o, p))
 o, p = owner("aramex.netlify.app"); rec("Netlify counted as platform", p == "netlify.app", (o, p))

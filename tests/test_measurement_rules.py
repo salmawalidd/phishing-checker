@@ -1,4 +1,4 @@
-# Brand Watch v3.6 – regression tests for the measurement rules (audits of 11 Dec: v3.2, v3.3, v3.4).
+# Brand Watch v3.7 – regression tests for the measurement rules (audits of 11 Dec: v3.2, v3.3, v3.4).
 # Sections A–H: earlier audits; section I: the V3.4 audit; section J: the V3.5 audit (each fails on the version before). Network replaced by controlled answers; the engine is not loaded (stub scorer).
 #   python tests/test_measurement_rules.py <repository copy> [results.csv]
 import os, sys, shutil, datetime as dt
@@ -123,13 +123,24 @@ rows = [{"entry_timestamp": "2026-12-09T10:00:00.123", "not_before": "2026-12-09
         {"not_before": "2026-12-09T05:00:00", "name_value": "nolog.xn--mgba3aj3fl.com"},                  # no log time
         "garbage", {"entry_timestamp": "2026-12-09T12:00:00", "name_value": "unrelated.com"}]
 S._get = lambda *a, **k: Resp(rows)
-h, ok, _ = S.fetch_ct("xn--mgba3aj3fl", since)
+h, ok, _, _ = S.fetch_ct("xn--mgba3aj3fl", since)
 rec("CT parser: Arabic punycode, www and wildcard collapse to one site with the EARLIEST log time",
     ok and h.get("xn--mgba3aj3fl.com") == "2026-12-08T07:00:00" and "www.xn--mgba3aj3fl.com" not in h, h)
 rec("CT parser: old certificates and unrelated names dropped; malformed rows skipped", "old-xn--mgba3aj3fl.com" not in h and "unrelated.com" not in h, h)
 rec("CT parser: validity start is never stored as a log time", h.get("nolog.xn--mgba3aj3fl.com") == "", h.get("nolog.xn--mgba3aj3fl.com"))
-h2, ok2, _ = S.fetch_ct("xn----0mc2ap2ene", since)
+h2, ok2, _, _ = S.fetch_ct("xn----0mc2ap2ene", since)
 rec("CT parser: hyphenated Arabic punycode matched", ok2 and "xn----0mc2ap2ene.net" in h2, h2)
+SEEN = {}
+def get_rec(url, **k):
+    SEEN.update(k.get("params", {})); return Resp(rows)
+S._get = get_rec
+r4 = S.fetch_ct("aramex", since)
+rec("CT: prefix search ('aramex%', which crt.sh can answer) and the raw certificate count is returned",
+    SEEN.get("q") == "aramex%" and len(r4) == 4 and r4[3] == len(rows), (SEEN.get("q"), r4[3:] if len(r4) > 3 else r4))
+S._get = lambda *a, **k: Resp([])
+e1, e2 = S.fetch_ct("aramex", since), S.fetch_ct("xn--mgba3aj3fl", since, latin=False)
+rec("CT: an EMPTY answer to a Latin search is a failed search; an Arabic name may truly have none",
+    e1[1] is False and "empty answer" in e1[2] and e2[1] is True, (e1[:3], e2[:3]))
 S._get = lambda *a, **k: Resp({"error": "rate limited"})
 rec("CT parser: unexpected answer = failed search", S.fetch_ct("aramex", since)[1] is False, "")
 S._get = lambda *a, **k: Resp(ValueError("not JSON"))
@@ -174,7 +185,7 @@ rec("Arabic brand name in an IDN host is matched", "Aramex" in {m["brand"] for m
 from brandwatch import clusters as K, make_sample
 # G1. two certificate searches for one brand return the same name with NO log time -> no crash, time stays ""
 CT_HITS = {"aramex": {"aramex-blank.com": ""}, "xn--mgba3aj3fl": {"aramex-blank.com": ""}}
-S.fetch_ct = lambda kw_, since: (CT_HITS.get(kw_, {}), True, "ok")
+S.fetch_ct = lambda kw_, since, **k: (CT_HITS.get(kw_, {}), True, "ok")
 FEEDS["2026-12-05"] = {"openphish": None, "phishdb": None}
 TODAY["d"] = "2026-12-05"
 try:
@@ -213,7 +224,7 @@ rec("Evidence-blind sheet: screenshot image link, no verdict pages or reputation
 from pathlib import Path
 P.MAX_POLL_GAP_H = 9                                   # the real limit from here on (6-hourly runs)
 CT_ORDER = []
-def ct_stub(kw_, since):
+def ct_stub(kw_, since, **k):
     CT_ORDER.append((TODAY["d"], kw_)); return (CT_HITS.get(kw_, {}), True, "ok")
 S.fetch_ct = ct_stub
 def run_at(stamp, mode, sched=None):
@@ -402,6 +413,21 @@ rec("Per feed, the same rule applies to the feed's own baseline", M.coverage(f8,
 yml2 = (Path(root) / ".github/workflows/brandwatch.yml").read_text()
 rec("Workflow passes GitHub's creation time of the run (actions: read) to the pipeline",
     "actions: read" in yml2 and "--jq .created_at" in yml2 and '"${{ steps.created.outputs.at }}"' in yml2, "")
+
+# ---------------------------------------------------------------- K. first live run (13 Dec): empty crt.sh answers
+keep = P.DATA
+P.DATA = Path(root) / "brandwatch" / "data_ct_test"
+shutil.rmtree(P.DATA, ignore_errors=True); P.DATA.mkdir(parents=True)
+S.fetch_ct = lambda kw_, since, latin=True: (({}, False, f"crt.sh gave an empty answer for '{kw_}' (counted as failed)", 0)
+                                             if latin else ({}, True, "0 certificates, 0 new names", 0))
+FEEDS["2026-12-13T10:17:00"] = {"openphish": set(), "phishdb": set()}
+TODAY["d"] = "2026-12-13T10:17:00"
+k1 = P.run(now=dt.datetime(2026, 12, 13, 10, 17), mode="light", scheduled="10:17", **{**kw, "ct": True})
+nl = sum(1 for _, _, sc in P.ct_queries() if sc == "latin")
+rec("Run where crt.sh answers every Latin search with an empty list: not 'full', empty answers counted and noted",
+    k1["ct_status"] == "partial" and k1["ct_empty"] == nl and k1["ct_ok"] == len(P.ct_queries()) - nl
+    and "came back empty" in k1["notes"], {k: k1[k] for k in ("ct_status", "ct_ok", "ct_empty", "ct_rows", "notes")})
+shutil.rmtree(P.DATA, ignore_errors=True); P.DATA = keep
 
 print("TOTAL", sum(1 for r in R if r[1] == "PASS"), "/", len(R))
 if len(sys.argv) > 2:

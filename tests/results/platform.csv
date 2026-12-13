@@ -11,28 +11,28 @@ One link,IP address,Can't judge,Can’t judge this link,PASS,0.0
 One link,IP hidden in a name (nip.io),Can't judge,Can’t judge this link,PASS,0.0
 One link,PDF file,Can't judge,Can’t judge this link,PASS,0.0
 One link,"Link over 2,000 characters",Can't judge,Can’t judge this link,PASS,0.0
-One link,"Tracking tags (utm, fbclid)",Tags listed,True,PASS,0.01
-One link,Spaces and capitals,Scored,Low risk,PASS,0.01
-One link,Arabic domain name,"Scored, no crash",High risk,PASS,0.01
+One link,"Tracking tags (utm, fbclid)",Tags listed,True,PASS,0.02
+One link,Spaces and capitals,Scored,Low risk,PASS,0.02
+One link,Arabic domain name,"Scored, no crash",High risk,PASS,0.02
 One link,Punycode domain,Scored,Low risk,PASS,0.02
-One link,Held-out test link,Fair-test note,True,PASS,0.01
-One link,Training link,Not-fair note,True,PASS,0.01
-One link,Gambling site,Out-of-scope note,True,PASS,0.01
-One link,Tunnel link,Tunnel note,True,PASS,0.01
+One link,Held-out test link,Fair-test note,True,PASS,0.02
+One link,Training link,Not-fair note,True,PASS,0.02
+One link,Gambling site,Out-of-scope note,True,PASS,0.02
+One link,Tunnel link,Tunnel note,True,PASS,0.02
 One link,Live check off,"No live block, no placeholder left",clean,PASS,0.01
 List,Pasted mixed list,"6 rows, 2 cannot judge","6 rows, 2 cj",PASS,0.03
 List,CSV url + channel,channel kept,"['level', 'risk_%', 'link', 'reason_1', 'reason_2', 'reason_3', 'reason', 'action', 'channel']",PASS,0.03
 List,Group-by options,channel preselected,channel,PASS,0.0
-List,Summary by channel,both channels,True,PASS,0.03
+List,Summary by channel,both channels,True,PASS,0.04
 List,"Excel CSV with BOM, ""Link""",found,2,PASS,0.02
-List,CSV no header,3 rows,3,PASS,0.02
-List,; separator,read correctly,2,PASS,0.02
-List,Excel no header,2 rows,2,PASS,0.03
+List,CSV no header,3 rows,3,PASS,0.03
+List,; separator,read correctly,2,PASS,0.03
+List,Excel no header,2 rows,2,PASS,0.04
 List,"Group-by, no header",no crash,(none),PASS,0.0
-List,Excel .xlsx,campaign kept,2,PASS,0.02
+List,Excel .xlsx,campaign kept,2,PASS,0.04
 List,Nothing given,ask for input,message: 'Upload a CSV/Excel file or paste at least one link.',PASS,0.0
 List,"> 2,000 links",limit message,message: 'Please check at most 2000 links at a time.',PASS,0.0
-List,Demo campaign list,"34 links, simulated channel",33,PASS,0.13
+List,Demo campaign list,"34 links, simulated channel",33,PASS,0.18
 "Live, real network",Services unreachable,Page works; says unavailable,"Live check  outside the model   Two outside sources, checked just now. They do not change the model score above.   Google Safe Browsing   Google Safe ",PASS,0.0
 "Live, simulated","New domain (3 days), not listed",Not listed + 'registered 3 days ago' + advice,"class=""block live""> Live check outside the model Two outside sources, checked just now. They do not change the model score above. Google Safe Browsing",PASS,0.0
 "Live, simulated",Request body format,client + threatInfo per Google docs,"['client', 'threatInfo']",PASS,0.0
@@ -61,11 +61,11 @@ Live list,Google-listed link comes first,row 1 = listed link,https://phish-safe-
 Live list,Listed Low link still in alert list,shown with badge + attribution,True,PASS,0.0
 Live list,Report has live columns,4 new columns,"['level', 'risk_%', 'link', 'reason_1', 'reason_2', 'reason_3', 'reason', 'action', 'live_warning', 'safe_browsing', 'domain_registered', 'domain_age_days']",PASS,0.0
 Live list,Summary mentions the live check,counts shown,Live check (outside the model): 1 link on Google Safe Browsing lists; 1 with a domain registered in the last 30 days (domain age checked for 2 dom,PASS,0.0
-Live list,Model scores unchanged by the live check,same risk_% with live on/off,same,PASS,0.02
-Live list,Live off: no live columns in report,no extra columns,"['level', 'risk_%', 'link', 'reason_1', 'reason_2', 'reason_3', 'reason', 'action']",PASS,0.02
-Live list,"600 links (2 Safe Browsing requests, age capped at 100)","< 60 s, 2 requests","2.3s, 2 requests, ages 100",PASS,0.0
+Live list,Model scores unchanged by the live check,same risk_% with live on/off,same,PASS,0.03
+Live list,Live off: no live columns in report,no extra columns,"['level', 'risk_%', 'link', 'reason_1', 'reason_2', 'reason_3', 'reason', 'action']",PASS,0.03
+Live list,"600 links (2 Safe Browsing requests, age capped at 100)","< 60 s, 2 requests","2.7s, 2 requests, ages 100",PASS,0.0
 Feedback,No answer chosen,asks to choose,message: 'Choose an answer first.',PASS,0.0
 Feedback,Before any check,asks to check first,message: 'Check a link first.',PASS,0.0
-Feedback,Saved locally (no token),1 line with answer + link,"{'time_utc': '2026-12-12T01:59:16+00:00', 'link': 'https://www.example.com/fb', 'level': 'Medium', 'model_score': 0.258, 'safe_browsing': 'not_listed', 'safe_br",PASS,0.0
+Feedback,Saved locally (no token),1 line with answer + link,"{'time_utc': '2026-12-13T00:41:57+00:00', 'link': 'https://www.example.com/fb', 'level': 'Medium', 'model_score': 0.258, 'safe_browsing': 'not_listed', 'safe_br",PASS,0.0
 Feedback,Double click,not saved twice,"<p class=""fbok"">Already saved for this link – thank you.</p>",PASS,0.0
 Feedback,New check resets,can send again,None,PASS,0.01

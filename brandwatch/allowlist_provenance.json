@@ -7,6 +7,6 @@
  "unique_domains": 1000000,
  "normalisation": "strip spaces, lower-case, drop trailing dot, de-duplicate; IDN decoded by the matcher",
  "matches": 55,
- "rules_version": "bw-3.6 (2026-12-12)",
- "built_utc": "2026-12-12T01:57:45+00:00"
+ "rules_version": "bw-3.7 (2026-12-13)",
+ "built_utc": "2026-12-13T00:35:09+00:00"
 }

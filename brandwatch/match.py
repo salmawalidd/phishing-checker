@@ -4,7 +4,8 @@
 #   arabic     – the brand's Arabic name appears in an Arabic domain  (ارامكس-شحن.com, stored as xn--...)
 #   homograph  – letters from other alphabets that look Latin          (аramex.com with a Cyrillic "а")
 #   lookalike  – digits or letter pairs that look like letters         (em1rates-p0st.com, vodafome -> rn/m)
-#   typo       – one letter added, missing or changed                  (etisallat.com) – long, unusual keywords only
+#   typo       – one letter added, missing or changed                  (etisallat.com) – long, unusual keywords only,
+#                and only touching the start or end of a word (bw-3.7)
 import re, unicodedata
 from pathlib import Path
 import tldextract
@@ -19,7 +20,7 @@ CONFUSABLE = str.maketrans({"а": "a", "е": "e", "о": "o", "р": "p", "с": "c
                             "ο": "o", "α": "a", "ν": "v", "ρ": "p", "τ": "t", "κ": "k", "ι": "i", "ε": "e", "υ": "u"})
 ARABIC_FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه", "ى": "ي", "ؤ": "و", "ئ": "ي", "ـ": None})
 ARABIC_MARKS = re.compile("[ً-ْٰ]")                                 # short-vowel signs
-RULES_VERSION = "bw-3.6 (2026-12-12)"
+RULES_VERSION = "bw-3.7 (2026-12-13)"
 OFFICIAL = {d for b in BRANDS for d in b["official"]}
 _allow = Path(__file__).parent / "allowlist.txt"
 ALLOWLIST = {l.strip() for l in _allow.read_text(encoding="utf-8").splitlines()
@@ -124,14 +125,18 @@ def _lev1(a, b):
         i += 1
     return a[i + 1:] == b[i + 1:] if la == lb else a[i:] == b[i + 1:]
 
-def _typo_in(text, kw):
-    """Is there a piece of `text` within one edit of `kw`? Cheap pre-check: they must share a 4-letter piece."""
-    if not any(kw[j:j + 4] in text for j in range(len(kw) - 3)):
-        return False
+def _typo_in(latin, kw):
+    """Does a WORD of `latin` start or end with something within one edit of `kw`? (bw-3.7: a typo must touch a word
+    edge – the first live run flagged 'streetisanattitude', which holds 'etisanat' in its middle, while real fakes
+    put the brand at an edge: my-etisallat, splsaudiapost.) Words are split at hyphens and dots; '1' may stand for l
+    or i. Cheap pre-check: they must share a 4-letter piece."""
     k = len(kw)
-    for size in (k - 1, k, k + 1):
-        for i in range(0, len(text) - size + 1):
-            if _lev1(text[i:i + size], kw):
+    for word in re.split(r"[^a-z0-9]+", latin):
+        for one in ("l", "i"):
+            w = _lookalike(word, one)
+            if not any(kw[j:j + 4] in w for j in range(k - 3)):
+                continue
+            if any(len(w) >= size and (_lev1(w[:size], kw) or _lev1(w[-size:], kw)) for size in (k - 1, k, k + 1)):
                 return True
     return False
 
@@ -168,7 +173,7 @@ def match_host(host, use_allowlist=True):
                 best = best or ("homograph", kw)
             elif any(kw in lk for lk in looks):
                 best = best or ("lookalike", kw)
-            elif kw in b["typo"] and any(_typo_in(lk, kw) for lk in looks):
+            elif kw in b["typo"] and _typo_in(latin, kw):
                 best = best or ("typo", kw)
         if not best and ar:
             for akw in ARABIC_KW[b["brand"]]:
