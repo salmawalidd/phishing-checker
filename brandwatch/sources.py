@@ -41,6 +41,8 @@ def fetch_nrd(day):
 #    Catches fakes on sub-domains and free hosting (aramex-pay.some-host.com) that the domain list cannot see.
 CRT_URL = "https://crt.sh/"
 
+CT_LAST = {}   # diagnostics of the last fetch_ct call (rows, newest/oldest log time, recent rows) – written to ct_log.csv
+
 def fetch_ct(keyword, since, latin=True):
     """({name: first log time}, ok, note, raw rows) for certificates logged since `since` whose names START with
     `keyword` (a Latin word, or an Arabic brand name in xn-- form – hyphens inside xn-- labels are meaningful, so the
@@ -52,6 +54,7 @@ def fetch_ct(keyword, since, latin=True):
     has at least the brand's own certificates, so zero rows means crt.sh did not really answer. (An Arabic name may
     truly have none.) Note: sites on platforms with wildcard certificates (*.web.app) never appear under their own name
     here – a stated blind spot of this channel."""
+    CT_LAST.clear()
     try:
         r = _get(CRT_URL, timeout=90, tries=1,
                  params={"q": f"{keyword}%", "output": "json", "exclude": "expired", "deduplicate": "Y"})
@@ -63,6 +66,9 @@ def fetch_ct(keyword, since, latin=True):
     if latin and not rows:
         return {}, False, f"crt.sh gave an empty answer for '{keyword}' (counted as failed)", 0
     hosts = {}           # name -> earliest CT LOG time (entry_timestamp); "" when crt.sh gave none
+    times = sorted(str(c.get("entry_timestamp") or "")[:19] for c in rows if isinstance(c, dict) and c.get("entry_timestamp"))
+    CT_LAST.update(rows=len(rows), newest=times[-1] if times else "", oldest=times[0] if times else "",
+                   recent=sum(t[:10] >= since.isoformat() for t in times))
     for c in rows:
         if not isinstance(c, dict):
             continue

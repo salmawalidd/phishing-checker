@@ -1394,9 +1394,9 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
 
     gr.HTML(elem_classes="plain", padding=False, value=f"""<div class="app-foot">How it works: each link is cleaned with the
     same rules as the training data, described by 47 URL features and by its character patterns, and scored by a stacked engine
-    (LightGBM on the features + a character n-gram model, combined by logistic regression), trained on {ENG.get("dev_links", 19358):,} links from
-    two phishing feeds and Chrome's popular-site lists. Score = estimated phishing likelihood, based on our evaluation data, not a guaranteed real-world probability; levels: Low &lt;25%, Medium 25–50%,
-    High 50–75%, Critical ≥75%. On a time-based test (phishing first reported from Aug 2026, unseen websites) F1 was {ENG.get("test_f1", 0.908):.2f} and {SHARE["Critical"][1]} of
+    (LightGBM on the features + a character n-gram model, combined by logistic regression), trained on {ENG.get("dev_links", 19031):,} links from
+    two phishing feeds and Chrome's popular-site lists. The score (0–1) ranks risk; it is not a real-world probability, because the engine was trained on balanced data. Levels are score bands: Low below 0.25, Medium 0.25–0.50,
+    High 0.50–0.75, Critical 0.75 and above. On a time-based test (phishing first reported from Aug 2026, unseen websites) F1 was {ENG.get("test_f1", 0.903):.3f} and {SHARE["Critical"][1]} of
     Critical links were phishing, {SHARE["Low"][1]} of Low links – so Critical means "investigate first" and Low is not a guarantee. Reasons come from
     SHAP explanations of the feature model. The live check (Google Safe Browsing + domain age) is shown next to the score and never changes it. Ad tracking tags are ignored; shortened links must be expanded first. Channels in the demo
     list are simulated. Method extends Dirchaoui et al. (2026).</div>""")

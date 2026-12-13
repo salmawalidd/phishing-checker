@@ -42,6 +42,9 @@ RUN_COLS = ["date", "run_at", "scheduled_at", "queued_at", "start_delay_min", "s
 OBS_COLS = ["date", "at", "host", "brand", "obs_status", "dns_check", "dns_status", "ips", "ipv6", "mx", "intel_status"]
 BRAND_INFO = {b["brand"]: b for b in BRANDS}
 CT_PAUSE = 13               # crt.sh allows about 5 requests a minute
+CT_RETRY_PAUSE = 30         # pause before the second-pass retry of a search that failed twice
+CT_LOG_COLS = ["date", "run_at", "slot", "rules_version", "keyword", "script", "attempt", "ok", "rows", "newest_logged",
+               "oldest_logged", "recent_rows", "new_names", "note"]   # one line per crt.sh call (diagnostics)
 CT_BUDGET = 40 * 60         # stop certificate searches after 40 minutes (crt.sh can be slow); logged in the notes
 RECHECK_DAYS = 30           # how long a find keeps being re-checked (full runs only)
 SLOT_HOURS = 6              # runs every 6 hours (04:17 full; 10:17, 16:17, 22:17 light - all UTC)
@@ -221,14 +224,37 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
     if ct:
         since, ct_end = today - dt.timedelta(days=3), time.time() + CT_BUDGET
         ct_t0 = stamp()
+        ct_log = _read("ct_log.csv", CT_LOG_COLS)
+        log_rows = []
+        def ct_call(kw, script, attempt):
+            res = S.fetch_ct(kw, since, latin=script == "latin")
+            d = dict(getattr(S, "CT_LAST", {}) or {})
+            log_rows.append({"date": T, "run_at": AT, "slot": SLOT, "rules_version": RULES_VERSION, "keyword": kw,
+                             "script": script, "attempt": attempt, "ok": "yes" if res[1] else "no",
+                             "rows": d.get("rows", res[3] if len(res) > 3 else ""), "newest_logged": d.get("newest", ""),
+                             "oldest_logged": d.get("oldest", ""), "recent_rows": d.get("recent", ""),
+                             "new_names": len(res[0]), "note": "" if res[1] else res[2]})
+            return res
+        results = {}
         for i, (brand, kw, script) in enumerate(kws):
             if time.time() > ct_end:
                 ct_skipped += 1; continue
-            res = S.fetch_ct(kw, since, latin=script == "latin")
+            res = ct_call(kw, script, 1)
             if not res[1] and time.time() + 90 < ct_end:          # one retry: crt.sh often fails once, then answers
-                time.sleep(CT_PAUSE); res = S.fetch_ct(kw, since, latin=script == "latin")
+                time.sleep(CT_PAUSE); res = ct_call(kw, script, 2)
+            results[(brand, kw, script)] = (res, stamp())       # time stamp = when THIS answer returned
+            if i < len(kws) - 1:
+                time.sleep(CT_PAUSE)
+        # second pass for searches that failed twice: crt.sh is often busy for a few minutes, then answers again
+        for key in [k for k, (r, _) in results.items() if not r[1]]:
+            if time.time() + 120 > ct_end:
+                break
+            time.sleep(CT_RETRY_PAUSE)
+            res = ct_call(key[1], key[2], 3)
+            if res[1]:
+                results[key] = (res, stamp())
+        for (brand, kw, script), (res, got_at) in results.items():
             hosts, ok, note = res[:3]
-            got_at = stamp()
             ct_rows += res[3] if len(res) > 3 else 0              # raw certificates returned (visible in runs.csv)
             ct_empty += (not ok) and "empty answer" in note
             ct_ok += ok; ct_ar_ok += ok and script == "arabic"; ct_names += len(hosts)
@@ -236,8 +262,8 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
                 for m in match_host(h):
                     if m["brand"] == brand:
                         add(h, m, "ct", logged, f"{script}:{kw}", seen_at=got_at)
-            if i < len(kws) - 1:
-                time.sleep(CT_PAUSE)
+        if log_rows:
+            _write(pd.concat([ct_log, pd.DataFrame(log_rows, columns=CT_LOG_COLS)], ignore_index=True), "ct_log.csv")
         ct_t1 = stamp()
         say(f"  certificate logs: {ct_ok}/{len(kws)} searches worked ({ct_ar_ok}/{ct_ar_n} Arabic), "
             f"{ct_rows} certificates, {ct_names} names")
