@@ -23,6 +23,12 @@ on:
         default: "full"
         type: choice
         options: [full, light]
+      at:
+        description: "Scheduled occurrence this run stands for (04:17, 10:17, 16:17 or 22:17 UTC) – set by the external
+          scheduler so a late GitHub run of the same occurrence is skipped; leave empty for a manual run"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write                   # needed to save the results back into the repository
@@ -53,13 +59,18 @@ jobs:
 
       - name: Choose the mode and the scheduled occurrence
         id: mode
+        env:
+          AT_IN: ${{ inputs.at }}
         run: |
           case "${{ github.event.schedule }}" in
             "17 4 * * *")  echo "mode=full"  >> "$GITHUB_OUTPUT"; echo "at=04:17" >> "$GITHUB_OUTPUT" ;;
             "17 10 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=10:17" >> "$GITHUB_OUTPUT" ;;
             "17 16 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=16:17" >> "$GITHUB_OUTPUT" ;;
             "17 22 * * *") echo "mode=light" >> "$GITHUB_OUTPUT"; echo "at=22:17" >> "$GITHUB_OUTPUT" ;;
-            *)             echo "mode=${{ inputs.mode || 'full' }}" >> "$GITHUB_OUTPUT"; echo "at=" >> "$GITHUB_OUTPUT" ;;
+            *)             echo "mode=${{ inputs.mode || 'full' }}" >> "$GITHUB_OUTPUT"
+                           # external scheduler: accept only the four real occurrences; anything else = manual run
+                           case "$AT_IN" in 04:17|10:17|16:17|22:17) echo "at=$AT_IN" >> "$GITHUB_OUTPUT" ;;
+                                            *) echo "at=" >> "$GITHUB_OUTPUT" ;; esac ;;
           esac
 
       - name: When GitHub created this run
