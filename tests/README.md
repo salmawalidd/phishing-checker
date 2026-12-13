@@ -25,6 +25,7 @@ Run from a COPY of the repository with no `brandwatch/data` folder (the tests wr
     python tests/test_brandwatch_tab.py    <copy>                           # Brand Watch tab on that simulated data
     python tests/test_matching.py          <copy>                           # matching rules, allowlist, platforms
     python tests/test_platform.py          <copy> tests/results/platform.csv  # link checker, list dashboard, live check
+    python tests/test_brandcheck.py        <copy> tests/results/brandcheck.csv # on-demand brand check (Check a brand tab, 17-brand job)
 
 What the tests replace: network sources (WhoisDS, crt.sh, the feeds, Google, urlscan) are replaced by controlled
 answers. `test_measurement_rules.py` runs the REAL crt.sh parser (`sources.fetch_ct`) on recorded-style responses and

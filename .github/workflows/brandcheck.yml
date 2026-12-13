@@ -1,0 +1,49 @@
+# Brand check – one on-demand scan of the 17 study brands (look-alike names that exist right now).
+# Separate from the Brand Watch monitor (brandwatch.yml), which keeps running on its own schedule.
+# Start: push a change to brandwatch/brandcheck_request.txt, or use the "Run workflow" button.
+name: Brand check (17 brands)
+
+on:
+  push:
+    branches: [main]
+    paths: ["brandwatch/brandcheck_request.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brandcheck
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the same libraries as the platform
+        run: pip install -r requirements.txt
+
+      - name: Scan the 17 brands
+        env:
+          GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
+        run: python -m brandwatch.brandcheck_run
+
+      - name: Save the results
+        run: |
+          git config user.name "brand-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brandwatch/data/brandcheck
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Brand check: 17-brand scan $(date -u +%F) [skip render]"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+          fi

@@ -1086,6 +1086,106 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
     v[cols].to_csv(out, index=False, encoding="utf-8-sig")
     return page, str(out)
 
+# Step B2 – 'Check a brand': the on-demand side of Brand Watch (brandwatch/brandcheck.py). A team types in its own
+# brand; the look-alike names a scammer would register are generated and checked (DNS, registry, certificate logs,
+# Google) – nothing is ever opened. The 17-brand monitor keeps running separately.
+try:
+    from brandwatch import brandcheck as BC
+except Exception as _e:
+    BC = None; print("Brand check unavailable:", _e)
+
+BC_EMPTY = ('<div class="empty"><b>Your results will appear here.</b> Enter your brand and its official website. '
+            'We generate the look-alike names a scammer might register – misspellings, 0 instead of o, the brand plus '
+            'words like “pay” or “login” – check which of them exist right now, and rank them. A scan takes about a minute.</div>')
+
+def bc_view(name, site, extra="", arabic="", use_ct=True, progress=gr.Progress()):
+    if BC is None:
+        raise gr.Error("Brand check is not available on this server.")
+    if not (name or "").strip() and not (site or "").strip():
+        raise gr.Error("Enter your brand name and its official website.")
+    try:
+        rows, info = BC.scan(name, site, extra, arabic, use_ct=use_ct, live=L,
+                             progress=lambda f, msg: progress(f, desc=msg))
+    except ValueError as e:
+        raise gr.Error(str(e))
+    brand = html.escape(info["brand"])
+    mine = [r for r in rows if r["same_ns_as_official"] == "yes"]
+    rest = [r for r in rows if r["same_ns_as_official"] != "yes"]
+    live_n = sum(r["dns_status"] in ACTIVE for r in rest)
+    new_n = sum(isinstance(r.get("age_days"), int) and r["age_days"] <= 30 for r in rest)
+    listed = sum(r["priority"] == "Listed" for r in rest)
+    urgent = sum(r["priority"] in ("Listed", "High") for r in rest)
+    kpis = [(info["checked"], "Names checked", "possible look-alikes"),
+            (len(rest), "Exist right now", "registered by someone"),
+            (live_n, "Live websites", "a real site is up"),
+            (new_n, "Brand-new", "registered in the last 30 days"),
+            (listed, "On blocklists", "Google lists them"),
+            (len(mine), "Probably yours", "same set-up as your site")]
+    k_html = "".join(f'<div class="kpi"><b>{x}</b><span class="k">{k}</span><span class="h">{h}</span></div>' for x, k, h in kpis)
+    def row_html(r):
+        st = r["dns_status"]
+        label = f"Site on {r['platform']}" if st == "hosted" and r["platform"] else STATUS_TXT.get(st, st)
+        chips = [_chip(label, "bad" if st in ACTIVE else ""), _chip(r["how"], "warn" if r["match_type"] != "name" else "")]
+        if r["source"] == "certificate log":
+            chips.append(_chip("found in certificate logs"))
+        reg = f" · registered {r['registered']}" if r.get("registered") else ""
+        gs = r.get("google_status", "")
+        ev = (_chip("Google Safe Browsing: listed", "bad") if r["priority"] == "Listed"
+              else '<span class="lmuted">Not on Google’s blocklist</span>' if gs == "not_listed"
+              else '<span class="lmuted">Google check not set up</span>' if gs == "off"
+              else '<span class="lmuted">Google didn’t answer</span>' if gs == "unavailable"
+              else '<span class="lmuted">Blocklist not checked</span>')
+        act = _act_links({**r, "brand": info["brand"], "urlscan_uuid": "", "abuse_email": r.get("abuse_email", ""),
+                          "registered": r.get("registered", "")})
+        shown = decode_idn(r["host"])
+        return (f'<tr><td>{_pill(r["priority"], r["points"])}</td><td><code dir="auto">{defang(shown)}</code>'
+                f'<div class="why">{html.escape(r.get("registrar", "") or "registrar unknown")}{reg}</div>'
+                f'<div class="chips">{"".join(chips)}</div></td><td class="reasons-cell">{plain_reasons(r["reasons"])}</td>'
+                f'<td>{ev}</td><td class="act">{act}</td></tr>')
+    head = ('<thead><tr><th>Priority</th><th>Website (shown as text)</th><th>Why it’s suspicious</th><th>Evidence</th>'
+            '<th>Next step</th></tr></thead>')
+    table = (f'<div class="tablewrap"><table class="alerts feed">{head}<tbody>{"".join(row_html(r) for r in rest[:150])}</tbody></table></div>'
+             if rest else '<p class="sub">None of the look-alike names we tried exist right now. That’s good news – '
+                          'but scammers can register one at any time, so check again from time to time.</p>')
+    own = ""
+    if mine:
+        own = (f'<details class="block tech"><summary>Probably yours <span>{len(mine)} look-alike'
+               f'{"s" if len(mine) != 1 else ""} with the same name servers as your official site</span></summary>'
+               f'<p class="sub">These use the same DNS set-up as {html.escape(", ".join(info["official"]))}, so they were most '
+               f'likely registered by your own company to protect the brand. Check with your IT team.</p>'
+               f'<div class="tablewrap"><table class="alerts feed">{head}<tbody>{"".join(row_html(r) for r in mine)}</tbody></table></div></details>')
+    notes = ""
+    if info["ct_notes"]:
+        notes = (f'<p class="lmuted">The certificate-log search did not fully answer this time '
+                 f'({len(info["ct_notes"])} of the searches failed), so copies on free website builders may be missing. '
+                 f'Try again in a few minutes.</p>')
+    unk = (f' {info["unknown"]} name{"s" if info["unknown"] != 1 else ""} could not be checked (no answer).' if info["unknown"] else "")
+    page = (f'<div class="result bw"><section class="summary bwhero"><div class="herotop">'
+            f'<h2>{len(rest)} look-alike website{"s" if len(rest) != 1 else ""} of {brand} exist{"s" if len(rest) == 1 else ""} right now</h2>'
+            f'<span class="health ok">Scanned {html.escape(info["date"])} · {info["seconds"]} s</span></div>'
+            f'<p class="sub">{"Start with the " + str(urgent) + " Listed and High ones. " if urgent else ""}We checked '
+            f'{info["checked"]} names a scammer might register for “{html.escape(", ".join(info["keywords"]))}”'
+            f'{" and searched new security certificates from the last 90 days" if use_ct else ""}.{unk} '
+            f'A look-alike existing doesn’t prove it’s a scam – check the evidence before you act.</p>'
+            f'<div class="kpis">{k_html}</div>{notes}</section>'
+            f'<section class="block"><h3>Look-alikes to review</h3><p class="sub">Most urgent first. Website names are shown as '
+            f'text, so they can’t be opened by accident. “Review &amp; report” lets you report a site to Google or its '
+            f'registrar after checking – nothing is sent automatically.</p>{table}</section>{own}'
+            f'<details class="block tech research"><summary>How this scan works <span>and its limits</span></summary>'
+            f'<p class="sub">We generate misspellings (a letter missing, doubled, swapped or changed), look-alike letters '
+            f'(0 for o, 1 for l, rn for m), extra hyphens, and the brand next to common words (pay, login, track …) on '
+            f'{len(BC.END_NAME)} endings, then ask DNS which names exist. Certificate logs add names that start with the brand, '
+            f'including sites on free website builders. Existing names are checked for a live website and e-mail set-up '
+            f'(DNS), their registration date (registry) and Google Safe Browsing, and ranked with the same priority points '
+            f'as Brand Watch. Limits: it’s a snapshot of today, not a daily watch; names with the brand in the middle '
+            f'(secure-brand-help.com) are only found if they appear in certificate logs; impersonation on social media, '
+            f'WhatsApp or SMS isn’t covered. Scan {html.escape(info["version"])}, rules {html.escape(info["rules"])}.</p></details></div>')
+    out = Path("brand_check_report.csv")
+    cols = ["priority", "points", "reasons", "host", "domain", "how", "source", "dns_status", "mx", "registered", "age_days",
+            "registrar", "abuse_email", "google_status", "same_ns_as_official", "nameservers", "ips"]
+    pd.DataFrame(rows).reindex(columns=cols).to_csv(out, index=False, encoding="utf-8-sig")
+    return page, str(out)
+
 # Step E4 – The interface: 'Check one link' + 'Check a list' (dashboard) + 'About', then launch
 
 CSS = """
@@ -1431,6 +1531,10 @@ table.feed .reasons-cell{max-width:240px}
 .about details.tech{border:1px solid var(--line);border-radius:10px;margin-top:26px;background:#FAFBFC}
 .about details.tech>*:not(summary){font-size:14px}
 .about .credit{margin-top:22px}
+#bcbar{align-items:flex-end;gap:10px!important} #bcbtn{background:var(--brand)!important;color:#fff!important;border:none!important;border-radius:7px!important;font-weight:600!important;min-height:44px!important;font-size:15px!important}
+#bcbtn:hover{background:var(--brand-d)!important} #bcbtn:focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px}
+#bcmore{background:transparent!important;border:none!important;box-shadow:none!important;margin-top:4px}
+@media (max-width:760px){#bcbar{flex-direction:column!important;align-items:stretch} #bcbar>*{min-width:100%!important}}
 /* text on tinted backgrounds: darker shades so small labels reach 4.5:1 */
 .pill.medium,.tile.medium .lvl,.chip.warn{color:#7A5506!important} .pill.high,.tile.high .lvl{color:#A3450A!important}
 .ladder li.on.medium{color:#7A5506} .ladder li.on.high{color:#A3450A}
@@ -1605,6 +1709,22 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
             alerts_out = gr.HTML(elem_classes="plain", padding=False)
             report_out = gr.File(label="Download the full report (opens in Excel)", elem_id="report")
 
+        with gr.Tab("Check a brand"):
+            gr.HTML('<p class="lead">Is someone copying your brand? Enter your brand name and official website. We look for '
+                    'look-alike websites that exist right now – misspellings, 0 instead of o, your brand plus words like “pay” '
+                    'or “login” – without ever opening them.</p>', elem_classes="plain", padding=False)
+            with gr.Row(elem_id="bcbar"):
+                bc_name = gr.Textbox(label="Brand name", placeholder="e.g. Aramex", scale=2, max_lines=1)
+                bc_site = gr.Textbox(label="Official website", placeholder="e.g. aramex.com", scale=2, max_lines=1)
+                bc_btn = gr.Button("Check brand", elem_id="bcbtn", scale=1, min_width=120)
+            with gr.Accordion("More options", open=False, elem_id="bcmore"):
+                with gr.Row():
+                    bc_extra = gr.Textbox(label="Other names or spellings (comma-separated, optional)", placeholder="e.g. myaramex", max_lines=1)
+                    bc_ar = gr.Textbox(label="Arabic name (optional)", placeholder="e.g. أرامكس", max_lines=1)
+                bc_ct = gr.Checkbox(value=True, label="Also search new security certificates (finds copies on free website builders; adds up to a minute)")
+            bc_out = gr.HTML(BC_EMPTY, elem_classes="plain", padding=False)
+            bc_file = gr.File(label="Download the results (opens in Excel)", elem_id="report")
+
         with gr.Tab("Brand Watch"):
             gr.HTML('<p class="lead">Fake websites that copy well-known Egyptian and Gulf brands. Brand Watch scans newly '
                     'registered websites every few hours, checks each suspect without opening it, and ranks them so your '
@@ -1637,6 +1757,8 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
     file_in.change(group_choices, file_in, group_in)
     list_button.click(check_list, [file_in, paste_in, group_in, live_list], [summary_out, alerts_out, report_out])
     demo_button.click(lambda: "demo_campaign_links.csv", None, file_in)
+    bc_btn.click(bc_view, [bc_name, bc_site, bc_extra, bc_ar, bc_ct], [bc_out, bc_file])
+    bc_site.submit(bc_view, [bc_name, bc_site, bc_extra, bc_ar, bc_ct], [bc_out, bc_file])
 
 if __name__ == "__main__":
     # Render gives the port in $PORT and needs 0.0.0.0; on your laptop it opens http://127.0.0.1:7860
