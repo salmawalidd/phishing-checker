@@ -52,7 +52,7 @@ rec('One link','Spaces and capitals','Scored',lambda:(h2(A('   HTTPS://WWW.GOOGL
 rec('One link','Arabic domain name','Scored, no crash',lambda:(h2(A('https://مثال.مصر/عرض')),'risk' in h2(A('https://مثال.مصر/عرض'))))
 rec('One link','Punycode domain','Scored',lambda:(h2(A('https://xn--mgbh0fb.xn--wgbh1c/offer')),'risk' in h2(A('https://xn--mgbh0fb.xn--wgbh1c/offer'))))
 rec('One link','Held-out test link','Fair-test note',lambda:('held-out test set' in A(known_test),'held-out test set' in A(known_test)))
-rec('One link','Training link','Not-fair note',lambda:('used to build the engine' in A(train),'used to build the engine' in A(train)))
+rec('One link','Training link','Not-fair note',lambda:('used to build the checker' in A(train),'used to build the checker' in A(train)))
 rec('One link','Gambling site','Out-of-scope note',lambda:('gambling website' in A('https://casino-bonus-win.com/slot'),'gambling website' in A('https://casino-bonus-win.com/slot')))
 rec('One link','Tunnel link','Tunnel note',lambda:('tunnel' in A('https://6e2b1b4070ae2d4c06.gradio.live/').lower(),'tunnel' in A('https://6e2b1b4070ae2d4c06.gradio.live/').lower()))
 rec('One link','Live check off','No live block, no placeholder left',lambda:(lambda s:('clean' if 'Live check' not in s and '<!--LIVE-->' not in s else 'left over','Live check' not in s and '<!--LIVE-->' not in s))(A('https://www.google.com')))
@@ -152,7 +152,7 @@ rec("Live, simulated", "No API key set", "says not set up, no request sent", lam
 os.environ["GSB_API_KEY"] = "test-key"
 reset(); SIM["rdap"] = {"example.com": ("days", 9000)}; p = one("https://www.example.com/login")[0]
 rec("Live, simulated", "Old domain", "'about 24 years ago – established'", lambda: (live_txt(p)[:150], "years ago" in p and "established" in p))
-for beh, word in ((("404",), "Domain not found"), (("nodate",), "does not publish"), (("timeout",), "did not answer"), (("500",), "error 500"), (("dateonly",), "2025-01-02")):
+for beh, word in ((("404",), "not found in the registry"), (("nodate",), "does not publish"), (("timeout",), "did not answer"), (("500",), "error 500"), (("dateonly",), "2025-01-02")):
     reset(); SIM["rdap"] = {"test-domain.com": beh}; p = one("https://test-domain.com/x")[0]
     rec("Live, simulated", f"RDAP: {beh[0]}", f"shows '{word}'", lambda p=p, word=word: (live_txt(p)[:140], word in p))
 reset(); p = one("https://shop.example.eg/x")[0]
@@ -160,8 +160,9 @@ rec("Live, simulated", "Ending without RDAP (.eg)", "says the registry does not 
 reset(); SIM["boot"] = "fail"; p = one("https://www.example.com/x")[0]
 rec("Live, simulated", "Registry directory down", "says could not be reached", lambda: (live_txt(p)[:140], "could not be reached" in p))
 SIM["boot"] = "ok"
-reset(); SIM["rdap"] = {"github.io": ("days", 3)}; p = one("https://someone.github.io/paypal/login")[0]
-rec("Live, simulated", "Hosting platform (github.io)", "age shown as the platform's, no new-domain warning", lambda: (live_txt(p)[:160], "hosting platform" in p and "Brand-new" not in p))
+reset(); SIM["rdap"] = {"wixsite.com": ("days", 3)}; p = one("https://someone.wixsite.com/paypal/login")[0]
+rec("Live, simulated", "Hosting platform (wixsite.com, 3 days old)", "age shown as the platform's, no new-website warning",
+    lambda: (live_txt(p)[:160], "the hosting platform" in p and "Brand-new" not in p and "only 3 days" not in p))
 reset(); p = one("https://bit.ly/phish123")[0]
 rec("Live, simulated", "Shortened link listed by Google", "Can't judge + Google warning + no age lookup", lambda: (live_txt(p)[:160], "judge" in h2(p) and "Suspected phishing" in p and "Not checked for shortened" in p))
 reset(); SIM["rdap"] = {"tld-test.com": ("days", 2)}
@@ -176,7 +177,7 @@ s, a, path = app.check_list(None, lst, None, True); r = pd.read_csv(path)
 rec("Live list", "Google-listed link comes first", "row 1 = listed link", lambda: (r.link.iloc[0], "phish-safe-looking" in r.link.iloc[0] and r.safe_browsing.iloc[0].startswith("listed")))
 rec("Live list", "Listed Low link still in alert list", "shown with badge + attribution", lambda: ("phish-safe-looking" in a and "Google Safe Browsing: suspected phishing" in a, "phish-safe-looking" in a and "Google Safe Browsing: suspected phishing" in a and "advisory provided by" in a))
 rec("Live list", "Report has live columns", "4 new columns", lambda: (list(r.columns)[:12], all(c in r.columns for c in ("live_warning", "safe_browsing", "domain_registered", "domain_age_days"))))
-rec("Live list", "Summary mentions the live check", "counts shown", lambda: (re.sub("<[^>]+>", "", s[s.find("Live check"):s.find("Live check")+160]), "Live check (outside the model)" in s))
+rec("Live list", "Summary mentions the live check", "counts shown", lambda: (re.sub("<[^>]+>", "", s[s.find("Live check"):s.find("Live check")+160]), "Live check:" in s and "unsafe-site lists" in s))
 rec("Live list", "Model scores unchanged by the live check", "same risk_% with live on/off", lambda: (lambda r0: ("same" if (r0.set_index("link")["risk_%"].fillna(-1) == r.set_index("link")["risk_%"].fillna(-1)).all() else "different",
     (r0.set_index("link")["risk_%"].fillna(-1).sort_index() == r.set_index("link")["risk_%"].fillna(-1).sort_index()).all()))(pd.read_csv(app.check_list(None, lst, None, False)[2])))
 rec("Live list", "Live off: no live columns in report", "no extra columns", lambda: (lambda r0: (list(r0.columns), "safe_browsing" not in r0.columns))(pd.read_csv(app.check_list(None, lst, None, False)[2])))

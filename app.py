@@ -42,6 +42,10 @@ ACTION = {"Critical": "Escalate immediately for security investigation. Block or
           "High":     "Don't publish or click it – check it by hand first.",
           "Medium":   "Check it by hand if it leads to a login, payment or data form.",
           "Low":      "Lower priority – no immediate escalation needed, but verify the link before entering passwords or payment details."}
+# short next steps for lists and tiles (the full sentence is in ACTION)
+SHORT = {"Critical": "Escalate now – don't use it", "High": "Check by hand before using it",
+         "Medium": "Check it if it asks for a login or payment", "Low": "Lower priority",
+         "Can't judge": "Expand the link, then check it"}
 # share of links per level that were phishing: development (out-of-fold) / time-based test.
 # Read from the engine file, so the dashboard always shows the numbers of the engine it uses.
 SHARE = {"Critical": ("97%", "97%"), "High": ("65%", "66%"), "Medium": ("36%", "40%"), "Low": ("5%", "6%")}   # engines before v4.2
@@ -49,22 +53,24 @@ if "risk_share" in ENG:
     SHARE = {lvl: (f"{d * 100:.0f}%", f"{t * 100:.0f}%") for lvl, (d, t) in ENG["risk_share"].items()}
 
 # ---- plain-language names and reasons for the 47 features ----
-NICE = {"url_length": "link length", "num_digits": "digits", "num_special_chars": "special characters",
-        "num_slashes": "slashes", "num_params": "query parameters", "num_subdomains": "subdomains",
-        "has_https": "HTTPS", "has_suspicious_words": "suspicious words", "suspicious_word_count": "suspicious words (count)",
-        "repeated_chars": "repeated characters", "has_hex": "hex / encoded strings", "tld_length": "length of the ending",
-        "is_common_tld": "common ending", "num_directories": "folders in the path", "path_length": "path length",
-        "entropy": "randomness of the domain name", "letter_digit_ratio": "letters per digit",
-        "host_length": "host-name length", "domain_label_length": "domain-name length", "host_hyphens": "hyphens in the host",
-        "host_digits": "digits in the host", "host_dots": "dots in the host", "domain_label_entropy": "randomness of the domain label",
-        "is_hosting_platform": "free hosting platform", "punycode": "international look-alike characters",
-        "tld_type": "type of ending", "tld_in_subdomain_or_path": "'.com' in the wrong place", "brand_mismatch": "brand name in the host",
-        "brand_in_path": "brand name in the path", "brand_lookalike": "look-alike brand name", "is_homepage": "bare homepage",
+NICE = {"url_length": "link length", "num_digits": "numbers in the link", "num_special_chars": "special characters",
+        "num_slashes": "slashes", "num_params": "extra parameters", "num_subdomains": "parts before the website name",
+        "has_https": "secure connection (HTTPS)", "has_suspicious_words": "words like login or verify",
+        "suspicious_word_count": "words like login or verify (count)", "repeated_chars": "repeated characters",
+        "has_hex": "random-looking code", "tld_length": "length of the ending", "is_common_tld": "common ending (.com, .org …)",
+        "num_directories": "folders in the page address", "path_length": "page address length",
+        "entropy": "how random the website name looks", "letter_digit_ratio": "letters per number",
+        "host_length": "website name length", "domain_label_length": "main name length", "host_hyphens": "hyphens in the website name",
+        "host_digits": "numbers in the website name", "host_dots": "dots in the website name",
+        "domain_label_entropy": "how random the main name looks", "is_hosting_platform": "free website builder",
+        "punycode": "look-alike international letters", "tld_type": "type of ending", "tld_in_subdomain_or_path": "'.com' in the wrong place",
+        "brand_mismatch": "brand name on someone else's website", "brand_in_path": "brand name in the page address",
+        "brand_lookalike": "look-alike brand name", "is_homepage": "homepage only",
         "cms_path": "website-system folder (/wp-includes/ …)", "php_page": ".php page", "html_page": ".html page",
-        "double_slash_in_path": "'//' in the path", "at_symbol": "'@' in the link", "tilde": "'~' in the link", "has_port": "port number",
-        "redirect_param": "redirect parameter", "url_in_query": "another link inside the link", "email_in_url": "e-mail address in the link",
-        "query_length": "query length", "digit_ratio": "share of digits", "uppercase_ratio": "share of capital letters",
-        "longest_token": "longest word", "path_tokens": "words in the path", "path_entropy": "randomness of the path"}
+        "double_slash_in_path": "'//' in the page address", "at_symbol": "'@' in the link", "tilde": "'~' in the link", "has_port": "port number",
+        "redirect_param": "redirect to another site", "url_in_query": "another link hidden inside", "email_in_url": "e-mail address in the link",
+        "query_length": "length of the extra data", "digit_ratio": "share of numbers", "uppercase_ratio": "share of capital letters",
+        "longest_token": "longest word", "path_tokens": "words in the page address", "path_entropy": "how random the page address looks"}
 YESNO = {"has_https", "has_suspicious_words", "repeated_chars", "has_hex", "is_common_tld", "is_hosting_platform", "punycode",
          "tld_in_subdomain_or_path", "brand_mismatch", "brand_in_path", "brand_lookalike", "is_homepage", "cms_path", "php_page",
          "html_page", "double_slash_in_path", "at_symbol", "tilde", "has_port", "redirect_param", "url_in_query", "email_in_url"}
@@ -76,8 +82,10 @@ def fmt(f, v):
     return f"{v:.2f}".rstrip("0").rstrip(".") if isinstance(v, float) and v != int(v) else str(int(v)) if float(v) == int(v) else str(v)
 
 def reason_up(f, v):      # a feature that pushes towards phishing, in plain words
-    special = {"has_https": "no HTTPS", "is_hosting_platform": "hosted on a free website builder",
-               "brand_mismatch": "a brand name in the host that is not the brand's own domain",
+    special = {"has_https": "no secure connection (no HTTPS)", "is_hosting_platform": "it is on a free website builder",
+               "brand_mismatch": "a brand name on a website that doesn't belong to the brand",
+               "entropy": "a random-looking website name", "domain_label_entropy": "a random-looking website name",
+               "path_entropy": "a random-looking page address", "suspicious_word_count": "words like login, verify or account",
                "brand_lookalike": "a look-alike of a brand name", "punycode": "international look-alike characters",
                "cms_path": "a hidden website-system folder", "redirect_param": "a redirect parameter",
                "url_in_query": "another link hidden inside it", "email_in_url": "an e-mail address inside it",
@@ -86,12 +94,13 @@ def reason_up(f, v):      # a feature that pushes towards phishing, in plain wor
                "has_hex": "random-looking code", "at_symbol": "an '@' in the link", "is_homepage": "a bare homepage",
                "tld_type": f"a {TLD_TYPE.get(int(v), '').split(' (')[0]} domain ending"}
     if f in special and (f != "has_https" or not v): return special[f]
-    return f"{NICE[f]}: {fmt(f, v)}"
+    if f in YESNO: return NICE[f]
+    return f"{NICE[f]} ({fmt(f, v)})"
 
 def reason_down(f, v):    # a feature that pushes towards legitimate
-    if f == "has_https" and v: return "uses HTTPS"
+    if f == "has_https" and v: return "it uses a secure connection (HTTPS)"
     if f in YESNO and not v: return f"no {NICE[f]}"
-    return f"{NICE[f]}: {fmt(f, v)}"
+    return f"{NICE[f]} ({fmt(f, v)})"
 
 TRACKING = re.compile(r"^(utm_\w+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|igshid|igsh|ttclid|twclid|li_fat_id|mc_cid|mc_eid|_ga|_gl|si)$", re.I)
 def strip_tracking(url):
@@ -141,10 +150,11 @@ def score(urls):
         if lvl in ("Critical", "High"):
             sentence = "Flagged mainly because of " + (", ".join(r_up[:-1]) + " and " + r_up[-1] if len(r_up) > 1 else (r_up[0] if r_up else "the overall pattern of the link")) + "."
         elif lvl == "Medium":
-            sentence = ("Some warning signs (" + (", ".join(r_up) or "weak") + "), but " + (reason_down(down[0], X.iloc[i][down[0]]) if down else "also normal signs") + ".")
+            sentence = ("Some warning signs (" + (", ".join(r_up) or "weak ones") + "), but " + (reason_down(down[0], X.iloc[i][down[0]]) if down else "also normal signs") + ".")
         else:
-            sentence = "Looks like normal links; strongest normal sign: " + (reason_down(down[0], X.iloc[i][down[0]]) if down else "none") + "."
-        rows.append({"probability": float(p[i]), "level": lvl, "reasons": r_up, "sentence": sentence, "action": ACTION[lvl],
+            sentence = "Looks like a normal link" + ("; " + reason_down(down[0], X.iloc[i][down[0]]) if down else "") + "."
+        r_down = [reason_down(f, X.iloc[i][f]) for f in down]
+        rows.append({"probability": float(p[i]), "level": lvl, "reasons": r_up, "reasons_down": r_down, "sentence": sentence, "action": ACTION[lvl],
                      "p_features": float(p_tab[i]), "p_characters": float(p_ngr[i])})
     return X, sv, pd.DataFrame(rows)
 
@@ -159,12 +169,12 @@ def url_parts_html(url, feats):
     # take the URL apart: scheme / subdomain / domain / TLD / path / query
     s = urlsplit(url)
     ext = C.EXT(s.hostname or "")
-    parts = [("scheme", s.scheme + "://", "risk" if s.scheme == "http" else "")]
-    if ext.subdomain: parts.append(("subdomain", ext.subdomain + ".", ""))
-    parts.append(("domain", ext.domain, "key"))
-    if ext.suffix: parts.append(("TLD", "." + ext.suffix, ""))
-    if s.path: parts.append(("path", s.path, ""))
-    if s.query: parts.append(("query", "?" + s.query, ""))
+    parts = [("not secure" if s.scheme == "http" else "connection", s.scheme + "://", "risk" if s.scheme == "http" else "")]
+    if ext.subdomain: parts.append(("prefix", ext.subdomain + ".", ""))
+    parts.append(("website name", ext.domain, "key"))
+    if ext.suffix: parts.append(("ending", "." + ext.suffix, ""))
+    if s.path: parts.append(("page", s.path, ""))
+    if s.query: parts.append(("extra data", "?" + s.query, ""))
     segs = "".join(f'<span class="seg {c}"><span class="txt">{html.escape(t)}</span>'
                    f'<span class="cap">{n}</span></span>' for n, t, c in parts)
     return f'<div class="url-anatomy">{segs}</div>'
@@ -177,11 +187,11 @@ def analyze_url(url, info=None):
         raise gr.Error("Paste the full link, including http:// or https://")
     if problem:   # shortened link / IP address: the models never saw these, so don't guess
         if info is not None: info.update(link=url, level="Can't judge", probability=None, is_platform=False)
-        return (f'<div class="result"><section class="verdict unsure"><div class="v-text">'
-                f'<h2>Can’t judge this link</h2><p>{problem}. It hides the real website, and the engine was '
-                f'never trained on such links, so any score would be a guess. Expand it first '
-                f'(for example with a link-expander site) and check the full address.</p>'
-                f'</div><div class="v-meter"></div></section><!--LIVE--></div>')
+        return (f'<div class="result"><section class="verdict unsure"><div class="v-head"><span class="v-label">Result</span>'
+                f'<h2>Can’t judge this link</h2></div><div class="v-grid"><div class="v-do"><h4>Why not</h4>'
+                f'<p>{problem}. A link like this hides the real website, so any rating would be a guess.</p></div>'
+                f'<div class="v-do"><h4>What to do</h4><p>Expand it first (for example with a link-expander site), '
+                f'then check the full address here.</p></div></div></section><!--LIVE--></div>')
 
     X, sv, o = score([url])
     r = o.iloc[0]
@@ -190,53 +200,49 @@ def analyze_url(url, info=None):
                     is_platform=bool(X.iloc[0]["is_hosting_platform"]))
     prob = r.probability * 100
     lvl = r.level
-    kind, title = lvl.lower(), f"{lvl} risk"
-    text = (f"{r.action} In our evaluation, {SHARE[lvl][0]} of links at this level were phishing "
-            f"({SHARE[lvl][1]} on the time-based test of newer phishing and unseen websites). {r.sentence}")
+    kind = lvl.lower()
     known = ""
     if url in KNOWN:
         lab = "phishing" if KNOWN[url] == 1 else "legitimate"
         if url in TEST_URLS:
-            known = (f'<p class="known">This link is in the held-out test set (labelled {lab}): '
-                     f'it was not used to build the engine, so this is a fair test.</p>')
+            known = (f'<p class="known">Test link: it comes from our held-out test set (known {lab}) and was never '
+                     f'used to build the checker, so this is a fair test.</p>')
         else:
-            known = (f'<p class="known">This exact link was used to build the engine (labelled {lab}), '
-                     f'so this is not a fair test. Try a link it has not seen.</p>')
+            known = (f'<p class="known">This exact link was used to build the checker (known {lab}), '
+                     f'so this result is not a fair test. Try a link it has not seen.</p>')
     scope = C.out_of_scope(url)
     if scope in ("gambling", "adult"):
-        known += (f'<p class="known">This looks like a {scope} website. Such sites were left out of the training data '
-                  f'on both sides, so treat the result with extra care.</p>')
+        known += (f'<p class="known">This looks like a {scope} website. The checker was not built for such sites, '
+                  f'so treat the result with extra care.</p>')
 
     if C.host_of(url).endswith(TUNNELS):
         known += ('<p class="known">This is a temporary tunnel or self-hosted address. Developers use these for demos, '
-                  'but phishers use them too – check who sent the link before trusting it.</p>')
+                  'but scammers use them too – check who sent the link before trusting it.</p>')
 
     if removed:
-        known += (f'<p class="known">Ignored tracking tags added by ad platforms: '
-                  f'{html.escape(", ".join(removed))}.</p>')
+        known += (f'<p class="known">Ignored tracking tags added by ad platforms '
+                  f'({html.escape(", ".join(removed))}) – they say nothing about the website.</p>')
 
     verdict = f'''
     <section class="verdict {kind}">
-      <div class="v-text">
-        <h2>{title}</h2>
-        <p>{text}</p>
-        {known}
+      <div class="v-head"><span class="v-label">Result</span><h2>{lvl} risk</h2></div>
+      {ladder_html(lvl)}
+      <div class="v-grid">
+        <div class="v-do"><h4>What to do</h4><p>{html.escape(r.action)}</p></div>
+        <div class="v-why"><h4>{"Why it was flagged" if lvl in ("Critical", "High") else "What we noticed"}</h4>{why_html(r)}</div>
       </div>
-      <div class="v-meter">
-        <div class="score"><b>{prob:.0f}%</b><span>estimated phishing likelihood<br>(model score)</span></div>
-        <div class="meter"><span class="q q1"></span><span class="q q2"></span><span class="q q3"></span><div class="fill" style="width:{prob:.1f}%"></div></div>
-        <div class="scale"><span>Low</span><span>Medium · High</span><span>Critical</span></div>
-      </div>
+      <p class="v-track">{track_record(lvl)}</p>
+      {known}
     </section>'''
 
     anatomy = f'''
     <section class="block">
-      <h3>The link, taken apart</h3>
-      <p class="sub">The models only read this text. The page itself is never opened.</p>
+      <h3>What the link is made of</h3>
+      <p class="sub">We only read this text – the page itself is never opened.</p>
       {url_parts_html(url, X)}
     </section>'''
 
-    # SHAP reasons for the LightGBM part (top 8 features by impact)
+    # SHAP reasons for the LightGBM part (top 8 features by impact) – analysts only, behind "Technical details"
     contrib = sorted(zip(FEATS, sv[0], X.iloc[0]), key=lambda t: -abs(t[1]))[:8]
     scale = max(abs(c) for _, c, _ in contrib) or 1
     rows = ""
@@ -246,36 +252,53 @@ def analyze_url(url, info=None):
         rows += (f'<div class="r"><span class="name">{cap(NICE[f])} <em>{fmt(f, v)}</em></span>'
                  f'<span class="bar"><span class="b {side}" style="width:{w:.1f}%"></span></span>'
                  f'<span class="val {side}">{c:+.2f}</span></div>')
-    reasons = f'''
-    <section class="block">
-      <h3>What the feature-based model saw (its score: {r.p_features * 100:.0f}%, final engine: {prob:.0f}%)</h3>
-      <p class="sub">SHAP values of the LightGBM part (in the model's internal units, not percentage points): how much each
-        feature of this link pushed the score <span class="k up">towards phishing</span> or <span class="k down">towards legitimate</span>.
-        The character model also affects the final score, but it is not part of these explanations.</p>
-      <div class="reasons">{rows}</div>
-    </section>'''
-
-    parts = [("Feature model (LightGBM, 47 features)", r.p_features * 100), ("Character model (n-grams)", r.p_characters * 100),
-             ("Final engine (stacked)", prob)]
+    parts = [("Feature model (LightGBM, 47 features)", r.p_features), ("Character model (n-grams)", r.p_characters),
+             ("Final engine (stacked)", r.probability)]
     mrows = "".join(
         f'<div class="m"><span class="name">{n}</span>'
-        f'<span class="track"><span class="mid"></span><span class="dot {"up" if p >= 50 else "down"}" style="left:{p:.1f}%"></span></span>'
-        f'<span class="pct">{p:.0f}%</span></div>' for n, p in parts)
-    models = f'''
-    <section class="block">
-      <h3>The two parts of the engine</h3>
-      <p class="sub">The final engine combines both parts with learned weights into one score. Scores reflect patterns in our evaluation data;
-        they are not guaranteed real-world probabilities.
-        The line marks 50%.</p>
-      <div class="models">{mrows}</div>
-    </section>'''
-
+        f'<span class="track"><span class="mid"></span><span class="dot {"up" if p >= .5 else "down"}" style="left:{p * 100:.1f}%"></span></span>'
+        f'<span class="pct">{p:.2f}</span></div>' for n, p in parts)
     cells = "".join(f'<div class="f"><span>{cap(NICE[f])}</span><b>{fmt(f, v)}</b></div>' for f, v in X.iloc[0].items())
-    features = f'''
-    <details class="block feats"><summary>All 47 features measured from this link</summary>
-      <div class="fgrid">{cells}</div></details>'''
+    tech = f'''
+    <details class="block tech"><summary>Technical details <span>model scores, SHAP explanation and all 47 measurements</span></summary>
+      <p class="sub">Engine score <b>{r.probability:.2f}</b> on a 0–1 scale. The score ranks risk; it is not a real-world
+        probability, because the engine was trained on balanced data. Levels are score bands: Low below 0.25, Medium 0.25–0.50,
+        High 0.50–0.75, Critical 0.75 and above.</p>
+      <div class="two">
+        <div><h4>What the feature model saw</h4>
+          <p class="sub">SHAP values of the LightGBM part (internal units): how much each measurement pushed the score
+          <span class="k up">towards phishing</span> or <span class="k down">towards legitimate</span>. The character model is not part of
+          these explanations.</p><div class="reasons">{rows}</div></div>
+        <div><h4>The two parts of the engine</h4>
+          <p class="sub">The final score combines both parts with learned weights. The dashed line marks 0.5.</p>
+          <div class="models">{mrows}</div></div>
+      </div>
+      <h4>All 47 measurements</h4><div class="fgrid">{cells}</div>
+    </details>'''
 
-    return f'<div class="result">{verdict}<!--LIVE-->{anatomy}<div class="two">{reasons}{models}</div>{features}</div>'
+    return f'<div class="result">{verdict}<!--LIVE-->{anatomy}{tech}</div>'
+
+def ladder_html(level):
+    """The four levels as a scale, with this link's level marked – no percentage (the score is not a probability)."""
+    steps = "".join(f'<li class="{l.lower()}{" on" if l == level else ""}"><span>{l}</span></li>' for l in LEVELS[::-1])
+    return f'<ol class="ladder" aria-label="Risk level: {level}">{steps}</ol>'
+
+def why_html(r):
+    ups = [cap(x) for x in r.reasons]
+    downs = [cap(x) for x in (r.reasons_down if isinstance(r.reasons_down, list) else [])]
+    if r.level in ("Critical", "High", "Medium"):
+        items = "".join(f'<li class="up">{html.escape(x)}</li>' for x in ups)
+        items += "".join(f'<li class="down">{html.escape(x)}</li>' for x in downs if r.level == "Medium")
+    else:
+        items = "".join(f'<li class="down">{html.escape(x)}</li>' for x in downs) or '<li class="down">Nothing unusual stood out</li>'
+    return f'<ul class="whylist">{items}</ul>'
+
+def track_record(level):
+    share = int(SHARE[level][1].rstrip("%"))
+    if level == "Low":
+        return (f"How reliable is this? In our tests, {share} in 100 links rated Low were still phishing – "
+                f"Low means lower priority, not guaranteed safe.")
+    return f"How reliable is this? In our tests, {share} in 100 links rated {level} turned out to be phishing."
 
 # Step E3 – The dashboard engine: check a whole list of links at once
 # (upload CSV/Excel or paste links) -> risk level, action and reason per link,
@@ -365,16 +388,16 @@ def summary_html(t, extra, group_by=None):
         if lvl == "Can't judge" and c == 0:
             continue
         cls = "cant" if lvl == "Can't judge" else lvl.lower()
-        hint = ACTION[lvl].split(" – ")[0].split(". ")[0] if lvl in ACTION else "Shortened, broken or IP links"
+        hint = SHORT.get(lvl, "")
         tiles += (f'<div class="tile {cls}"><b>{c}</b><span class="lvl">{lvl}</span>'
                   f'<span class="pct">{c / n:.0%} of the list</span><span class="hint">{html.escape(hint)}</span></div>')
     bar = "".join(f'<span class="seg-{ "cant" if l == "Can't judge" else l.lower()}" style="width:{counts.get(l, 0) / n * 100:.2f}%" '
                   f'title="{l}: {int(counts.get(l, 0))}"></span>' for l in LEVELS + ["Can't judge"])
     urgent = int(counts.get("Critical", 0) + counts.get("High", 0))
     medium = int(counts.get("Medium", 0))
-    headline = (f"{urgent} of {n} links are high priority" if urgent else f"No Critical or High links among {n}")
-    subline = (f"{urgent} Critical or High links need attention first. " if urgent else "") + \
-              (f"Another {medium} Medium link{'s' if medium != 1 else ''} may need a manual check." if medium else "")
+    headline = (f"{urgent} of {n} links need attention" if urgent else f"No Critical or High links among {n}")
+    subline = (f"Start with the {urgent} Critical and High link{'s' if urgent != 1 else ''} below. " if urgent else "") + \
+              (f"{medium} Medium link{'s' if medium != 1 else ''} may also need a quick check." if medium else "")
     # breakdown by the first extra column with few values (e.g. channel / campaign)
     by = ""
     # breakdown by the column the user chose (e.g. channel or campaign)
@@ -389,39 +412,36 @@ def summary_html(t, extra, group_by=None):
             + f'<td>{int(r["total"])}</td><td class="{"hot" if r["share"] >= .5 else ""}">{r["share"]:.0%}</td></tr>'
             for i, r in g.iterrows())
         by = (f'<section class="block"><h3>By {html.escape(str(group_col))}</h3>'
-              f'<p class="sub">Where the risky links come from. The last column is the share of that group\'s links '
-              f'that are Critical or High.</p><table class="by"><thead><tr><th></th>'
-              + "".join(f"<th>{l}</th>" for l in LEVELS) + f"<th>Total</th><th>High priority</th></tr></thead><tbody>{rows}</tbody></table></section>")
+              f'<p class="sub">Where the risky links come from. The last column is the share of each group\'s links '
+              f'that are Critical or High.</p><div class="tablewrap"><table class="by"><thead><tr><th></th>'
+              + "".join(f"<th>{l}</th>" for l in LEVELS) + f"<th>Total</th><th>Need attention</th></tr></thead><tbody>{rows}</tbody></table></div></section>")
     return (f'<div class="result"><section class="summary"><h2>{headline}</h2>'
             f'<p class="sub">{subline}</p>{live_summary(t)}'
-            f'<p class="sub">Each link gets an estimated phishing likelihood (model score) from the stacked engine and a risk level. '
-            f'Share of links per level that were phishing in our evaluation: '
-            + ", ".join(f"{l} {SHARE[l][0]}" for l in LEVELS)
-            + ' (time-based test: ' + ", ".join(SHARE[l][1] for l in LEVELS) + ').</p>'
-            f'<div class="stack">{bar}</div><div class="tiles">{tiles}</div></section>{by}</div>')
+            f'<div class="stack">{bar}</div><div class="tiles">{tiles}</div>'
+            f'<p class="v-track">How reliable are the levels? In our tests, {int(SHARE["Critical"][1].rstrip("%"))} in 100 Critical links '
+            f'and {int(SHARE["Low"][1].rstrip("%"))} in 100 Low links were phishing.</p></section>{by}</div>')
 
 def alerts_html(t, extra, group_by=None, limit=60):
     alert = (t["level"] != "Low") | (t["_prio"] == 0)          # Low links listed by Google are shown too
     show = t[alert].head(limit)
     if show.empty:
-        return '<div class="result"><section class="block"><h3>Alert list</h3><p class="sub">Nothing to review – every link is Low risk.</p></section></div>'
+        return '<div class="result"><section class="block"><h3>Links to review</h3><p class="sub">Nothing to review – every link is Low risk.</p></section></div>'
     ctx = group_by if group_by in extra else (extra[0] if extra else None)   # shown next to each link
     rows = ""
     for _, r in show.iterrows():
         cls = "cant" if r["level"] == "Can't judge" else r["level"].lower()
-        risk = "–" if pd.isna(r["risk_%"]) else f'{r["risk_%"]:.0f}%'
         sub = f'<span class="ctx">{html.escape(str(r[ctx]))}</span>' if ctx else ""
-        rows += (f'<tr><td><span class="pill {cls}">{r["level"]}</span></td><td class="num">{risk}</td>'
+        rows += (f'<tr><td><span class="pill {cls}">{r["level"]}</span></td>'
                  f'<td><code title="{html.escape(r["link"])}">{html.escape(r["link"][:90] + ("…" if len(r["link"]) > 90 else ""))}</code>{sub}'
                  f'<div class="why">{html.escape(str(r["reason"]))}{live_badges(r)}</div></td>'
-                 f'<td class="act">{html.escape(r["action"])}</td></tr>')
+                 f'<td class="act">{html.escape(SHORT.get(r["level"], r["action"]))}</td></tr>')
     more = int(alert.sum()) - len(show)
     note = f'<p class="sub">Showing the first {limit}. {more} more are in the downloadable report.</p>' if more > 0 else ""
-    return (f'<div class="result"><section class="block"><h3>Alert list</h3>'
-            f'<p class="sub">Most urgent first. Low-risk links are left out here but included in the report. '
-            f'Links are shown as text only – don’t open them.</p>'
-            f'<table class="alerts"><thead><tr><th>Level</th><th>Risk</th><th>Link</th><th>What to do</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table>{note}{gsb_attr(show)}</section></div>')
+    return (f'<div class="result"><section class="block"><h3>Links to review</h3>'
+            f'<p class="sub">Most urgent first. Low-risk links aren’t listed here but are in the download. '
+            f'Links are shown as text so they can’t be opened by accident.</p>'
+            f'<div class="tablewrap"><table class="alerts"><thead><tr><th>Level</th><th>Link</th><th>Next step</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>{note}{gsb_attr(show)}</section></div>')
 
 # ---- a demo list for trying the dashboard: links from the TIME-BASED TEST SET of notebook v4.1
 #      (phishing first reported from 1 Aug 2026 + legitimate websites held out), never used to build the engine,
@@ -474,38 +494,38 @@ def _age_row(a, platform):
                     f'so it says little about this link.</p>')
         cls, word = ("bad", "very new") if d < NEW_DOMAIN_DAYS else ("warn", "fairly new") if d < YOUNG_DOMAIN_DAYS else ("ok", "established")
         return (f'<b class="{cls}">Registered {L.age_words(d)}</b> <span class="lmuted">({a["registered"]} – {word})</span>'
-                + ('<p>Brand-new domains are a common sign of phishing.</p>' if cls == "bad" else ""))
+                + ('<p>Brand-new websites are a common sign of scams.</p>' if cls == "bad" else ""))
     if a["status"] == "not_found":
-        return f'<b class="warn">Domain not found</b><p>{html.escape(a["note"])}</p>'
+        return f'<b class="warn">Website not found in the registry</b><p>{html.escape(a["note"])}</p>'
     return f'<span class="lmuted">{html.escape(a["note"])}</span>'
 
 def _advice(level, g, a, platform):
     """One combined sentence. Rules are simple and visible on purpose (no hidden second model)."""
     if g and g["status"] == "listed":
-        return ("Google lists this link as possibly unsafe. Treat it as Critical whatever the model score: "
+        return ("Google lists this link as possibly unsafe. Treat it as Critical whatever the rating above: "
                 "don't click or publish it, block it and report it.", "bad")
     if a and a["status"] == "ok" and not platform:
         d = a["age_days"]
         if d < NEW_DOMAIN_DAYS and level in ("Critical", "High"):
-            return (f"Model and domain age agree: {level.lower()} risk and a domain only {L.age_words(d).replace(' ago', '')} old. Escalate.", "bad")
+            return (f"Both point the same way: {level.lower()} risk and a website only {L.age_words(d).replace(' ago', '')} old. Escalate.", "bad")
         if d < NEW_DOMAIN_DAYS:
             lv = "unknown" if level == "Can't judge" else level.lower()
-            return (f"The model score is {lv}, but the domain was registered only "
-                    f"{L.age_words(d)}. New domains are a common phishing sign – check it by hand before trusting it.", "warn")
+            return (f"The rating is {lv}, but the website was registered only "
+                    f"{L.age_words(d)}. Brand-new websites are a common scam sign – check it by hand before trusting it.", "warn")
         if d >= OLD_DOMAIN_DAYS and level in ("Critical", "High"):
-            return ("The model flags this link, but the domain is years old. It may be a hacked page on an old website "
+            return ("The link is flagged, but the website is years old. It may be a hacked page on an old website "
                     "or a false alarm – check it by hand.", "warn")
     if a and a["status"] == "not_found":
-        return ("The registry has no record of this domain, so it may already have been taken down. Don’t trust it.", "warn")
+        return ("The registry has no record of this website, so it may already have been taken down. Don’t trust it.", "warn")
     return ("", "")
 
 def live_block_html(level, g, a, platform):
     adv, cls = _advice(level, g, a, platform)
     adv_html = f'<div class="advice {cls}"><b>Combined advice:</b> {adv}</div>' if adv else ""
-    return (f'<section class="block live"><h3>Live check <span class="tag">outside the model</span></h3>'
-            f'<p class="sub">Two outside sources, checked just now. They do not change the model score above.</p>'
+    return (f'<section class="block live"><h3>Live check</h3>'
+            f'<p class="sub">Two outside sources, checked just now. They add context but don’t change the rating above.</p>'
             f'<div class="lrow"><span class="lname">Google Safe Browsing</span><div class="lval">{_gsb_row(g)}</div></div>'
-            f'<div class="lrow"><span class="lname">Domain age</span><div class="lval">{_age_row(a, platform)}</div></div>'
+            f'<div class="lrow"><span class="lname">Website age</span><div class="lval">{_age_row(a, platform)}</div></div>'
             f'{adv_html}</section>')
 
 def check_one(url, live=True):
@@ -604,12 +624,12 @@ def live_summary(t):
         return ""
     listed = int((t["_prio"] == 0).sum())
     new = int((t["domain_age_days"] < NEW_DOMAIN_DAYS).sum())
-    g = (f"<b>{listed}</b> link{'s' if listed != 1 else ''} on Google Safe Browsing lists" if info.get("gsb_on")
+    g = (f"<b>{listed}</b> link{'s' if listed != 1 else ''} on Google’s unsafe-site lists" if info.get("gsb_on")
          else "Google Safe Browsing is not set up")
-    a = (f"<b>{new}</b> with a domain registered in the last {NEW_DOMAIN_DAYS} days "
-         f"(domain age checked for {info.get('age_checked', 0)} domains of the non-Low links"
+    a = (f"<b>{new}</b> website{'s' if new != 1 else ''} registered in the last {NEW_DOMAIN_DAYS} days "
+         f"(age checked for {info.get('age_checked', 0)} of the riskier links"
          + (f", {info['age_skipped']} more not checked" if info.get("age_skipped") else "") + ")")
-    return f'<p class="sub livesum">Live check (outside the model): {g}; {a}.</p>'
+    return f'<p class="sub livesum">Live check: {g} · {a}.</p>'
 
 def live_badges(r):
     w = r.get("live_warning", "")
@@ -639,13 +659,24 @@ _bw = {"at": 0.0, "data": None}
 PERIODS = {"Last 7 days": 7, "Last 30 days": 30, "Whole study": None}
 PRIOS = ["Listed", "High", "Medium", "Low"]
 PRIO_CLS = {"Listed": "critical", "High": "high", "Medium": "medium", "Low": "low"}
-STATUS_TXT = {"live": "Resolves to its own server", "hosted": "Site on a hosting platform", "default-dns": "Registrar default DNS",
-              "parked": "Parked / for sale", "no-dns": "No address yet", "unknown": "DNS unknown", "": "Not checked"}
-STATUS_FILTER = {"Active (own server or platform)": ["live", "hosted"], "Registrar default DNS": ["default-dns"],
-                 "Parked / for sale": ["parked"], "No address yet": ["no-dns"]}
+STATUS_TXT = {"live": "Website is live", "hosted": "Live site on a hosting platform", "default-dns": "Parked at the registrar",
+              "parked": "Parked / for sale", "no-dns": "No website yet", "unknown": "Status unknown", "": "Not checked"}
+STATUS_FILTER = {"Live website": ["live", "hosted"], "Parked at the registrar": ["default-dns"],
+                 "Parked / for sale": ["parked"], "No website yet": ["no-dns"]}
 ACTIVE = ("live", "hosted")
-HOW_TXT = {"name": "brand name", "lookalike": "look-alike letters", "homograph": "other-alphabet letters",
-           "typo": "typo of the brand", "arabic": "Arabic brand name"}
+HOW_TXT = {"name": "brand name", "lookalike": "look-alike letters", "homograph": "letters from another alphabet",
+           "typo": "misspelled brand", "arabic": "Arabic brand name"}
+# the scoring reasons (stored for the study in brandwatch/priority.py) in everyday words, for the table only
+REASON_TXT = [(r"^resolves to its own server", "Website is live"),
+              (r"^resolves; name servers not confirmed", "Website responds (set-up not confirmed)"),
+              (r"^site published on (.+)", r"Live site on \1"),
+              (r"^resolves via the registrar's default DNS.*", "Parked page at the registrar"),
+              (r"^parked", "Parked or for sale"), (r"^MX configured", "Set up to receive e-mail"),
+              (r"^deceptive spelling \(typo\)", "Misspelled brand name"),
+              (r"^deceptive spelling \(lookalike\)", "Look-alike letters in the brand"),
+              (r"^deceptive spelling \(homograph\)", "Letters from another alphabet"),
+              (r"^action word '(.+)'", r"Uses the word ‘\1’"), (r"^risky ending (\S+)", r"Risky ending (\1)"),
+              (r"^registered (\d+) days? before detection", r"Registered \1 days before we found it")]
 BW_COLS = ["host", "domain", "platform", "brand", "country", "sector", "keyword", "match_type", "action_word", "source", "first_seen",
            "registered", "age_days", "registrar", "abuse_email", "nameservers", "ips", "mx", "dns_status", "became_live",
            "went_inactive", "channels", "intel_status", "rules_version",
@@ -701,7 +732,7 @@ def bw_brands():  return _choices("brand")
 def bw_sectors(): return _choices("sector")
 
 def _pill(p, pts=""):
-    extra = f'<span class="pts">score {pts}</span>' if pts not in ("", None) and p != "Listed" else ""
+    extra = f'<span class="pts">{pts} point{"" if str(pts) in ("1", "-1", "−1") else "s"}</span>' if pts not in ("", None) and p != "Listed" else ""
     return f'<span class="pill {PRIO_CLS.get(p, "low")}">{p}</span>{extra}'
 
 def _chip(text, cls=""):
@@ -769,8 +800,8 @@ def _act_links(r):
     if r["urlscan_uuid"]:
         links.append(f'<a href="https://urlscan.io/result/{html.escape(r["urlscan_uuid"])}/" target="_blank" rel="noopener">Safe screenshot</a>')
     inner = "".join(f"<div>{l}</div>" for l in links)
-    return (f'<details class="act-d"><summary>Review &amp; report</summary><p class="lmuted">Only after checking the '
-            f'evidence: a false report can harm a real business.</p>{inner}</details>')
+    return (f'<details class="act-d"><summary>Review &amp; report</summary><p class="lmuted">Report only after checking the '
+            f'evidence – a false report can harm a real business.</p>{inner}</details>')
 
 def _evidence(r):
     ev = []
@@ -779,16 +810,23 @@ def _evidence(r):
     if r["phishdb_first"]:   ev.append(_chip(f"Phishing.Database · {r['phishdb_first']}", "bad"))
     if r["urlscan_verdict"] == "malicious": ev.append(_chip("urlscan: malicious", "bad"))
     elif r["urlscan_verdict"] == "pending": ev.append(_chip("urlscan: scan pending"))
-    if not ev: ev.append('<span class="lmuted">not listed by threat intelligence</span>')
+    if not ev: ev.append('<span class="lmuted">Not on any blocklist yet</span>')
     ch = [c for c in str(r.get("channels", "")).split(";") if c]
     if ch:
-        nm = {"nrd": "new-domain list", "ct": "certificate log"}
-        ev.append(f'<div class="lmuted">found via {" + ".join(nm.get(c, c) for c in ch)}</div>')
-    try:
-        ev.append(f'<div class="lmuted">URL model {float(r["model_score"]):.0%}</div>')
-    except ValueError:
-        pass
+        nm = {"nrd": "the daily new-domain list", "ct": "new security certificates (certificate logs)"}
+        ev.append(f'<div class="lmuted">Found in {" and ".join(nm.get(c, c) for c in ch)}</div>')
     return "".join(ev)
+
+def plain_reasons(text):
+    out = []
+    for part in [x.strip() for x in str(text).split(";") if x.strip()]:
+        m = re.match(r"^(.*?)\s*([+−-]\d+)$", part)
+        why, pts = (m.group(1), m.group(2)) if m else (part, "")
+        for pat, rep in REASON_TXT:
+            if re.match(pat, why):
+                why = re.sub(pat, rep, why); break
+        out.append(f'<li>{html.escape(why)}<span class="rp">{html.escape(pts)}</span></li>')
+    return f'<ul class="rlist">{"".join(out)}</ul>'
 
 def _feed_rows(v, limit=120):
     order = {p: i for i, p in enumerate(PRIOS)}
@@ -799,25 +837,25 @@ def _feed_rows(v, limit=120):
         st = r["dns_status"]
         label = f"Site on {r['platform']}" if st == "hosted" and r["platform"] else STATUS_TXT.get(st, st)
         chips = [_chip(label, "bad" if st in ACTIVE else "")]
-        if r["became_live"]: chips.append(_chip(f"became active {r['became_live']}", "bad"))
-        if r["went_inactive"]: chips.append(_chip(f"went inactive {r['went_inactive']}"))
-        if r["mx"] == "yes" and st not in ("parked", "hosted"): chips.append(_chip("MX configured"))
+        if r["became_live"]: chips.append(_chip(f"went live {r['became_live']}", "bad"))
+        if r["went_inactive"]: chips.append(_chip(f"went offline {r['went_inactive']}"))
+        if r["mx"] == "yes" and st not in ("parked", "hosted"): chips.append(_chip("Set up for e-mail"))
         if r["match_type"] != "name": chips.append(_chip(HOW_TXT.get(r["match_type"], r["match_type"]), "warn"))
-        if r["cluster"]: chips.append(_chip(f"cluster {r['cluster']}", "clu"))
+        if r["cluster"]: chips.append(_chip(f"group {r['cluster']}", "clu"))
         reg = f" · registered {r['registered']}" if r["registered"] else ""
         shown = decode_idn(r["host"])
         idn = f'<div class="lmuted idn">{defang(r["host"])}</div>' if shown != r["host"] else ""
         rows += (f'<tr><td>{_pill(r["priority"], r["points"])}</td>'
                  f'<td><code dir="auto">{defang(shown)}</code>{idn}<div class="why">{html.escape(r["brand"])} · {html.escape(r["sector"])} · '
                  f'found {r["first_seen"]} via {html.escape(r["source"])}{reg}</div><div class="chips">{"".join(chips)}</div></td>'
-                 f'<td class="reasons-cell">{html.escape(r["reasons"])}</td><td>{_evidence(r)}</td>'
+                 f'<td class="reasons-cell">{plain_reasons(r["reasons"])}</td><td>{_evidence(r)}</td>'
                  f'<td class="act">{_act_links(r)}</td></tr>')
     return rows
 
 def _clusters_html(v):
     c = v[v["cluster"] != ""]
     if c.empty:
-        return '<p class="sub">No two finds share a server or a registration set-up yet.</p>'
+        return '<p class="sub">No two suspected copies share a server or a registration set-up yet.</p>'
     cards = ""
     for cid, g in sorted(c.groupby("cluster"), key=lambda x: -x[1]["host"].nunique())[:9]:
         sites = list(dict.fromkeys(g["host"]))                 # a find = website + brand: count each website once
@@ -958,8 +996,8 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
     f, runs, s, where = bw_load()
     if f is None or runs is None or len(runs) == 0:
         return ('<div class="result"><section class="block"><h3>Brand Watch is not connected yet</h3>'
-                '<p class="sub">The daily job has not saved any results yet, or BRANDWATCH_DATA_URL is not set. '
-                'See the setup guide, part E.</p></section></div>'), None
+                '<p class="sub">No results have been saved yet. Once the monitor has run, suspected copies of your '
+                'brands appear here. (Set-up: BRANDWATCH_DATA_URL, see the setup guide, part E.)</p></section></div>'), None
     last = runs["date"].max()
     v = f
     if brand not in ("All", None):  v = v[v["brand"] == brand]
@@ -976,8 +1014,16 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
     srcs = _src_state(latest)
     down = [f"{n} {st}" + (f" ({srcs['_ct']})" if n == "certificate logs" and st == "partial" else "")
             for n, st in srcs.items() if not n.startswith("_") and st not in FINE]
-    health = (f'<span class="health ok">● every source that was needed answered fully on the last run</span>' if not down
-              else f'<span class="health warn">● last run: {html.escape("; ".join(down))}</span>')
+    last_at = (s.get("last_run_at", "") or last)[:16]
+    try:
+        last_txt = dt.datetime.fromisoformat(last_at).strftime("%-d %b, %H:%M UTC")
+    except ValueError:
+        last_txt = last_at
+    health = (f'<span class="health ok">Updated {html.escape(last_txt)}</span>' if not down
+              else f'<span class="health warn" title="{html.escape("; ".join(down))}">Updated {html.escape(last_txt)} · '
+                   f'some sources only partly answered</span>')
+    tech_health = (f'<p class="lmuted">Last run: every source that was needed answered fully.</p>' if not down
+                   else f'<p class="lmuted">Last run: {html.escape("; ".join(down))}.</p>')
     stale = ""
     fin = latest.get("finished_utc", "") if hasattr(latest, "get") else ""
     try:
@@ -986,43 +1032,51 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
         age_h = None
     if age_h is not None and age_h > 14:                   # runs every 6 hours: two missed runs in a row
         span = f"{age_h / 24:.1f} days" if age_h >= 48 else f"{age_h:.0f} hours"
-        stale = (f'<div class="stale">⚠ No successful run for {span} (last: {html.escape(fin)} UTC). '
-                 f'These results may be out of date – check the Actions tab on GitHub.</div>')
+        stale = (f'<div class="stale">Not updated for {span} (last update: {html.escape(fin[:16].replace("T", " "))} UTC). '
+                 f'These results may be out of date.</div>')
     strip = "".join(f'<span class="s-{PRIO_CLS[p]}" style="width:{pc.get(p, 0) / max(len(v), 1) * 100:.2f}%"></span>' for p in PRIOS)
     legend = "".join(f'<span class="lg"><i class="s-{PRIO_CLS[p]}"></i>{p} <b>{int(pc.get(p, 0))}</b></span>' for p in PRIOS)
     week_ago = (dt.date.fromisoformat(last) - dt.timedelta(days=6)).isoformat()
     lt, cv = (s.get("lead_time") or s.get("early_warning") or {}), s.get("coverage", {})
     med = lt.get("median_hours_ahead")
     kpis = [
-        (int(v["dns_status"].isin(ACTIVE).sum()), "active suspected copies", "own server or a hosting-platform site"),
-        (int(pc.get("Listed", 0)), "listed by threat intel", "Google, phishing feeds or urlscan"),
-        (int((v["first_seen"] >= week_ago).sum()), "new this week", f"since {week_ago}"),
-        (int((v["became_live"] != "").sum()), "became active later", "no address when found, active later"),
-        (int(v.loc[v["cluster"] != "", "cluster"].nunique()), "infra clusters", "shared server or set-up – a lead"),
-        (_hrs(med) if med is not None else "–", "ahead of the feeds", "median threat-intel lead time"),
+        (int(v["dns_status"].isin(ACTIVE).sum()), "Live websites", "a real site is up"),
+        (int(pc.get("Listed", 0)), "On blocklists", "Google or public phishing lists"),
+        (int((v["first_seen"] >= week_ago).sum()), "New this week", f"since {dt.date.fromisoformat(week_ago).strftime('%-d %b')}"),
+        (int((v["became_live"] != "").sum()), "Went live later", "no website when first found"),
+        (int(v.loc[v["cluster"] != "", "cluster"].nunique()), "Linked groups", "same server or set-up"),
+        (_hrs(med) if med is not None else "–", "Ahead of blocklists", "typical head start"),
     ]
     k_html = "".join(f'<div class="kpi"><b>{x}</b><span class="k">{k}</span><span class="h">{h}</span></div>' for x, k, h in kpis)
     scope = "" if (brand, sector, prio, status) == ("All",) * 4 else " (filtered)"
     feed = _feed_rows(v)
-    table = (f'<div class="tablewrap"><table class="alerts feed"><thead><tr><th>Priority</th><th>Website (as text) · details</th><th>Why</th>'
-             f'<th>Evidence</th><th>What to do</th></tr></thead><tbody>{feed}</tbody></table></div>'
+    table = (f'<div class="tablewrap"><table class="alerts feed"><thead><tr><th>Priority</th><th>Website (shown as text)</th>'
+             f'<th>Why it’s suspicious</th><th>Evidence</th><th>Next step</th></tr></thead><tbody>{feed}</tbody></table></div>'
              if feed else '<p class="sub">No finds match these filters.</p>')
     more = f'<p class="sub">Showing the 120 most urgent of {len(v)}; all are in the download.</p>' if len(v) > 120 else ""
+    since = s.get("study_start", runs["date"].min())
+    try:
+        since = dt.date.fromisoformat(since).strftime("%-d %b %Y")
+    except ValueError:
+        pass
     page = (f'<div class="result bw">'
             f'{stale}<section class="summary bwhero"><div class="herotop"><h2>{act} suspected brand cop{"ies" if act != 1 else "y"} need{"" if act != 1 else "s"} review{scope}</h2>{health}</div>'
-            f'<p class="sub">Watching {len(BW_BRANDS)} Egyptian and Gulf brands since {s.get("study_start", runs["date"].min())} · '
-            f'{len(runs)} runs ({s.get("runs_full", len(runs))} full daily runs + 6-hourly checks) · last run {html.escape((s.get("last_run_at", "") or last)[:16].replace("T", " "))} UTC ({where}) · rules {html.escape(s.get("rules_version", "") or "–")} · {len(v)} finds{" in this selection" if scope or days else ""}. '
-            f'Found automatically, so each is a suspected copy – check the evidence before acting. Shown as text only – never open them.</p>'
+            f'<p class="sub">Watching {len(BW_BRANDS)} Egyptian and Gulf brands since {html.escape(str(since))} · {len(v)} suspected '
+            f'cop{"ies" if len(v) != 1 else "y"}{" in this selection" if scope or days else " found so far"}. These are found automatically, '
+            f'so each one is a suspect until someone checks the evidence.</p>'
             f'<div class="stack">{strip}</div><div class="legend">{legend}</div><div class="kpis">{k_html}</div></section>'
-            f'<div class="two bw2"><section class="block"><h3>Threats by brand</h3><p class="sub">Coloured by priority.</p>{_brand_bars(v)}</section>'
-            f'<section class="block"><h3>New finds per day</h3><p class="sub">Coloured by priority (up to the last 30 days).</p>{_daily_svg(v, last, s.get("study_start") or runs["date"].min())}</section></div>'
-            f'<section class="block"><h3>Threat feed</h3><p class="sub">Ordered by the Brand Impersonation Priority Score. '
-            f'"Review &amp; report" opens a report form or an e-mail draft for a person to check and send – never the site itself.</p>{table}{more}</section>'
-            f'<section class="block"><h3>Shared-infrastructure clusters</h3><p class="sub">Finds that share a server, or the same name '
-            f'servers and registrar within 14 days. A lead for investigation, not proof of one attacker.</p>{_clusters_html(v)}</section>'
-            f'<section class="block"><h3>How well Brand Watch works</h3><p class="sub">Whole study, recomputed every morning. '
-            f'Unit: one unique suspected copy (name + brand).</p>'
-            f'{_quality_html(s, runs)}</section></div>')
+            f'<div class="two bw2"><section class="block"><h3>Copies by brand</h3><p class="sub">Coloured by priority.</p>{_brand_bars(v)}</section>'
+            f'<section class="block"><h3>New suspects per day</h3><p class="sub">Coloured by priority.</p>{_daily_svg(v, last, s.get("study_start") or runs["date"].min())}</section></div>'
+            f'<section class="block"><h3>Suspected copies</h3><p class="sub">Most urgent first. Website names are shown as text, '
+            f'so they can’t be opened by accident. “Review &amp; report” lets you check the evidence and then report the site '
+            f'to Google or the domain’s registrar – nothing is sent automatically.</p>{table}{more}</section>'
+            f'<section class="block"><h3>Linked groups</h3><p class="sub">Suspected copies that share a server, or were set up with the same '
+            f'name servers and registrar within 14 days. A lead worth checking, not proof of one attacker.</p>{_clusters_html(v)}</section>'
+            f'<details class="block tech research"><summary>For researchers <span>study measures, scoring method and data sources</span></summary>'
+            f'<p class="sub">Whole study, recomputed after every run. Unit: one unique suspected copy (name + brand). '
+            f'{len(runs)} runs ({s.get("runs_full", len(runs))} full daily runs + 6-hourly checks) · data: {where} · '
+            f'rules {html.escape(s.get("rules_version", "") or "–")}.</p>{tech_health}'
+            f'{_quality_html(s, runs)}</details></div>')
     out = Path("brand_watch_report.csv")
     cols = ["priority", "points", "reasons", "host", "brand", "sector", "first_seen", "channels", "ct_queries", "registered", "dns_status",
             "first_dns_status", "became_live", "went_inactive", "mx", "match_type", "intel_status", "google_first",
@@ -1078,9 +1132,9 @@ footer{display:none!important}
 .meter .mid,.track .mid{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px dashed var(--muted)}
 .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
 .scale span:nth-child(2){color:var(--ink);font-weight:600}
-.block{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:18px}
-.block h3{font-size:18px;margin:0 0 4px;font-weight:600}
-.block .sub{font-size:13.5px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.result .block{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:18px}
+.result .block h3{font-size:18px;margin:0 0 4px;font-weight:600}
+.result .block .sub{font-size:13.5px;color:var(--muted);margin:0 0 16px;line-height:1.5}
 .url-anatomy{display:flex;flex-wrap:wrap;row-gap:14px;font-family:'IBM Plex Mono',monospace;font-size:16px}
 .seg{display:inline-flex;flex-direction:column;border-bottom:3px solid var(--line);padding-bottom:4px;margin-right:2px;word-break:break-all}
 .seg .txt{padding:0 1px}
@@ -1251,39 +1305,215 @@ table.health,table.health *{font-family:inherit!important} table.health td,table
 @media (max-width:480px){ #tabs .tab-wrapper .tab-container button{padding:8px 6px!important;font-size:12.5px!important} }
 """
 
-LIVE_LABEL = ("Also run the live check – sends the cleaned link to Google Safe Browsing and its domain name to the "
-              "domain registry. Not perfect: some risky sites are missed and some safe ones are flagged.")
+CSS += """
+/* ---- v4.3 interface refresh: calmer surfaces, tighter type, plain-language layout ---- */
+:root{--ink:#111A2B;--muted:#5B6678;--line:#E1E5EB;--line2:#EEF1F4;--paper:#FFFFFF;--bg:#F5F6F8;--brand:#1E3F73;--brand-d:#152F58;
+      --focus:#2F6FD6}
+html,body,gradio-app,.gradio-container,.main,.wrap,.contain{background:var(--bg)!important}
+.gradio-container{font-size:15px!important;color:var(--ink)}
+/* app bar */
+.app-head{align-items:center;padding:22px 0 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.brandline{display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border-radius:8px;margin:0;vertical-align:0}
+.app-head h1{font-size:20px;font-weight:650;letter-spacing:-.005em}
+.app-head .ar{font-size:13.5px;color:var(--muted);margin:2px 0 0;font-weight:400}
+.app-head .meta{font-size:13px;max-width:none;display:flex;align-items:center;gap:10px;text-align:right}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;color:var(--brand);border:1px solid #C9D5E8;background:#F1F5FB;
+       border-radius:5px;padding:2px 7px;letter-spacing:.01em}
+/* tabs */
+#tabs button[role=tab]{font-size:14.5px!important;padding:12px 14px!important}
+#tabs button[role=tab][aria-selected=true]{border-bottom:2px solid var(--brand)!important}
+#tabs .tabitem{padding:22px 0 0!important}
+.lead{font-size:15.5px;line-height:1.55;color:var(--muted);margin:0 0 16px;max-width:68ch}
+/* check bar */
+#checkbar{border-radius:10px;padding:6px;box-shadow:0 1px 2px rgba(17,26,43,.04)}
+#checkbar:focus-within{border-color:#9DB4DA;box-shadow:0 0 0 3px rgba(47,111,214,.12)}
+#checkbar textarea,#checkbar input{font-size:15px!important;padding:12px 10px!important;min-height:0!important}
+#checkbtn,#listbtn,#bwrefresh,#fbbtn{border-radius:7px!important;font-size:15px!important;min-height:44px!important;
+       box-shadow:none!important;transition:background .15s}
+#checkbtn:hover,#listbtn:hover,#bwrefresh:hover,#fbbtn:hover{background:var(--brand-d)!important}
+#checkbtn:focus-visible,#listbtn:focus-visible,#demobtn:focus-visible,#bwrefresh:focus-visible,#fbbtn:focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px}
+#demobtn{border-radius:7px!important;min-height:44px!important;font-weight:600!important;box-shadow:none!important}
+#demobtn:hover{background:#F3F5F8!important}
+#examples{margin-top:10px}
+#examples .gallery{padding:0!important}
+#checkbar .block{padding:0 6px!important}
+#checkbar textarea::placeholder,#checkbar input::placeholder{font-family:'IBM Plex Sans Arabic',sans-serif!important;color:#8A94A3!important}
+#examples .label{color:var(--muted)!important}
+#examples button{border-radius:6px!important;padding:5px 10px!important;font-size:13px!important}
+#examples button:hover{border-color:#B9C6D8!important;background:#FAFBFC!important}
+.empty{font-size:14.5px;padding:22px 0 6px;border-top:1px solid var(--line);margin-top:20px;line-height:1.6}
+.empty b{color:var(--ink);font-weight:600}
+/* result card */
+.result{margin-top:20px}
+.verdict{display:block;background:var(--paper)!important;border:1px solid var(--line);border-left:4px solid;border-radius:10px;padding:22px 26px}
+.v-head{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.v-label{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.verdict h2{font-size:27px;margin:0;letter-spacing:-.01em}
+.ladder{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 20px;padding:0;max-width:520px}
+.ladder li{border-top:4px solid var(--line2);padding-top:6px;font-size:12.5px;color:#677284}
+.ladder li.on{font-weight:650}
+.ladder li.on.critical{border-color:var(--crit);color:var(--crit)} .ladder li.on.high{border-color:var(--high);color:var(--high)}
+.ladder li.on.medium{border-color:var(--med);color:var(--med)} .ladder li.on.low{border-color:var(--low);color:var(--low)}
+.v-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.v-grid h4{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.01em}
+.v-do p{font-size:15.5px;line-height:1.55;margin:0;font-weight:500}
+.whylist{list-style:none;margin:0;padding:0}
+.whylist li{position:relative;padding:3px 0 3px 18px;font-size:14.5px;line-height:1.5}
+.whylist li:before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:2px}
+.whylist li.up:before{background:var(--danger)} .whylist li.down:before{background:var(--safe)}
+.v-track{font-size:13px;color:var(--muted);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.verdict .known{font-size:13px;margin-top:10px;padding-top:0;border-top:none;max-width:none}
+.verdict .v-track,.v-do p{max-width:none}
+.whylist li,.result li{margin:0!important}
+.app-foot,.app-foot *{color:var(--muted)!important}
+/* blocks */
+.result .block{border-radius:10px;padding:20px 24px;margin-top:14px}
+.result .block h3{font-size:16px;font-weight:600}
+.result .block .sub{font-size:13.5px}
+.result h4{font-size:14px;font-weight:600;margin:16px 0 6px}
+details.tech,.result details.tech{padding:0}
+details.tech>summary{list-style:none;cursor:pointer;padding:16px 24px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:10px}
+details.tech>summary::-webkit-details-marker{display:none}
+details.tech>summary:before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+       transform:rotate(-45deg);transition:transform .15s;flex:none}
+details.tech[open]>summary:before{transform:rotate(45deg)}
+details.tech>summary span{font-weight:400;color:var(--muted);font-size:13px}
+details.tech>summary:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:10px}
+details.tech>*:not(summary){margin-left:24px;margin-right:24px}
+details.tech[open]{padding-bottom:20px}
+.result details.tech>p.sub{margin:0 24px 16px!important}
+details.tech .two{grid-template-columns:1fr 1fr;gap:28px}
+.url-anatomy{font-size:15px}
+.seg{border-bottom-width:2px}
+.models .m{grid-template-columns:150px 1fr 40px}
+/* live check */
+.lrow{grid-template-columns:180px 1fr;border-top:1px solid var(--line2)}
+.advice{border-radius:8px}
+/* list */
+#listbox{border-radius:10px}
+.summary{border-radius:10px;padding:22px 24px}
+.summary h2{font-size:24px}
+.stack{height:10px;border-radius:5px;margin:16px 0}
+.tile{border-radius:8px;border-top-width:3px;padding:12px 14px}
+.tile b{font-size:28px}
+.pill{border-radius:5px;padding:2px 8px}
+.pill.low{background:var(--low-bg);color:var(--low)}
+table.alerts .act{font-size:13.5px;font-weight:500;max-width:220px}
+table.alerts td{padding:12px 10px}
+/* brand watch */
+.kpi{background:var(--paper);border-radius:8px}
+.kpi b{font-size:26px}
+.chip{border-radius:5px}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-size:13px;color:var(--ink);line-height:1.4}
+.rlist .rp{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.feed .reasons-cell{max-width:240px}
+.health{font-weight:500}
+.health.ok{color:var(--muted)}
+.health.warn{color:#8A5300}
+#bwbar{gap:10px!important;flex-wrap:wrap!important}
+#bwbar2{display:none!important}
+#bwrefresh{align-self:flex-end;background:var(--paper)!important;color:var(--brand)!important;border:1px solid var(--line)!important}
+#bwrefresh:hover{background:#F3F5F8!important}
+.stale{border-radius:8px;font-weight:500}
+.research .qgrid{margin-top:12px}
+.qcard{background:#FAFBFC;border-radius:8px}
+.ccard{border-radius:8px}
+/* about */
+.about{border-radius:10px;padding:26px 30px;font-size:15px}
+.about h3{font-size:16.5px;margin:26px 0 8px}
+.about table.levels{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px;border:none!important}
+.about table.levels th,.about table.levels td,.about table.levels tr{border-left:none!important;border-right:none!important;border-top:none!important;background:transparent!important}
+.about table.levels th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)!important}
+.about table.levels td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line2)!important;vertical-align:top}
+.about table.levels td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.about details.tech{border:1px solid var(--line);border-radius:10px;margin-top:26px;background:#FAFBFC}
+.about details.tech>*:not(summary){font-size:14px}
+.about .credit{margin-top:22px}
+/* text on tinted backgrounds: darker shades so small labels reach 4.5:1 */
+.pill.medium,.tile.medium .lvl,.chip.warn{color:#7A5506!important} .pill.high,.tile.high .lvl{color:#A3450A!important}
+.ladder li.on.medium{color:#7A5506} .ladder li.on.high{color:#A3450A}
+/* footer */
+.app-foot{font-size:12.5px;line-height:1.6;padding:20px 0 36px;margin-top:34px}
+@media (max-width:760px){
+  .app-head{flex-direction:column;align-items:flex-start;gap:10px}.app-head .meta{text-align:left;flex-wrap:wrap}
+  .v-grid,details.tech .two{grid-template-columns:1fr;gap:16px} .verdict{padding:18px} .verdict h2{font-size:24px}
+  details.tech>summary{padding:14px 18px;flex-wrap:wrap} details.tech>*:not(summary){margin-left:18px;margin-right:18px}
+  .lrow{grid-template-columns:1fr} .about{padding:20px}
+  #bwbar>*{min-width:calc(50% - 5px)!important;flex:1 1 calc(50% - 5px)!important}
+  .health{white-space:normal!important}
+  table.feed thead{display:none} table.feed,table.feed tbody,table.feed tr,table.feed td{display:block;width:auto}
+  table.feed tr{border-bottom:1px solid var(--line);padding:12px 0} table.feed tr:last-child{border-bottom:none}
+  table.feed td{border:none!important;padding:3px 0!important;max-width:none!important}
+  table.feed td.act{display:block!important} table.feed .reasons-cell{max-width:none!important}
+}
+"""
+
+LIVE_LABEL = ("Also check Google’s list of unsafe sites and how old the website is (sends the link to Google "
+              "and the website’s name to the domain registry).")
+
+MEANING = {"Critical": "Very likely a scam", "High": "Probably a scam", "Medium": "Some warning signs", "Low": "Looks normal"}
 
 def about_html():
-    rows = "".join(f'<tr><td>{l}</td><td>{SHARE[l][0]}</td><td>{SHARE[l][1]}</td><td>{html.escape(ACTION[l])}</td></tr>' for l in LEVELS)
+    rows = "".join(f'<tr><td><span class="pill {l.lower()}">{l}</span></td><td>{MEANING[l]}</td><td>{html.escape(ACTION[l])}</td>'
+                   f'<td class="num">{int(SHARE[l][1].rstrip("%"))} in 100</td></tr>' for l in LEVELS)
+    tech = "".join(f'<tr><td>{l}</td><td class="num">{SHARE[l][0]}</td><td class="num">{SHARE[l][1]}</td></tr>' for l in LEVELS)
     return f"""<div class="about">
 <h3>What this tool does</h3>
-<p>It rates how likely a link is to be phishing, using only the text of the link (the page is never opened). It is built for
-marketing teams that handle many links – in ads, comments, influencer posts and messages – with a focus on the Arab region.</p>
-<h3>How to read the result</h3>
-<p>The score is an estimated phishing likelihood from our evaluation data, not a guarantee. Share of links per level that were phishing:</p>
-<table><tr><th>Level</th><th>Development</th><th>Time-based test</th><th>What to do</th></tr>{rows}</table>
-<h3>Live check (outside the model)</h3>
-<ul><li><b>Google Safe Browsing</b> – whether the link is on Google's lists of unsafe pages right now. A link that is not listed can
-still be phishing: new pages are often online before they are listed.</li>
-<li><b>Domain age</b> – when the domain was registered, read from the registry through RDAP (the modern WHOIS). Brand-new domains
-are common in phishing. For links on hosting platforms, the age is the platform's, so it is not shown as a warning.</li>
-<li>Both are shown next to the model score and never change it.</li></ul>
-<p>Google works to provide accurate and up-to-date information about unsafe web pages, but Google cannot guarantee that its
-information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.
-Warnings based on Google data say "Advisory provided by Google" and link to the
+<p>Marketing teams handle a lot of links they didn’t write – in ads, comments, influencer posts and messages – and
+scammers copy the brands those teams look after. This tool helps with both:</p>
+<ul><li><b>Check a link / Check a list</b> rate how risky a link looks, from the address alone. The page is never opened,
+so checking a link is safe.</li>
+<li><b>Brand Watch</b> looks for newly registered websites that copy 17 well-known Egyptian and Gulf brands, so a team can
+spot fakes early and report them.</li></ul>
+<p>It sorts links by risk so your team knows what to check first. It doesn’t block anything on its own, and it can be wrong
+– a person always makes the final call.</p>
+
+<h3>The four risk levels</h3>
+<div class="tablewrap"><table class="levels"><thead><tr><th>Level</th><th>Means</th><th>What to do</th>
+<th>Phishing in our tests</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="lmuted">The last column is how many links at each level turned out to be phishing in our tests with newer
+links the checker had never seen. In everyday use, where most links are safe, more of the alerts will be false alarms –
+which is why Critical links come first.</p>
+
+<h3>Live check</h3>
+<ul><li><b>Google Safe Browsing</b> – whether the link is on Google’s lists of unsafe pages right now. A link that isn’t
+listed can still be a scam: new pages are often online before they are listed.</li>
+<li><b>Website age</b> – when the website was registered. Brand-new websites are common in scams. For sites on hosting
+platforms (such as free website builders), this is the platform’s age, so it isn’t shown as a warning.</li>
+<li>Both are shown next to the risk level and never change it.</li></ul>
+<p class="lmuted">Google works to provide accurate and up-to-date information about unsafe web pages, but Google cannot
+guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites
+may be identified in error. Warnings based on Google data say "Advisory provided by Google" and link to the
 <a href="https://developers.google.com/safe-browsing/v4/advisory" target="_blank" rel="noopener">Safe Browsing Advisory</a>.
-The Safe Browsing API is used here for non-commercial research only; a commercial version would use Google's Web Risk API.</p>
+The Safe Browsing API is used here for non-commercial research only; a commercial version would use Google’s Web Risk API.</p>
+
 <h3>Privacy</h3>
 <ul><li>Ad tracking tags (utm_…, fbclid, gclid …) are removed before anything else happens.</li>
-<li>With the live check on, the cleaned link is sent to Google Safe Browsing and the domain name to its registry. Turn it off if a
-link contains private information.</li>
-<li>Feedback you send (the cleaned link, the result and your answer) is stored to improve the engine. Don't send links that contain personal data.</li></ul>
+<li>With the live check on, the link is sent to Google Safe Browsing and the website’s name to its domain registry. Turn it
+off if a link contains private information.</li>
+<li>Feedback you send (the link, the result and your answer) is stored to improve the checker. Don’t send links that contain
+personal data.</li></ul>
+
 <h3>Limits</h3>
-<ul><li>Shortened links (bit.ly …) and IP addresses are not scored – expand them first.</li>
-<li>Gambling and adult sites were left out of the training data, so results for them are less reliable.</li>
-<li>The engine was trained on {ENG.get("dev_links", 0):,} links; phishing changes fast, so it needs regular retraining.</li></ul>
-<p class="lmuted">Bachelor thesis prototype, Business Informatics, German International University (GIU), 2026. Method extends Dirchaoui et al. (2026).</p>
+<ul><li>Shortened links (bit.ly …) and IP addresses can’t be rated – expand them first.</li>
+<li>The checker reads only the address, so a scam on an ordinary-looking address can be missed.</li>
+<li>It wasn’t built for gambling or adult websites, so results for them are less reliable.</li>
+<li>Scams change quickly, so the checker needs regular updates.</li></ul>
+
+<details class="tech"><summary>Technical details <span>for analysts and reviewers</span></summary>
+<p>Each link is cleaned with the same rules as the training data, described by 47 URL features and by its character
+patterns (n-grams), and scored by a stacked engine (LightGBM on the features + a character n-gram model, combined by logistic
+regression), trained on {ENG.get("dev_links", 19031):,} links from two phishing feeds and Chrome’s popular-site lists. The
+score (0–1) ranks risk; it is not a real-world probability, because the engine was trained on balanced data. Levels are score
+bands: Low below 0.25, Medium 0.25–0.50, High 0.50–0.75, Critical 0.75 and above. On a time-based test (phishing first
+reported from August 2026, websites not used in development) F1 was {ENG.get("test_f1", 0.903):.3f}. Reasons come from SHAP
+explanations of the feature model. The live check is shown next to the score and never changes it. Channels in the sample
+campaign are simulated. Method extends Dirchaoui et al. (2026).</p>
+<table class="levels"><thead><tr><th>Level</th><th>Phishing share, development</th><th>Phishing share, time-based test</th></tr></thead>
+<tbody>{tech}</tbody></table>
+</details>
 </div>"""
 
 # Page margins on phones. Gradio prefixes everything in CSS with its own container classes, so rules about the outer
@@ -1310,10 +1540,8 @@ SHIELD = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
           'stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>'
           '<path d="M9 12l2 2 4-4"/></svg>')
 
-EMPTY = """<div class="empty">Paste a link above and press <b>Check link</b>. You'll get:
-<ol><li>a risk level from the machine-learning engine (feature model + character model),</li>
-<li>a live check: Google Safe Browsing and the age of the domain,</li>
-<li>the link taken apart into its pieces and the features that pushed the score up or down.</li></ol></div>"""
+EMPTY = """<div class="empty"><b>Your result will appear here.</b> You’ll see a risk level from Low to Critical,
+what to do next, and the reasons behind it.</div>"""
 
 EXAMPLES = [
     ["http://secure-update.example.tn/wp-includes/login/verify.php?id=7f3a9c21b7e4d605&session=2"],
@@ -1328,26 +1556,27 @@ LABELS = ["Fake login page", "Brand impersonation (made up)", "University admiss
 with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
     gr.HTML(elem_classes="plain", padding=False, value=f"""
     <header class="app-head">
-      <div><h1><span class="mark">{SHIELD}</span>Phishing Link Checker</h1>
-           <p class="ar" lang="ar" dir="rtl">كاشف روابط التصيّد الاحتيالي</p></div>
-      <div class="meta">For marketing teams working with links connected to the Arab region.<br>Research prototype, bachelor thesis 2026.</div>
+      <div class="brandline"><span class="mark">{SHIELD}</span>
+        <h1>Phishing Link Checker</h1></div>
+      <div class="meta"><span class="badge">Research prototype</span>For marketing teams in Egypt and the Gulf</div>
     </header>""")
 
     with gr.Tabs(elem_id="tabs"):
         with gr.Tab("Check a link"):
-            gr.HTML(elem_classes="plain", padding=False, value="""<p class="lead">Paste a link from an ad, comment,
-            message or email. A machine-learning engine rates its risk from the URL text alone and shows you why.</p>""")
+            gr.HTML(elem_classes="plain", padding=False, value="""<p class="lead">Got a link from an ad, a comment, a DM or
+            an email? Check how risky it looks before you click, share or publish it. We only read the address – the page
+            itself is never opened.</p>""")
             with gr.Row(elem_id="checkbar", equal_height=True):
-                url_input = gr.Textbox(show_label=False, placeholder="https://…", lines=1, max_lines=1,
+                url_input = gr.Textbox(show_label=False, placeholder="Paste a link, e.g. https://…", lines=1, max_lines=1,
                                        container=False, scale=5, autofocus=True)
-                check_button = gr.Button("Check link", elem_id="checkbtn", scale=1, min_width=140)
-            gr.Examples(EXAMPLES, inputs=url_input, example_labels=LABELS, label="Try one", elem_id="examples")
+                check_button = gr.Button("Check link", elem_id="checkbtn", scale=1, min_width=120)
+            gr.Examples(EXAMPLES, inputs=url_input, example_labels=LABELS, label="Try an example", elem_id="examples")
             live_one = gr.Checkbox(value=True, label=LIVE_LABEL, elem_classes="livecheck")
             result = gr.HTML(EMPTY, elem_classes="plain", padding=False)
             last = gr.State(None)                    # the last result, for the feedback button
             with gr.Column(visible=False, elem_classes="fbwrap") as fb_box:
-                gr.HTML('<h3>Was this result right?</h3><p class="sub">Your answer helps to improve the engine. '
-                        'The cleaned link, the result and your answer are saved – don\'t send links with personal data.</p>',
+                gr.HTML('<h3>Was this result right?</h3><p class="sub">Your answer helps us improve the checker. '
+                        'We save the link (without tracking tags), the result and your answer – please don\'t send links that contain personal data.</p>',
                         elem_classes="plain", padding=False)
                 fb_answer = gr.Radio(FEEDBACK_CHOICES, show_label=False)
                 fb_comment = gr.Textbox(show_label=False, placeholder="Optional: what do you know about this link?", lines=1, max_lines=3)
@@ -1355,51 +1584,46 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
                 fb_status = gr.HTML(elem_classes="plain", padding=False)
 
         with gr.Tab("Check a list"):
-            gr.HTML(elem_classes="plain", padding=False, value="""<p class="lead">Check all links of a campaign at once –
-            for example the links in your ads, in comments under your posts, or in influencer posts. Upload a CSV or Excel
-            file with a <b>url</b> column (extra columns such as <b>channel</b> are kept), or paste one link per line.</p>""")
+            gr.HTML(elem_classes="plain", padding=False, value="""<p class="lead">Check every link in a campaign at once –
+            ad links, links in comments, influencer links. Upload a CSV or Excel file with a column called <b>url</b>
+            (other columns, such as <b>channel</b>, are kept), or paste one link per line.</p>""")
             with gr.Row(elem_id="listbox"):
                 with gr.Column(scale=1):
                     file_in = gr.File(label="Upload CSV or Excel", file_types=[".csv", ".xlsx", ".xls"])
                 with gr.Column(scale=1):
-                    paste_in = gr.Textbox(label="…or paste links (one per line)", lines=6, max_lines=12,
+                    paste_in = gr.Textbox(label="Or paste links, one per line", lines=6, max_lines=12,
                                           placeholder="https://…\nhttps://…")
             with gr.Row():
-                group_in = gr.Dropdown(["(none)"], value="(none)", label="Group the summary by (e.g. channel or campaign)", scale=2)
-                list_button = gr.Button("Check list", elem_id="listbtn", scale=2)
-                demo_button = gr.Button("Load a demo campaign list", elem_id="demobtn", scale=1)
-            live_list = gr.Checkbox(value=True, label=LIVE_LABEL + " For lists, domain age is checked for up to "
-                                    f"{MAX_AGE_LOOKUPS} domains of the non-Low links.", elem_id="livelist")
+                group_in = gr.Dropdown(["(none)"], value="(none)", label="Break down results by (e.g. channel)", scale=2)
+                demo_button = gr.Button("Use a sample campaign", elem_id="demobtn", scale=1)
+                list_button = gr.Button("Check links", elem_id="listbtn", scale=1)
+            live_list = gr.Checkbox(value=True, label=LIVE_LABEL + f" For lists, website age is checked for up to "
+                                    f"{MAX_AGE_LOOKUPS} of the riskier links.", elem_id="livelist")
             summary_out = gr.HTML(elem_classes="plain", padding=False,
-                                  value='<div class="empty">Upload or paste links, then press <b>Check list</b>. '
-                                        'You\'ll get a summary, an alert list (most urgent first) and a report to download.</div>')
+                                  value='<div class="empty"><b>Your results will appear here.</b> You’ll get a summary, '
+                                        'the links to review (most urgent first) and a report to download.</div>')
             alerts_out = gr.HTML(elem_classes="plain", padding=False)
-            report_out = gr.File(label="Download the full report (CSV, opens in Excel)", elem_id="report")
+            report_out = gr.File(label="Download the full report (opens in Excel)", elem_id="report")
 
         with gr.Tab("Brand Watch"):
-            gr.HTML('<div class="lead">Every morning: new websites that copy Egyptian and Gulf brands – checked, prioritised, grouped and ready to report.</div>', elem_classes="plain", padding=False)
+            gr.HTML('<p class="lead">Fake websites that copy well-known Egyptian and Gulf brands. Brand Watch scans newly '
+                    'registered websites every few hours, checks each suspect without opening it, and ranks them so your '
+                    'team knows what to look at first.</p>', elem_classes="plain", padding=False)
             with gr.Row(elem_id="bwbar"):
-                bw_brand = gr.Dropdown(bw_brands(), value="All", label="Brand", scale=2)
-                bw_sector = gr.Dropdown(bw_sectors(), value="All", label="Sector", scale=2)
-                bw_prio = gr.Dropdown(["All"] + PRIOS, value="All", label="Priority", scale=2)
-            with gr.Row(elem_id="bwbar2"):
-                bw_status = gr.Dropdown(["All"] + list(STATUS_FILTER), value="All", label="Website status", scale=2)
-                bw_period = gr.Dropdown(list(PERIODS), value="Whole study", label="Period", scale=2)
-                bw_refresh = gr.Button("Refresh", elem_id="bwrefresh", scale=2)
+                bw_brand = gr.Dropdown(bw_brands(), value="All", label="Brand", scale=3, min_width=120)
+                bw_sector = gr.Dropdown(bw_sectors(), value="All", label="Sector", scale=3, min_width=120)
+                bw_prio = gr.Dropdown(["All"] + PRIOS, value="All", label="Priority", scale=2, min_width=110)
+                bw_status = gr.Dropdown(["All"] + list(STATUS_FILTER), value="All", label="Website status", scale=3, min_width=140)
+                bw_period = gr.Dropdown(list(PERIODS), value="Whole study", label="Time period", scale=3, min_width=130)
+                bw_refresh = gr.Button("Refresh", elem_id="bwrefresh", scale=1, min_width=90)
             bw_out = gr.HTML(elem_classes="plain", padding=False)
-            bw_file = gr.File(label="Download these finds (CSV, opens in Excel)", elem_id="report")
+            bw_file = gr.File(label="Download these suspected copies (opens in Excel)", elem_id="report")
 
         with gr.Tab("About"):
             gr.HTML(about_html(), elem_classes="plain", padding=False)
 
-    gr.HTML(elem_classes="plain", padding=False, value=f"""<div class="app-foot">How it works: each link is cleaned with the
-    same rules as the training data, described by 47 URL features and by its character patterns, and scored by a stacked engine
-    (LightGBM on the features + a character n-gram model, combined by logistic regression), trained on {ENG.get("dev_links", 19031):,} links from
-    two phishing feeds and Chrome's popular-site lists. The score (0–1) ranks risk; it is not a real-world probability, because the engine was trained on balanced data. Levels are score bands: Low below 0.25, Medium 0.25–0.50,
-    High 0.50–0.75, Critical 0.75 and above. On a time-based test (phishing first reported from Aug 2026, unseen websites) F1 was {ENG.get("test_f1", 0.903):.3f} and {SHARE["Critical"][1]} of
-    Critical links were phishing, {SHARE["Low"][1]} of Low links – so Critical means "investigate first" and Low is not a guarantee. Reasons come from
-    SHAP explanations of the feature model. The live check (Google Safe Browsing + domain age) is shown next to the score and never changes it. Ad tracking tags are ignored; shortened links must be expanded first. Channels in the demo
-    list are simulated. Method extends Dirchaoui et al. (2026).</div>""")
+    gr.HTML(elem_classes="plain", padding=False, value="""<div class="app-foot">Research prototype · Bachelor thesis,
+    Business Informatics, German International University (GIU), 2026 · Results support your team’s judgement – they don’t replace it.</div>""")
 
     one_out = [result, last, fb_box, fb_answer, fb_comment, fb_status]
     check_button.click(check_one, [url_input, live_one], one_out)
