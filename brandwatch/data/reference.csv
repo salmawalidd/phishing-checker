@@ -260,3 +260,5 @@ www.etisalat-amazonprime.com,etisalat-amazonprime.com,Etisalat / e&,phishdb,2026
 www.etisalat.security.eacg.co.tz,eacg.co.tz,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.etisalat.security.eacg.co.tz
 www.etlsalat.barjolo.com,barjolo.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://www.etlsalat.barjolo.com
 yana.etisalat.etisalat.ae.yanashinkina.com,yanashinkina.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://yana.etisalat.etisalat.ae.yanashinkina.com
+aramex.b-track-au.com,b-track-au.com,Aramex,openphish,2026-12-13,2026-12-13T19:45:08,no,2026-12-13,2026-12-13T10:21:09,yes,missed_poll,9.4,https://aramex.b-track-au.com/
+aramex.v-track-au.com,v-track-au.com,Aramex,openphish,2026-12-13,2026-12-13T19:45:08,no,2026-12-13,2026-12-13T10:21:09,yes,missed_poll,9.4,https://aramex.v-track-au.com/

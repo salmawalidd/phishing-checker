@@ -4,3 +4,8 @@ date,at,host,brand,obs_status,dns_check,dns_status,ips,ipv6,mx,intel_status
 2026-12-12,2026-12-12T02:45:18,aramex-au.beer,Aramex,ok,complete,live,43.164.0.60,,no,not listed
 2026-12-12,2026-12-12T02:45:18,aramex-au.beauty,Aramex,ok,complete,no-dns,,,no,not listed
 2026-12-12,2026-12-12T02:45:18,aramex-au.cyou,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-13,2026-12-13T19:45:07,streetisanattitude.store,Etisalat / e&,ok,complete,live,23.227.38.70,2620:127:f00f:a::,no,not listed
+2026-12-13,2026-12-13T19:45:07,instapayout.xyz,InstaPay,ok,complete,parked,166.117.53.61;99.83.224.181,,no,not listed
+2026-12-13,2026-12-13T19:45:07,aramex-au.beer,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-13,2026-12-13T19:45:07,aramex-au.beauty,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-13,2026-12-13T19:45:07,aramex-au.cyou,Aramex,ok,complete,no-dns,,,no,not listed
