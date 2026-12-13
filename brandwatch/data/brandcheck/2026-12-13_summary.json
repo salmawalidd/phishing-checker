@@ -1,0 +1,329 @@
+{
+ "date": "2026-12-13",
+ "version": "bc-1.0 (2026-12-13)",
+ "brands": {
+  "Vodafone": {
+   "checked": 778,
+   "registered": 63,
+   "unknown": 3,
+   "ct_names": 0,
+   "found": 63,
+   "seconds": 129,
+   "ct_failed": 1,
+   "probably_own": 16,
+   "lookalikes": 47,
+   "by_priority": {
+    "Listed": 0,
+    "High": 9,
+    "Medium": 23,
+    "Low": 15
+   },
+   "live": 16,
+   "new_30d": 1
+  },
+  "Etisalat / e&": {
+   "checked": 900,
+   "registered": 13,
+   "unknown": 1,
+   "ct_names": 0,
+   "found": 13,
+   "seconds": 96,
+   "ct_failed": 2,
+   "probably_own": 1,
+   "lookalikes": 12,
+   "by_priority": {
+    "Listed": 0,
+    "High": 2,
+    "Medium": 8,
+    "Low": 2
+   },
+   "live": 5,
+   "new_30d": 0
+  },
+  "Fawry": {
+   "checked": 572,
+   "registered": 34,
+   "unknown": 1,
+   "ct_names": 107,
+   "found": 129,
+   "seconds": 42,
+   "ct_failed": 0,
+   "probably_own": 1,
+   "lookalikes": 128,
+   "by_priority": {
+    "Listed": 0,
+    "High": 15,
+    "Medium": 85,
+    "Low": 28
+   },
+   "live": 76,
+   "new_30d": 0
+  },
+  "InstaPay": {
+   "checked": 766,
+   "registered": 42,
+   "unknown": 2,
+   "ct_names": 74,
+   "found": 110,
+   "seconds": 91,
+   "ct_failed": 1,
+   "probably_own": 0,
+   "lookalikes": 110,
+   "by_priority": {
+    "Listed": 0,
+    "High": 7,
+    "Medium": 62,
+    "Low": 41
+   },
+   "live": 49,
+   "new_30d": 1
+  },
+  "CIB": {
+   "checked": 900,
+   "registered": 33,
+   "unknown": 1,
+   "ct_names": 0,
+   "found": 33,
+   "seconds": 67,
+   "ct_failed": 3,
+   "probably_own": 2,
+   "lookalikes": 31,
+   "by_priority": {
+    "Listed": 0,
+    "High": 9,
+    "Medium": 14,
+    "Low": 8
+   },
+   "live": 13,
+   "new_30d": 0
+  },
+  "Banque Misr": {
+   "checked": 795,
+   "registered": 17,
+   "unknown": 0,
+   "ct_names": 8,
+   "found": 22,
+   "seconds": 59,
+   "ct_failed": 0,
+   "probably_own": 0,
+   "lookalikes": 22,
+   "by_priority": {
+    "Listed": 0,
+    "High": 0,
+    "Medium": 13,
+    "Low": 9
+   },
+   "live": 7,
+   "new_30d": 0
+  },
+  "Egypt Post": {
+   "checked": 766,
+   "registered": 10,
+   "unknown": 0,
+   "ct_names": 7,
+   "found": 16,
+   "seconds": 91,
+   "ct_failed": 1,
+   "probably_own": 0,
+   "lookalikes": 16,
+   "by_priority": {
+    "Listed": 3,
+    "High": 3,
+    "Medium": 6,
+    "Low": 4
+   },
+   "live": 8,
+   "new_30d": 0
+  },
+  "Talabat": {
+   "checked": 744,
+   "registered": 49,
+   "unknown": 4,
+   "ct_names": 0,
+   "found": 49,
+   "seconds": 24,
+   "ct_failed": 1,
+   "probably_own": 0,
+   "lookalikes": 49,
+   "by_priority": {
+    "Listed": 1,
+    "High": 8,
+    "Medium": 29,
+    "Low": 11
+   },
+   "live": 24,
+   "new_30d": 4
+  },
+  "Aramex": {
+   "checked": 656,
+   "registered": 70,
+   "unknown": 4,
+   "ct_names": 0,
+   "found": 70,
+   "seconds": 142,
+   "ct_failed": 3,
+   "probably_own": 11,
+   "lookalikes": 59,
+   "by_priority": {
+    "Listed": 1,
+    "High": 17,
+    "Medium": 28,
+    "Low": 13
+   },
+   "live": 28,
+   "new_30d": 3
+  },
+  "Emirates Post": {
+   "checked": 892,
+   "registered": 16,
+   "unknown": 1,
+   "ct_names": 0,
+   "found": 16,
+   "seconds": 23,
+   "ct_failed": 1,
+   "probably_own": 0,
+   "lookalikes": 16,
+   "by_priority": {
+    "Listed": 4,
+    "High": 1,
+    "Medium": 8,
+    "Low": 3
+   },
+   "live": 13,
+   "new_30d": 0
+  },
+  "Saudi Post (SPL)": {
+   "checked": 900,
+   "registered": 0,
+   "unknown": 0,
+   "ct_names": 14,
+   "found": 13,
+   "seconds": 161,
+   "ct_failed": 2,
+   "probably_own": 0,
+   "lookalikes": 13,
+   "by_priority": {
+    "Listed": 4,
+    "High": 1,
+    "Medium": 6,
+    "Low": 2
+   },
+   "live": 9,
+   "new_30d": 0
+  },
+  "Emirates NBD": {
+   "checked": 829,
+   "registered": 24,
+   "unknown": 5,
+   "ct_names": 0,
+   "found": 24,
+   "seconds": 54,
+   "ct_failed": 1,
+   "probably_own": 0,
+   "lookalikes": 24,
+   "by_priority": {
+    "Listed": 1,
+    "High": 3,
+    "Medium": 13,
+    "Low": 7
+   },
+   "live": 7,
+   "new_30d": 1
+  },
+  "Al Rajhi Bank": {
+   "checked": 900,
+   "registered": 33,
+   "unknown": 2,
+   "ct_names": 9,
+   "found": 42,
+   "seconds": 177,
+   "ct_failed": 2,
+   "probably_own": 1,
+   "lookalikes": 41,
+   "by_priority": {
+    "Listed": 1,
+    "High": 2,
+    "Medium": 18,
+    "Low": 20
+   },
+   "live": 14,
+   "new_30d": 1
+  },
+  "Mashreq": {
+   "checked": 658,
+   "registered": 33,
+   "unknown": 4,
+   "ct_names": 136,
+   "found": 126,
+   "seconds": 64,
+   "ct_failed": 0,
+   "probably_own": 11,
+   "lookalikes": 115,
+   "by_priority": {
+    "Listed": 0,
+    "High": 8,
+    "Medium": 71,
+    "Low": 36
+   },
+   "live": 52,
+   "new_30d": 2
+  },
+  "Absher": {
+   "checked": 669,
+   "registered": 68,
+   "unknown": 3,
+   "ct_names": 0,
+   "found": 68,
+   "seconds": 16,
+   "ct_failed": 1,
+   "probably_own": 1,
+   "lookalikes": 67,
+   "by_priority": {
+    "Listed": 0,
+    "High": 17,
+    "Medium": 38,
+    "Low": 12
+   },
+   "live": 34,
+   "new_30d": 2
+  },
+  "Salik": {
+   "checked": 647,
+   "registered": 78,
+   "unknown": 2,
+   "ct_names": 0,
+   "found": 78,
+   "seconds": 74,
+   "ct_failed": 1,
+   "probably_own": 0,
+   "lookalikes": 78,
+   "by_priority": {
+    "Listed": 0,
+    "High": 21,
+    "Medium": 38,
+    "Low": 19
+   },
+   "live": 38,
+   "new_30d": 5
+  },
+  "Ooredoo": {
+   "checked": 744,
+   "registered": 20,
+   "unknown": 14,
+   "ct_names": 163,
+   "found": 155,
+   "seconds": 98,
+   "ct_failed": 1,
+   "probably_own": 1,
+   "lookalikes": 154,
+   "by_priority": {
+    "Listed": 0,
+    "High": 3,
+    "Medium": 115,
+    "Low": 36
+   },
+   "live": 109,
+   "new_30d": 0
+  }
+ }
+}
