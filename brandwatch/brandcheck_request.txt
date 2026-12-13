@@ -1,1 +1,2 @@
 Scan requested 2026-12-13 (first full run of the on-demand brand check for the 17 study brands).
+Re-run requested 2026-12-13 with bc-1.1 (misspellings only for 6+ letters, older registrations ranked down, a share of names per keyword).

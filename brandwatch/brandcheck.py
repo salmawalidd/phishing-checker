@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import dns.resolver, dns.exception
 from . import match as M, enrich as E, priority as P, sources as S
 
-VERSION = "bc-1.0 (2026-12-13)"
+VERSION = "bc-1.1 (2026-12-13)"
 # endings tried for the brand name itself, for misspellings, and for brand + word
 END_NAME = ["com", "net", "org", "co", "info", "online", "site", "xyz", "top", "shop", "store", "app", "live", "cc", "vip",
             "click", "icu", "eg", "com.eg", "ae", "sa", "com.sa", "qa"]
@@ -49,11 +49,20 @@ def make_brand(name, site, extra="", arabic=""):
             "arabic": [a.strip() for a in re.split(r"[,;\n]", arabic or "") if a.strip()],
             "typo": [k for k in kws if len(k) >= 6]}
 
+TYPO_MIN = 6        # misspellings only for names of 6+ letters: shorter or everyday words (fawry, salik, cibeg) give
+                    # names of unrelated businesses (awry.com, cbeg.com) – seen in the first 17-brand scan, 13 Dec 2026
+OLD_DAYS = 730      # a look-alike registered more than 2 years ago is usually an unrelated, established website
+
 def variants(k):
     """Misspellings of one keyword: {label: how}. Each is a plausible name a scammer would register."""
     out = {}
+    typo_ok = len(k) >= TYPO_MIN
     add = lambda v, how: out.setdefault(v, how) if v and v != k and len(v) >= 3 else None
     for i in range(len(k)):
+        for g in GLYPH.get(k[i], []):
+            add(k[:i] + g + k[i + 1:], "lookalike")                     # 0 for o, 1 for l, rn for m … (always)
+        if not typo_ok:
+            continue
         add(k[:i] + k[i + 1:], "typo")                                  # a letter left out
         add(k[:i] + k[i] + k[i:], "typo")                               # a letter doubled
         if i < len(k) - 1:
@@ -62,18 +71,19 @@ def variants(k):
             for v in VOWELS:
                 if v != k[i]:
                     add(k[:i] + v + k[i + 1:], "typo")                  # a vowel changed
-        for g in GLYPH.get(k[i], []):
-            add(k[:i] + g + k[i + 1:], "lookalike")                     # 0 for o, 1 for l, rn for m …
         if 0 < i < len(k):
             add(k[:i] + "-" + k[i:], "hyphen")                          # aram-ex
     return out
 
 def candidates(brand, max_names=700):
-    """{domain: (how, word)} – the names to look up, most likely first."""
-    out = {}
+    """{domain: (how, word)} – the names to look up, most likely first. Each keyword gets its own share of
+    max_names, so a second keyword (saudipost after splonline) is never cut off by the first."""
     off = set(brand["official"])
     own_end = [M.EXT(d).suffix for d in off if M.EXT(d).suffix]
+    share = max(1, max_names // max(1, len(brand["keywords"])))
+    total = {}
     for k in brand["keywords"]:
+        out = {}
         for end in dict.fromkeys(own_end + END_NAME):
             out.setdefault(f"{k}.{end}", ("name", ""))
         for w in WORDS:
@@ -84,10 +94,9 @@ def candidates(brand, max_names=700):
         for v, how in variants(k).items():
             for end in dict.fromkeys(own_end[:1] + END_VARIANT):
                 out.setdefault(f"{v}.{end}", (how, ""))
-    for d in list(out):
-        if d in off or d in M.ALLOWLIST:                  # the brand's own sites and established popular domains
-            out.pop(d)
-    return dict(list(out.items())[:max_names])
+        kept = [(d, x) for d, x in out.items() if d not in off and d not in M.ALLOWLIST and d not in total]
+        total.update(kept[:share])                       # the brand's own sites and popular domains never appear
+    return total
 
 def _registered(domain):
     """yes | no | unknown – does the name exist in DNS at all? (one NS lookup; NXDOMAIN = not registered)"""
@@ -208,6 +217,13 @@ def scan(name, site, extra="", arabic="", use_ct=True, live=None, max_names=700,
             r["google_status"] = gs.get("status", "not checked")
     for r in rows:
         lvl, pts, why = P.score(r)
+        age = r.get("age_days")
+        if isinstance(age, int) and age > OLD_DAYS and lvl != "Listed":
+            # on-demand only (the monitor sees new names by construction): an old registration is usually an
+            # unrelated business, so it is ranked down – not hidden
+            pts -= 1
+            why = (why + "; " if why and why != "brand name only" else "") + f"registered {age // 365} years ago −1"
+            lvl = "High" if pts >= 4 else "Medium" if pts >= 2 else "Low"
         r.update(priority=lvl, points=pts, reasons=why)
     order = {p: i for i, p in enumerate(P.LEVELS)}
     rows.sort(key=lambda r: (r["same_ns_as_official"] == "yes", order.get(r["priority"], 9), -int(r["points"]), r["host"]))

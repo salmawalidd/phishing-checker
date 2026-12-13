@@ -676,7 +676,8 @@ REASON_TXT = [(r"^resolves to its own server", "Website is live"),
               (r"^deceptive spelling \(lookalike\)", "Look-alike letters in the brand"),
               (r"^deceptive spelling \(homograph\)", "Letters from another alphabet"),
               (r"^action word '(.+)'", r"Uses the word ‘\1’"), (r"^risky ending (\S+)", r"Risky ending (\1)"),
-              (r"^registered (\d+) days? before detection", r"Registered \1 days before we found it")]
+              (r"^registered (\d+) days? before detection", r"Registered \1 days before we found it"),
+              (r"^registered (\d+) years? ago", r"Registered \1 years ago – often an unrelated older site")]
 BW_COLS = ["host", "domain", "platform", "brand", "country", "sector", "keyword", "match_type", "action_word", "source", "first_seen",
            "registered", "age_days", "registrar", "abuse_email", "nameservers", "ips", "mx", "dns_status", "became_live",
            "went_inactive", "channels", "intel_status", "rules_version",

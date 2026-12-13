@@ -86,6 +86,14 @@ rec("Failed certificate search is noted", len(info2["ct_notes"]) == 1 and "faile
 rows3, info3 = B.scan("Aramex", "aramex.com", use_ct=False, live=FakeLive())
 rec("Certificate search can be switched off", "aramex-ksa-delivery.web.app" not in {r["host"] for r in rows3} and info3["ct_names"] == 0, "")
 
+# fixes after the first 17-brand scan (bc-1.1)
+cf = B.candidates(B.make_brand("Fawry", "fawry.com"))
+rec("Short names: no misspellings (awry.com), look-alike letters kept (f4wry.com)", "awry.com" not in cf and "f4wry.com" in cf, "")
+cs = B.candidates(B.make_brand("Saudi Post", "splonline.com.sa", "splonline, saudipost"), 900)
+rec("Each keyword gets its own share of names", sum(d.startswith("saudipost") for d in cs) > 100 and sum(d.startswith("splonline") for d in cs) > 100, "")
+rec("Registered more than 2 years ago: one point down, reason shown", "years ago −1" in by["aramex.net"]["reasons"]
+    and by["aramex.net"]["points"] == 2, (by["aramex.net"]["points"], by["aramex.net"]["reasons"]))
+
 # several official sites: none is ever reported
 bv = B.make_brand("Vodafone", "vodafone.com.eg, vodafone.com, vodafone.qa")
 cv = B.candidates(bv)

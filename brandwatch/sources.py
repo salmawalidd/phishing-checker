@@ -67,8 +67,11 @@ def fetch_ct(keyword, since, latin=True):
         return {}, False, f"crt.sh gave an empty answer for '{keyword}' (counted as failed)", 0
     hosts = {}           # name -> earliest CT LOG time (entry_timestamp); "" when crt.sh gave none
     times = sorted(str(c.get("entry_timestamp") or "")[:19] for c in rows if isinstance(c, dict) and c.get("entry_timestamp"))
+    issued = sorted(str(c.get("not_before") or "")[:19] for c in rows if isinstance(c, dict) and c.get("not_before"))
     CT_LAST.update(rows=len(rows), newest=times[-1] if times else "", oldest=times[0] if times else "",
-                   recent=sum(t[:10] >= since.isoformat() for t in times))
+                   recent=sum(t[:10] >= since.isoformat() for t in times),
+                   newest_issued=issued[-1] if issued else "",           # how far behind is crt.sh? (no log time given)
+                   recent_issued=sum(t[:10] >= since.isoformat() for t in issued))
     for c in rows:
         if not isinstance(c, dict):
             continue

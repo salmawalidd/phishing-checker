@@ -44,7 +44,7 @@ BRAND_INFO = {b["brand"]: b for b in BRANDS}
 CT_PAUSE = 13               # crt.sh allows about 5 requests a minute
 CT_RETRY_PAUSE = 30         # pause before the second-pass retry of a search that failed twice
 CT_LOG_COLS = ["date", "run_at", "slot", "rules_version", "keyword", "script", "attempt", "ok", "rows", "newest_logged",
-               "oldest_logged", "recent_rows", "new_names", "note"]   # one line per crt.sh call (diagnostics)
+               "oldest_logged", "recent_rows", "newest_issued", "recent_issued", "new_names", "note"]   # one line per crt.sh call (diagnostics)
 CT_BUDGET = 40 * 60         # stop certificate searches after 40 minutes (crt.sh can be slow); logged in the notes
 RECHECK_DAYS = 30           # how long a find keeps being re-checked (full runs only)
 SLOT_HOURS = 6              # runs every 6 hours (04:17 full; 10:17, 16:17, 22:17 light - all UTC)
@@ -233,6 +233,7 @@ def run(today=None, scorer=None, live=None, dns=None, rdap=None, ct=True, quiet=
                              "script": script, "attempt": attempt, "ok": "yes" if res[1] else "no",
                              "rows": d.get("rows", res[3] if len(res) > 3 else ""), "newest_logged": d.get("newest", ""),
                              "oldest_logged": d.get("oldest", ""), "recent_rows": d.get("recent", ""),
+                             "newest_issued": d.get("newest_issued", ""), "recent_issued": d.get("recent_issued", ""),
                              "new_names": len(res[0]), "note": "" if res[1] else res[2]})
             return res
         results = {}
