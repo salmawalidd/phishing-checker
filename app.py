@@ -1,4 +1,4 @@
-# Phishing Link Checker – web app (bachelor thesis "Cybersecurity in Digital Marketing", GIU 2026)
+# ShieldMark – web app (bachelor thesis "Cybersecurity in Digital Marketing", GIU 2026)
 # Built from the dashboard notebook (cells E1–E4) + the platform additions (live check, feedback, Brand Watch tab, About tab).
 # Needs in the same folder: engine_v4.joblib, dataset_v4.csv, common.py, features_v4.py, extract_features.py, live_check.py, feedback.py
 # Optional settings (environment variables): GSB_API_KEY (Google Safe Browsing), HF_TOKEN + FEEDBACK_REPO (to keep the feedback),
@@ -906,7 +906,7 @@ def _quality_html(s, runs):
     med = lt.get("median_hours_ahead")
     feeds = "; ".join(f'{k}: {v["covered"]} of {v["n"]}' for k, v in (cv.get("by_feed") or {}).items())
     gl = lt.get("google") or {}
-    gtxt = (f' Google (reported apart – only checked once Brand Watch has a find): {gl.get("listed_at_detection", 0)} already '
+    gtxt = (f' Google (reported apart – only checked once Brand monitor has a find): {gl.get("listed_at_detection", 0)} already '
             f'listed when found, {gl.get("listed_later", 0)} listed later.') if gl else ""
     pre = lt.get("pre_existing", 0)
     auc_t = lambda k: f'{pr[k]:.2f}' if pr.get(k) is not None else "–"
@@ -996,7 +996,7 @@ def _quality_html(s, runs):
 def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole study"):
     f, runs, s, where = bw_load()
     if f is None or runs is None or len(runs) == 0:
-        return ('<div class="result"><section class="block"><h3>Brand Watch is not connected yet</h3>'
+        return ('<div class="result"><section class="block"><h3>Brand monitor is not connected yet</h3>'
                 '<p class="sub">No results have been saved yet. Once the monitor has run, suspected copies of your '
                 'brands appear here. (Set-up: BRANDWATCH_DATA_URL, see the setup guide, part E.)</p></section></div>'), None
     last = runs["date"].max()
@@ -1178,7 +1178,7 @@ def bc_view(name, site, extra="", arabic="", use_ct=True, progress=gr.Progress()
             f'{len(BC.END_NAME)} endings, then ask DNS which names exist. Certificate logs add names that start with the brand, '
             f'including sites on free website builders. Existing names are checked for a live website and e-mail set-up '
             f'(DNS), their registration date (registry) and Google Safe Browsing, and ranked with the same priority points '
-            f'as Brand Watch. Limits: it’s a snapshot of today, not a daily watch; names with the brand in the middle '
+            f'as Brand monitor. Limits: it’s a snapshot of today, not a daily watch; names with the brand in the middle '
             f'(secure-brand-help.com) are only found if they appear in certificate logs; impersonation on social media, '
             f'WhatsApp or SMS isn’t covered. Scan {html.escape(info["version"])}, rules {html.escape(info["rules"])}.</p></details></div>')
     out = Path("brand_check_report.csv")
@@ -1565,12 +1565,13 @@ def about_html():
                    f'<td class="num">{int(SHARE[l][1].rstrip("%"))} in 100</td></tr>' for l in LEVELS)
     tech = "".join(f'<tr><td>{l}</td><td class="num">{SHARE[l][0]}</td><td class="num">{SHARE[l][1]}</td></tr>' for l in LEVELS)
     return f"""<div class="about">
-<h3>What this tool does</h3>
+<h3>What ShieldMark does</h3>
 <p>Marketing teams handle a lot of links they didn’t write – in ads, comments, influencer posts and messages – and
-scammers copy the brands those teams look after. This tool helps with both:</p>
+scammers copy the brands those teams look after. ShieldMark helps with both:</p>
 <ul><li><b>Check a link / Check a list</b> rate how risky a link looks, from the address alone. The page is never opened,
 so checking a link is safe.</li>
-<li><b>Brand Watch</b> looks for newly registered websites that copy 17 well-known Egyptian and Gulf brands, so a team can
+<li><b>Check a brand</b> takes your brand name and website and lists look-alike websites that exist today.</li>
+<li><b>Brand monitor</b> looks for newly registered websites that copy 17 well-known Egyptian and Gulf brands, so a team can
 spot fakes early and report them.</li></ul>
 <p>It sorts links by risk so your team knows what to check first. It doesn’t block anything on its own, and it can be wrong
 – a person always makes the final call.</p>
@@ -1658,12 +1659,12 @@ EXAMPLES = [
 LABELS = ["Fake login page", "Brand impersonation (made up)", "University admissions page",
           "Student portal", "Known phishing link (training data)"]
 
-with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
+with gr.Blocks(title="ShieldMark – fake links and look-alike websites") as demo:
     gr.HTML(elem_classes="plain", padding=False, value=f"""
     <header class="app-head">
       <div class="brandline"><span class="mark">{SHIELD}</span>
-        <h1>Phishing Link Checker</h1></div>
-      <div class="meta"><span class="badge">Research prototype</span>For marketing teams in Egypt and the Gulf</div>
+        <h1>ShieldMark</h1></div>
+      <div class="meta"><span class="badge">Research prototype</span>Protects your brand and audience from fake links and look-alike websites</div>
     </header>""")
 
     with gr.Tabs(elem_id="tabs"):
@@ -1726,8 +1727,8 @@ with gr.Blocks(title="Phishing Link Checker – Arab region") as demo:
             bc_out = gr.HTML(BC_EMPTY, elem_classes="plain", padding=False)
             bc_file = gr.File(label="Download the results (opens in Excel)", elem_id="report")
 
-        with gr.Tab("Brand Watch"):
-            gr.HTML('<p class="lead">Fake websites that copy well-known Egyptian and Gulf brands. Brand Watch scans newly '
+        with gr.Tab("Brand monitor"):
+            gr.HTML('<p class="lead">Fake websites that copy well-known Egyptian and Gulf brands. Brand monitor scans newly '
                     'registered websites every few hours, checks each suspect without opening it, and ranks them so your '
                     'team knows what to look at first.</p>', elem_classes="plain", padding=False)
             with gr.Row(elem_id="bwbar"):
