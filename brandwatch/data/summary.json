@@ -1,27 +1,27 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 7,
-   "median": 5.5,
-   "p90": 15.200000000000005,
+   "n": 8,
+   "median": 4.95,
+   "p90": 13.749999999999996,
    "max": 23.9,
    "over_9h": 2
   },
   "phishdb": {
-   "n": 7,
-   "median": 5.5,
-   "p90": 15.200000000000005,
+   "n": 8,
+   "median": 4.95,
+   "p90": 13.749999999999996,
    "max": 23.9,
    "over_9h": 2
   }
  },
- "run_interval_hours": 5.5,
+ "run_interval_hours": 4.95,
  "runs_full": 3,
- "last_run_at": "2026-12-14T09:12:14",
+ "last_run_at": "2026-12-14T10:00:31",
  "updated": "2026-12-14",
- "last_finished_utc": "2026-12-14T09:53:12+00:00",
+ "last_finished_utc": "2026-12-14T10:39:26+00:00",
  "study_start": "2026-12-12",
- "runs": 8,
+ "runs": 9,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 7,
  "new_this_week": 7,
@@ -298,12 +298,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 12 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-14",
+   "run_at": "2026-12-14T10:00:31",
+   "mode": "light",
+   "finished_utc": "2026-12-14T10:39:26+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "25",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "15",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "started 11.7 h after its scheduled time | certificate logs: 15 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "full",
+  "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "28/40",
+  "certificate searches": "25/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
