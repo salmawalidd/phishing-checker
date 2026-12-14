@@ -1,50 +1,51 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 6,
-   "median": 4.95,
-   "p90": 16.65,
+   "n": 7,
+   "median": 5.5,
+   "p90": 15.200000000000005,
    "max": 23.9,
    "over_9h": 2
   },
   "phishdb": {
-   "n": 6,
-   "median": 4.95,
-   "p90": 16.65,
+   "n": 7,
+   "median": 5.5,
+   "p90": 15.200000000000005,
    "max": 23.9,
    "over_9h": 2
   }
  },
- "run_interval_hours": 4.95,
- "runs_full": 2,
- "last_run_at": "2026-12-14T01:58:05",
+ "run_interval_hours": 5.5,
+ "runs_full": 3,
+ "last_run_at": "2026-12-14T09:12:14",
  "updated": "2026-12-14",
- "last_finished_utc": "2026-12-14T02:37:05+00:00",
+ "last_finished_utc": "2026-12-14T09:53:12+00:00",
  "study_start": "2026-12-12",
- "runs": 7,
+ "runs": 8,
  "rules_version": "bw-3.7 (2026-12-13)",
- "finds": 5,
- "new_this_week": 5,
+ "finds": 7,
+ "new_this_week": 7,
  "priority": {
   "Low": 3,
-  "High": 1,
-  "Medium": 1
+  "Medium": 3,
+  "High": 1
  },
  "dns_status": {
   "no-dns": 3,
-  "live": 1,
-  "parked": 1
+  "live": 2,
+  "parked": 1,
+  "default-dns": 1
  },
- "active_now": 1,
+ "active_now": 2,
  "listed": 0,
  "became_live": 0,
  "went_inactive": 1,
  "match_types": {
-  "name": 4,
+  "name": 6,
   "typo": 1
  },
  "channels": {
-  "new_domain_list_only": 5,
+  "new_domain_list_only": 7,
   "certificate_logs_only": 0,
   "both": 0,
   "unknown": 0,
@@ -55,11 +56,11 @@
   {
    "brand": "Aramex",
    "sector": "Post & delivery",
-   "finds": 3,
-   "active": 0,
+   "finds": 5,
+   "active": 1,
    "Listed": 0,
    "High": 0,
-   "Medium": 1,
+   "Medium": 3,
    "Low": 2
   },
   {
@@ -279,12 +280,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "started 15.7 h after its scheduled time | certificate logs: 15 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-14",
+   "run_at": "2026-12-14T09:12:14",
+   "mode": "full",
+   "finished_utc": "2026-12-14T09:53:12+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "28",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "16",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 12 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "25/40",
+  "certificate searches": "28/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
