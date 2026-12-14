@@ -262,3 +262,8 @@ www.etlsalat.barjolo.com,barjolo.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12
 yana.etisalat.etisalat.ae.yanashinkina.com,yanashinkina.com,Etisalat / e&,phishdb,2026-12-12,2026-12-12T02:45:26,yes,,,,,,http://yana.etisalat.etisalat.ae.yanashinkina.com
 aramex.b-track-au.com,b-track-au.com,Aramex,openphish,2026-12-13,2026-12-13T19:45:08,no,2026-12-13,2026-12-13T10:21:09,yes,missed_poll,9.4,https://aramex.b-track-au.com/
 aramex.v-track-au.com,v-track-au.com,Aramex,openphish,2026-12-13,2026-12-13T19:45:08,no,2026-12-13,2026-12-13T10:21:09,yes,missed_poll,9.4,https://aramex.v-track-au.com/
+aramex.qu-track-au.com,qu-track-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.qu-track-au.com/
+aramex.w-tracking-au.com,w-tracking-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.w-tracking-au.com/
+aramex.qw-track-au.com,qw-track-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.qw-track-au.com/
+aramex.q-tracking-au.com,q-tracking-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.q-tracking-au.com/
+aramex.m-track-au.com,m-track-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.m-track-au.com/
