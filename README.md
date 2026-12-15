@@ -7,13 +7,13 @@ Bachelor thesis prototype, "Cybersecurity in Digital Marketing", Business Inform
 Rates the phishing risk of links for digital marketing teams (Arab region focuTwo branches:
 
 **Branch 1 – Link Safety**
-- **Check one link:** risk level (Low / Medium / High / Critical) from a stacked engine (LightGBM on 47 URL features + a character n-gram model) with SHAP reasons.
-- **Check a list:** CSV/Excel upload or pasted links; summary per channel, alert list, downloadable report.
+- **Single Link Check:** risk level (Low / Medium / High / Critical) from a stacked engine (LightGBM on 47 URL features + a character n-gram model) with SHAP reasons.
+- **Bulk Link Check:** CSV/Excel upload or pasted links; summary per channel, alert list, downloadable report.
 - **Live check (outside the model):** Google Safe Browsing and domain age (RDAP), shown next to the score; never changes it.
 
 **Branch 2 – Brand Protection**
-- **Brand scan:** enter a brand name and website; lists look-alike websites that exist today (DNS, certificate logs, registry date, Google Safe Browsing).
-- **Brand monitor:** daily scan of newly registered websites that copy 17 Egyptian and Gulf brands (`brandwatch/`, GitHub Actions). Results are also shown by sector group: Banks, Payments, Telecom, Delivery & post, Government services.
+- **On-Demand Brand Scan:** enter a brand name and website; lists look-alike websites that exist today (DNS, certificate logs, registry date, Google Safe Browsing).
+- **Continuous Brand Monitoring:** the field-study monitor; daily scan of newly registered websites that copy 17 Egyptian and Gulf brands (`brandwatch/`, GitHub Actions). Results are also shown by sector group: Banks, Payments, Telecom, Delivery & post, Government services.
 
 andwatch/`, GitHub Actions).
 

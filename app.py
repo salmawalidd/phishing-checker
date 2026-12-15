@@ -965,7 +965,7 @@ def _quality_html(s, runs):
     med = lt.get("median_hours_ahead")
     feeds = "; ".join(f'{k}: {v["covered"]} of {v["n"]}' for k, v in (cv.get("by_feed") or {}).items())
     gl = lt.get("google") or {}
-    gtxt = (f' Google (reported apart – only checked once Brand monitor has a find): {gl.get("listed_at_detection", 0)} already '
+    gtxt = (f' Google (reported apart – only checked once the monitoring has a find): {gl.get("listed_at_detection", 0)} already '
             f'listed when found, {gl.get("listed_later", 0)} listed later.') if gl else ""
     pre = lt.get("pre_existing", 0)
     auc_t = lambda k: f'{pr[k]:.2f}' if pr.get(k) is not None else "–"
@@ -1055,7 +1055,7 @@ def _quality_html(s, runs):
 def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole study"):
     f, runs, s, where = bw_load()
     if f is None or runs is None or len(runs) == 0:
-        return ('<div class="result"><section class="block"><h3>Brand monitor is not connected yet</h3>'
+        return ('<div class="result"><section class="block"><h3>Continuous Brand Monitoring is not connected yet</h3>'
                 '<p class="sub">No results have been saved yet. Once the monitor has run, suspected copies of your '
                 'brands appear here. (Set-up: BRANDWATCH_DATA_URL, see the setup guide, part E.)</p></section></div>'), None
     last = runs["date"].max()
@@ -1249,7 +1249,7 @@ def bc_view(name, site, extra="", arabic="", use_ct=True, progress=gr.Progress()
             f'{len(BC.END_NAME)} endings, then ask DNS which names exist. Certificate logs add names that start with the brand, '
             f'including sites on free website builders. Existing names are checked for a live website and e-mail set-up '
             f'(DNS), their registration date (registry) and Google Safe Browsing, and ranked with the same priority points '
-            f'as Brand monitor. Limits: it’s a snapshot of today, not a daily watch; names with the brand in the middle '
+            f'as Continuous Brand Monitoring. Limits: it’s a snapshot of today, not a daily watch; names with the brand in the middle '
             f'(secure-brand-help.com) are only found if they appear in certificate logs; impersonation on social media, '
             f'WhatsApp or SMS isn’t covered. Scan {html.escape(info["version"])}, rules {html.escape(info["rules"])}.</p></details></div>')
     out = Path("brand_check_report.csv")
@@ -1861,10 +1861,10 @@ def about_html():
                    f'<td class="num">{int(SHARE[l][1].rstrip("%"))} in 100</td></tr>' for l in LEVELS)
     tech = "".join(f'<tr><td>{l}</td><td class="num">{SHARE[l][0]}</td><td class="num">{SHARE[l][1]}</td></tr>' for l in LEVELS)
     feat = "".join(f'<div class="card feat"><h3><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{t}</h3><p>{d}</p></div>' for k, t, d in [
-        ("Link Safety", "Branch 1 · Link Safety", "<b>Check one link</b> or <b>Check a list</b> of campaign links. Rates how risky "
+        ("Link Safety", "Branch 1 · Link Safety", "<b>Single Link Check</b> or <b>Bulk Link Check</b> of campaign links. Rates how risky "
          "a link looks from the address alone. The page is never opened, so checking is safe."),
-        ("Brand Protection", "Branch 2 · Brand Protection", "<b>Brand scan</b> lists look-alike websites of any brand that exist today. "
-         f"<b>Brand monitor</b> watches newly registered websites for copies of {len(BW_BRANDS)} Egyptian and Gulf brands, every few hours."),
+        ("Brand Protection", "Branch 2 · Brand Protection", "<b>On-Demand Brand Scan</b> lists look-alike websites of any brand that exist today, using the same code as the monitoring. "
+         f"<b>Continuous Brand Monitoring</b> watches newly registered websites for copies of {len(BW_BRANDS)} Egyptian and Gulf brands, every few hours."),
         ("About", "How results are used", "Every result is ranked so your team knows what to check first. Nothing is blocked or "
          "reported automatically – a person always makes the final call.")])
     return f"""<div class="about">{page_head("About this tool", "Marketing teams handle links they didn’t write, and scammers copy "
@@ -2017,8 +2017,8 @@ with gr.Blocks(title="Phishing and Brand Impersonation Checker") as demo:
             gr.HTML('<p class="branch">Branch 1 · Link Safety – is a link that someone sends your team safe to open, share or publish?</p>',
                     elem_classes="plain", padding=False)
             with gr.Tabs(elem_classes="subtabs", elem_id="sub-links"):
-                with gr.Tab("Check one link"):
-                    gr.HTML(page_head("Check one link", "Got a link from an ad, a comment, a DM or an email? See how risky it looks before "
+                with gr.Tab("Single Link Check"):
+                    gr.HTML(page_head("Single Link Check", "Got a link from an ad, a comment, a DM or an email? See how risky it looks before "
                                       "you click, share or publish it. Only the address is read – the page is never opened."),
                             elem_classes="plain", padding=False)
                     with gr.Column(elem_classes="card inputcard"):
@@ -2031,8 +2031,8 @@ with gr.Blocks(title="Phishing and Brand Impersonation Checker") as demo:
                             live_one = gr.Checkbox(value=True, label=LIVE_LABEL, info=LIVE_INFO, elem_classes="livecheck toggle", elem_id="liveone")
                     result = gr.HTML(EMPTY, elem_classes="plain", padding=False)
 
-                with gr.Tab("Check a list"):
-                    gr.HTML(page_head("Check a list", "Check every link in a campaign at once – ad links, comment links, influencer "
+                with gr.Tab("Bulk Link Check"):
+                    gr.HTML(page_head("Bulk Link Check", "Check every link in a campaign at once – ad links, comment links, influencer "
                                       "links. Upload a CSV or Excel file with a <b>url</b> column (other columns, such as <b>channel</b>, "
                                       "are kept), or paste one link per line."), elem_classes="plain", padding=False)
                     with gr.Column(elem_classes="card inputcard"):
@@ -2058,8 +2058,8 @@ with gr.Blocks(title="Phishing and Brand Impersonation Checker") as demo:
             gr.HTML('<p class="branch">Branch 2 · Brand Protection – is someone running fake websites in your brand’s name?</p>',
                     elem_classes="plain", padding=False)
             with gr.Tabs(elem_classes="subtabs", elem_id="sub-brands"):
-                with gr.Tab("Brand scan"):
-                    gr.HTML(page_head("Brand scan", "Is someone copying your brand? Enter your brand name and official website. We look "
+                with gr.Tab("On-Demand Brand Scan"):
+                    gr.HTML(page_head("On-Demand Brand Scan", "Is someone copying your brand? Enter your brand name and official website. We look "
                                       "for look-alike websites that exist right now – misspellings, 0 instead of o, your brand plus words "
                                       "like “pay” or “login” – without ever opening them."), elem_classes="plain", padding=False)
                     with gr.Column(elem_classes="card inputcard"):
@@ -2078,9 +2078,10 @@ with gr.Blocks(title="Phishing and Brand Impersonation Checker") as demo:
                         bc_dl = gr.DownloadButton("Download report (Excel)", visible=False, elem_classes="dlbtn", scale=0, min_width=200)
                     bc_out = gr.HTML(BC_EMPTY, elem_classes="plain", padding=False)
 
-                with gr.Tab("Brand monitor"):
-                    gr.HTML(page_head("Brand monitor", f"Fake websites copying {len(BW_BRANDS)} Egyptian and Gulf brands, checked every few "
-                                      "hours without opening them – ranked so your team knows what to look at first."),
+                with gr.Tab("Continuous Brand Monitoring"):
+                    gr.HTML(page_head("Continuous Brand Monitoring", f"Fake websites copying {len(BW_BRANDS)} Egyptian and Gulf brands, checked every few "
+                                      "hours without opening them – ranked so your team knows what to look at first. This monitoring is the "
+                                      "field study of the research; any other brand can use the On-Demand Brand Scan."),
                             elem_classes="plain", padding=False)
                     with gr.Row(elem_id="bwbar"):
                         bw_brand = gr.Dropdown(bw_brands(), value="All", label="Brand", scale=3, min_width=120)
