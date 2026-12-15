@@ -267,3 +267,9 @@ aramex.w-tracking-au.com,w-tracking-au.com,Aramex,openphish,2026-12-14,2026-12-1
 aramex.qw-track-au.com,qw-track-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.qw-track-au.com/
 aramex.q-tracking-au.com,q-tracking-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.q-tracking-au.com/
 aramex.m-track-au.com,m-track-au.com,Aramex,openphish,2026-12-14,2026-12-14T02:36:17,no,2026-12-13,2026-12-13T21:03:59,no,,5.5,https://aramex.m-track-au.com/
+aramex.qe-tracking-au.com,qe-tracking-au.com,Aramex,openphish,2026-12-15,2026-12-15T07:46:18,no,2026-12-14,2026-12-14T10:38:39,yes,missed_poll,21.1,http://aramex.qe-tracking-au.com/
+aramex.wp-track-au.com,wp-track-au.com,Aramex,openphish,2026-12-15,2026-12-15T07:46:18,no,2026-12-14,2026-12-14T10:38:39,yes,missed_poll,21.1,https://aramex.wp-track-au.com/
+aramex.track-qe.com,track-qe.com,Aramex,openphish,2026-12-15,2026-12-15T07:46:18,no,2026-12-14,2026-12-14T10:38:39,yes,missed_poll,21.1,https://aramex.track-qe.com/
+aramex.track-qy.com,track-qy.com,Aramex,openphish,2026-12-15,2026-12-15T07:46:18,no,2026-12-14,2026-12-14T10:38:39,yes,missed_poll,21.1,https://aramex.track-qy.com/
+aramex.track-qt.com,track-qt.com,Aramex,openphish,2026-12-15,2026-12-15T07:46:18,no,2026-12-14,2026-12-14T10:38:39,yes,missed_poll,21.1,https://aramex.track-qt.com/
+aramex.track-qw.com,track-qw.com,Aramex,openphish,2026-12-15,2026-12-15T07:46:18,no,2026-12-14,2026-12-14T10:38:39,yes,missed_poll,21.1,https://aramex.track-qw.com/

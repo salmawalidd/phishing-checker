@@ -16,3 +16,10 @@ date,at,host,brand,obs_status,dns_check,dns_status,ips,ipv6,mx,intel_status
 2026-12-14,2026-12-14T09:52:25,aramex-au.beer,Aramex,ok,complete,no-dns,,,no,not listed
 2026-12-14,2026-12-14T09:52:25,aramex-au.beauty,Aramex,ok,complete,no-dns,,,no,not listed
 2026-12-14,2026-12-14T09:52:25,aramex-au.cyou,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-15,2026-12-15T07:46:18,streetisanattitude.store,Etisalat / e&,ok,complete,live,23.227.38.70,2620:127:f00f:a::,no,not listed
+2026-12-15,2026-12-15T07:46:18,instapayout.xyz,InstaPay,ok,complete,parked,166.117.53.61;99.83.224.181,,no,not listed
+2026-12-15,2026-12-15T07:46:18,aramex-au.beer,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-15,2026-12-15T07:46:18,aramex-au.beauty,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-15,2026-12-15T07:46:18,aramex-au.cyou,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-15,2026-12-15T07:46:18,aramex-im.eu.cc,Aramex,ok,complete,live,104.21.84.189;172.67.196.22,2606:4700:3031::6815:54bd;2606:4700:3031::ac43:c416,no,not listed
+2026-12-15,2026-12-15T07:46:18,aramexpark.com,Aramex,ok,complete,default-dns,192.142.55.233,,no,not listed
