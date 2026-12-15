@@ -1,27 +1,27 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 9,
+   "n": 10,
    "median": 5.5,
-   "p90": 21.66,
+   "p90": 21.38,
    "max": 23.9,
    "over_9h": 3
   },
   "phishdb": {
-   "n": 9,
+   "n": 10,
    "median": 5.5,
-   "p90": 21.66,
+   "p90": 21.38,
    "max": 23.9,
    "over_9h": 3
   }
  },
- "run_interval_hours": 5.5,
+ "run_interval_hours": 5.55,
  "runs_full": 4,
- "last_run_at": "2026-12-15T07:07:27",
+ "last_run_at": "2026-12-15T12:40:57",
  "updated": "2026-12-15",
- "last_finished_utc": "2026-12-15T07:47:21+00:00",
+ "last_finished_utc": "2026-12-15T13:19:53+00:00",
  "study_start": "2026-12-12",
- "runs": 10,
+ "runs": 11,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 7,
  "new_this_week": 7,
@@ -84,6 +84,80 @@
    "Low": 1
   }
  ],
+ "by_sector": [
+  {
+   "sector": "Banks",
+   "brands": [
+    "Al Rajhi Bank",
+    "Banque Misr",
+    "CIB",
+    "Emirates NBD",
+    "Mashreq"
+   ],
+   "finds": 0,
+   "active": 0,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 0
+  },
+  {
+   "sector": "Payments",
+   "brands": [
+    "Fawry",
+    "InstaPay"
+   ],
+   "finds": 1,
+   "active": 0,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 1
+  },
+  {
+   "sector": "Telecom",
+   "brands": [
+    "Etisalat / e&",
+    "Ooredoo",
+    "Vodafone"
+   ],
+   "finds": 1,
+   "active": 1,
+   "Listed": 0,
+   "High": 1,
+   "Medium": 0,
+   "Low": 0
+  },
+  {
+   "sector": "Delivery & post",
+   "brands": [
+    "Aramex",
+    "Egypt Post",
+    "Emirates Post",
+    "Saudi Post (SPL)",
+    "Talabat"
+   ],
+   "finds": 5,
+   "active": 1,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 3,
+   "Low": 2
+  },
+  {
+   "sector": "Government services",
+   "brands": [
+    "Absher",
+    "Salik"
+   ],
+   "finds": 0,
+   "active": 0,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 0
+  }
+ ],
  "clusters": [],
  "lead_time": {
   "basis": "OpenPhish + Phishing.Database snapshots at every run; same brand; find name = entry host or its parent",
@@ -111,17 +185,17 @@
  },
  "coverage": {
   "unit": "reference entry = host + brand",
-  "listed_fakes": 13,
-  "evaluable": 13,
+  "listed_fakes": 17,
+  "evaluable": 17,
   "covered": 0,
   "uncertain": 0,
   "share": 0.0,
   "ci": [
    0,
-   0.228
+   0.184
   ],
   "exact_host_covered": 0,
-  "exact_host_evaluable": 13,
+  "exact_host_evaluable": 17,
   "exact_host_share": 0.0,
   "fake_domains": 0,
   "fake_domains_covered": 0,
@@ -130,11 +204,11 @@
   "date_only_excluded": 0,
   "already_in_other_baseline": 0,
   "misses": {
-   "brand only inside someone else's site (hacked site or free hosting)": 13
+   "brand only inside someone else's site (hacked site or free hosting)": 17
   },
   "by_feed": {
    "openphish": {
-    "n": 13,
+    "n": 17,
     "covered": 0,
     "uncertain": 0,
     "share": 0.0
@@ -142,7 +216,7 @@
   },
   "by_brand": {
    "Aramex": {
-    "n": 13,
+    "n": 17,
     "covered": 0
    }
   },
@@ -334,12 +408,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 13 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-15",
+   "run_at": "2026-12-15T12:40:57",
+   "mode": "light",
+   "finished_utc": "2026-12-15T13:19:53+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "25",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "16",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "started 20.4 h after its scheduled time | certificate logs: 15 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "full",
+  "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "27/40",
+  "certificate searches": "25/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
