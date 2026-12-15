@@ -68,5 +68,16 @@ BRANDS = [
      "official": ["ooredoo.qa", "ooredoo.com", "ooredoo.om", "ooredoo.com.kw"]},
 ]
 
+# Sector groups used to REPORT results (not used for matching). Brands are grouped by the service customers trust them
+# with, because a fake website copies that service: logins and payments (banks, payment apps), bills and top-ups
+# (telecom), parcel and order fees (delivery and post), fines and official accounts (government). Talabat
+# ("Delivery") joins post and parcel brands: both are delivery services whose scams ask for a fee to release an order.
+SECTOR_GROUP = {"Bank": "Banks", "Payments": "Payments", "Telecom": "Telecom", "Post & delivery": "Delivery & post",
+                "Delivery": "Delivery & post", "Government": "Government services"}
+SECTOR_ORDER = ["Banks", "Payments", "Telecom", "Delivery & post", "Government services"]
+
+def sector_group(sector):
+    return SECTOR_GROUP.get(sector, sector or "Other")
+
 def slug(name):
     return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-").replace("--", "-")

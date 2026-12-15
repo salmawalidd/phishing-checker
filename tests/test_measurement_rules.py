@@ -15,7 +15,7 @@ def rec(test, ok, got=""):
 
 # ---------------------------------------------------------------- A. collection, per-feed baselines, statuses
 shutil.rmtree(P.DATA, ignore_errors=True)
-P.CT_PAUSE = 0
+P.CT_PAUSE = 0; P.CT_RETRY_PAUSE = 0          # no real waiting in tests
 # Parts A–G simulate DAILY runs (one per day): a 24-hour gap is normal there, so the missed-poll limit is widened.
 # Section H/I restore the real limit (9 h) and test the 6-hourly schedule.
 P.MAX_POLL_GAP_H = 30

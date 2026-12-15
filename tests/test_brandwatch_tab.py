@@ -27,7 +27,7 @@ rec("Measures renamed and caveated", all(k in page for k in ("Manual cluster pre
     "not the real-world share", "Raw Brand Impersonation Priority Score points only", "NOT blind to external threat intelligence")), "")
 rec("Download = all finds with readable columns", len(d) == len(pd.read_csv("brandwatch/data/flagged.csv")) and "ct_queries" in d and {"priority", "reasons", "abuse_email", "cluster"} <= set(d.columns), list(d.columns)[:6])
 p2, f2 = app.bw_view("Aramex", "All", "All", "All", "Whole study"); rec("Brand filter", set(pd.read_csv(f2).brand) == {"Aramex"}, len(pd.read_csv(f2)))
-p3, f3 = app.bw_view("All", "Bank", "All", "All", "Whole study"); rec("Sector filter", set(pd.read_csv(f3).sector) == {"Bank"}, set(pd.read_csv(f3).brand))
+p3, f3 = app.bw_view("All", "Banks", "All", "All", "Whole study"); rec("Sector filter", set(pd.read_csv(f3).sector) == {"Bank"} and set(pd.read_csv(f3).sector_group) == {"Banks"}, set(pd.read_csv(f3).brand))
 p4, f4 = app.bw_view("All", "All", "Listed", "All", "Whole study"); rec("Priority filter", set(pd.read_csv(f4).priority) == {"Listed"}, len(pd.read_csv(f4)))
 p5, f5 = app.bw_view("All", "All", "All", "Live website", "Whole study"); rec("Status filter", set(pd.read_csv(f5).dns_status) <= {"live", "hosted"} and len(pd.read_csv(f5)) > 0, set(pd.read_csv(f5).dns_status))
 rec("Platform site shown with its platform", "Site on web.app" in page or "Site on ewp.live" in page, "")
@@ -36,7 +36,8 @@ p7, f7 = app.bw_view("Salik", "All", "Listed", "All", "Whole study"); rec("Empty
 rec("Clusters shown with evidence, framed as a lead", "shared server 45.9.1.10" in page and "name servers + registrar" in page and "not proof of one attacker" in page, "")
 rec("Quality section: renamed measures, intervals, thresholds", all(k in page for k in ("Threat-intelligence lead time", "Reference-feed coverage", "Precision (strict)", "95% CI", "Why listed brand copies were missed", "Precision at each score threshold", "Collection channels")), "")
 rec("Feed rows show collection channel", "certificate log" in page.lower() or "new-domain list" in page.lower(), "")
-rec("Dropdown choices", app.bw_brands()[0] == "All" and "Bank" in app.bw_sectors(), app.bw_sectors())
+rec("Dropdown choices", app.bw_brands()[0] == "All" and app.bw_sectors() == ["All", "Banks", "Payments", "Telecom", "Delivery & post", "Government services"], app.bw_sectors())
+rec("Results by sector panel", all(g in page for g in ("Results by sector", "Banks", "Payments", "Telecom", "Delivery &amp; post", "Government services")), "")
 import datetime as _dt
 # stale data: last finished run 3 days ago -> warning banner
 shutil.copytree("brandwatch/data", "/tmp/bwstale", dirs_exist_ok=True)

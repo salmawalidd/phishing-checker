@@ -456,6 +456,13 @@ def summary(flagged, ref, runs):
         by_brand.append({"brand": b, "sector": g["sector"].iloc[0], "finds": len(g),
                          "active": int(g["dns_status"].isin(["live", "hosted"]).sum()),
                          **{k: int((g["priority"] == k).sum()) for k in ("Listed", "High", "Medium", "Low")}})
+    from .brands import BRANDS as _BR, SECTOR_ORDER as _SO, sector_group as _sg
+    by_sector = []
+    for grp in _SO:
+        g = f[f["sector"].map(_sg) == grp] if len(f) else f
+        by_sector.append({"sector": grp, "brands": sorted(b["brand"] for b in _BR if _sg(b["sector"]) == grp), "finds": len(g),
+                          "active": int(g["dns_status"].isin(["live", "hosted"]).sum()) if len(g) else 0,
+                          **{k: int((g["priority"] == k).sum()) if len(g) else 0 for k in ("Listed", "High", "Medium", "Low")}})
     hcols = [c for c in ("date", "run_at", "mode", "finished_utc", "nrd_ok", "ct_ok", "ct_searches", "ct_status", "ct_arabic_ok", "ct_arabic_searches",
                          "openphish_ok", "phishdb_ok", "google_ok", "google_status", "dns_errors", "notes") if c in runs]
     ra = runs.loc[runs["run_at"] != "", "run_at"] if "run_at" in runs and len(runs) else pd.Series(dtype=str)   # timed runs only
@@ -472,6 +479,7 @@ def summary(flagged, ref, runs):
             "became_live": int((f["became_live"] != "").sum()), "went_inactive": int((f["went_inactive"] != "").sum()),
             "match_types": f["match_type"].value_counts().to_dict(), "channels": channels(f),
             "by_brand": sorted(by_brand, key=lambda x: -x["finds"]),
+            "by_sector": by_sector,
             "clusters": sorted(clusters, key=lambda c: -c["size"])[:20],
             "lead_time": lead_time(f, ref, start), "coverage": coverage(f, ref), "precision": precision(f),
             "cluster_quality": cluster_quality(), "health": runs.tail(14)[hcols].to_dict("records") if len(runs) else [],

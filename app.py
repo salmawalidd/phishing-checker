@@ -1,4 +1,4 @@
-# ShieldMark – web app (bachelor thesis "Cybersecurity in Digital Marketing", GIU 2026)
+# Phishing and Brand Impersonation Checker – web app (bachelor thesis "Cybersecurity in Digital Marketing", GIU 2026)
 # Built from the dashboard notebook (cells E1–E4) + the platform additions (live check, Brand monitor, Check a brand, About).
 # Needs in the same folder: engine_v4.joblib, dataset_v4.csv, common.py, features_v4.py, extract_features.py, live_check.py
 # Optional settings (environment variables): GSB_API_KEY (Google Safe Browsing),
@@ -692,10 +692,11 @@ BW_COLS = ["host", "domain", "platform", "brand", "country", "sector", "keyword"
            "model_score", "model_level", "google_first", "openphish_first", "phishdb_first", "urlscan_uuid",
            "urlscan_verdict", "urlscan_title", "priority", "points", "reasons", "cluster", "cluster_reason"]
 try:
-    from brandwatch.brands import BRANDS as BW_BRANDS
+    from brandwatch.brands import BRANDS as BW_BRANDS, SECTOR_ORDER, sector_group
     from brandwatch.match import decode_idn
 except Exception:
     BW_BRANDS, decode_idn = [], (lambda h: h)
+    SECTOR_ORDER, sector_group = [], (lambda x: x)
 
 def bw_load(force=False):
     """(finds, runs, summary, where) – cached for 10 minutes."""
@@ -727,6 +728,7 @@ def bw_load(force=False):
         f.loc[~f["priority"].isin(PRIOS), "priority"] = "Low"
         for c in ("first_dns_status",):
             if c not in f: f[c] = ""
+        f["sector_group"] = f["sector"].map(sector_group)
         _bw.update(at=_time.time(), data=(f, runs, s, where))
     return (f, runs, s, where)
 
@@ -738,7 +740,7 @@ def _choices(col):
     return ["All"] + (sorted(x for x in f[col].unique() if x) if f is not None and len(f) else [])
 
 def bw_brands():  return _choices("brand")
-def bw_sectors(): return _choices("sector")
+def bw_sectors(): return ["All"] + (SECTOR_ORDER or _choices("sector")[1:])
 
 def _pill(p, pts=""):
     extra = f'<span class="pts">{pts} point{"" if str(pts) in ("1", "-1", "−1") else "s"}</span>' if pts not in ("", None) and p != "Listed" else ""
@@ -793,6 +795,29 @@ def _brand_bars(v):
         out += (f'<div class="bwrow"><span class="bn">{html.escape(b)}</span><span class="bt">{segs}</span>'
                 f'<span class="bv">{int(r["total"])} <em>· {hot} urgent</em></span></div>')
     return out
+
+def _sector_html(v):
+    """Results by sector group – every group is shown, also those with no finds (a zero is a result too)."""
+    groups = SECTOR_ORDER or sorted(v["sector_group"].unique())
+    rows, mx = [], 1
+    for grp in groups:
+        g = v[v["sector_group"] == grp]
+        brands = [b["brand"] for b in BW_BRANDS if sector_group(b["sector"]) == grp]
+        pc = g["priority"].value_counts()
+        rows.append((grp, brands, len(g), pc, int(pc.get("Listed", 0) + pc.get("High", 0)), int(g["dns_status"].isin(ACTIVE).sum()),
+                     g["brand"].value_counts()))
+        mx = max(mx, len(g))
+    body = ""
+    for grp, brands, n, pc, urgent, live, per in rows:
+        segs = "".join(f'<span class="s-{PRIO_CLS[p]}" style="width:{pc.get(p, 0) / mx * 100:.1f}%" title="{p}: {int(pc.get(p, 0))}"></span>'
+                       for p in PRIOS if pc.get(p, 0))
+        who = ", ".join(f"{html.escape(b)}" + (f" <b>{int(per.get(b, 0))}</b>" if per.get(b, 0) else "") for b in brands)
+        body += (f'<tr><td class="sn">{html.escape(grp)}<span>{who}</span></td>'
+                 f'<td class="sbar"><span class="bt">{segs}</span></td><td class="num">{n}</td><td class="num">{urgent}</td>'
+                 f'<td class="num">{live}</td><td class="num">{int(pc.get("Listed", 0))}</td></tr>')
+    return ('<div class="tablewrap"><table class="sectab"><thead><tr><th>Sector and brands watched</th><th>Priority mix</th>'
+            '<th class="num">Suspected copies</th><th class="num">Need review</th><th class="num">Live</th><th class="num">On blocklists</th>'
+            f'</tr></thead><tbody>{body}</tbody></table></div>')
 
 def _count_bars(counts, total, cls="s-brand", hot=None):
     """Simple horizontal bars (label, bar, count), longest first – used by 'Check a brand'."""
@@ -1036,7 +1061,7 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
     last = runs["date"].max()
     v = f
     if brand not in ("All", None):  v = v[v["brand"] == brand]
-    if sector not in ("All", None): v = v[v["sector"] == sector]
+    if sector not in ("All", None): v = v[v["sector_group"] == sector]
     if prio not in ("All", None):   v = v[v["priority"] == prio]
     if status not in ("All", None):
         v = v[v["dns_status"].isin(STATUS_FILTER.get(status, [status]))]
@@ -1099,6 +1124,10 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
             f'<p class="sub">Watching {len(BW_BRANDS)} brands since {html.escape(str(since))} · {len(v)} suspected '
             f'cop{"ies" if len(v) != 1 else "y"}{" in this selection" if scope or days else " found so far"} · each one is a suspect '
             f'until someone checks the evidence</p></div>{health}</div>{kp}'
+            f'<section class="card"><h3>Results by sector</h3><p class="sub">Brands are grouped by the service customers trust them with, '
+            f'because a fake website copies that service: logins and payments (banks, payment apps), bills and top-ups (telecom), '
+            f'parcel and order fees (delivery and post), fines and official accounts (government). The number after a brand is its '
+            f'suspected copies.</p>{_sector_html(v)}</section>'
             f'<div class="grid3"><section class="card"><h3>Priority</h3><p class="sub">All {len(v)} suspected cop{"ies" if len(v) != 1 else "y"}</p>'
             f'<div class="stack">{strip}</div>{prow}</section>'
             f'<section class="card"><h3>Most urgent</h3><p class="sub">Shown as text, so they can’t be opened by accident</p>{urgent}</section>'
@@ -1116,7 +1145,7 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
             f'typical head start on blocklists: {_hrs(med) if med is not None else "–"}.</p>{tech_health}'
             f'{_quality_html(s, runs)}</details></div>')
     out = Path("brand_watch_report.csv")
-    cols = ["priority", "points", "reasons", "host", "brand", "sector", "first_seen", "channels", "ct_queries", "registered", "dns_status",
+    cols = ["priority", "points", "reasons", "host", "brand", "sector_group", "sector", "first_seen", "channels", "ct_queries", "registered", "dns_status",
             "first_dns_status", "became_live", "went_inactive", "mx", "match_type", "intel_status", "google_first",
             "openphish_first", "phishdb_first", "urlscan_verdict", "model_score", "registrar", "abuse_email", "cluster",
             "cluster_reason", "rules_version"]
@@ -1612,7 +1641,7 @@ table.by th,table.by td{font-family:inherit!important;font-variant-numeric:tabul
   .bcbars .bwrow{grid-template-columns:1fr auto;row-gap:6px} .bcbars .bwrow .bt{grid-column:1/-1;grid-row:2}
 }
 
-/* ================= v5 – ShieldMark layout (reference screens, 14 Dec 2026) ================= */
+/* ================= v5 – layout (reference screens, 14 Dec 2026) ================= */
 :root{--ink:#111A2B;--muted:#5B6678;--line:#E1E5EB;--line2:#EEF1F4;--paper:#fff;--bg:#F5F6F8;--brand:#1E3F73;--brand-d:#152F58;
   --high:#C2410C;--focus:#2F6FD6}
 html,body{overflow-x:hidden}
@@ -1832,12 +1861,15 @@ def about_html():
                    f'<td class="num">{int(SHARE[l][1].rstrip("%"))} in 100</td></tr>' for l in LEVELS)
     tech = "".join(f'<tr><td>{l}</td><td class="num">{SHARE[l][0]}</td><td class="num">{SHARE[l][1]}</td></tr>' for l in LEVELS)
     feat = "".join(f'<div class="card feat"><h3><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{t}</h3><p>{d}</p></div>' for k, t, d in [
-        ("Check a link", "Check a link or a list", "Rates how risky a link looks from the address alone. The page is never opened, so checking is safe."),
-        ("Check a brand", "Check a brand", "Enter a brand name and its website to list look-alike websites that exist today."),
-        ("Brand monitor", "Brand monitor", f"Watches newly registered websites for copies of {len(BW_BRANDS)} Egyptian and Gulf brands, every few hours.")])
-    return f"""<div class="about">{page_head("About ShieldMark", "Marketing teams handle links they didn’t write, and scammers copy "
-    "the brands those teams look after. ShieldMark helps with both. It sorts by risk so your team knows what to check first – "
-    "it doesn’t block anything on its own, and a person always makes the final call.")}
+        ("Link Safety", "Branch 1 · Link Safety", "<b>Check one link</b> or <b>Check a list</b> of campaign links. Rates how risky "
+         "a link looks from the address alone. The page is never opened, so checking is safe."),
+        ("Brand Protection", "Branch 2 · Brand Protection", "<b>Brand scan</b> lists look-alike websites of any brand that exist today. "
+         f"<b>Brand monitor</b> watches newly registered websites for copies of {len(BW_BRANDS)} Egyptian and Gulf brands, every few hours."),
+        ("About", "How results are used", "Every result is ranked so your team knows what to check first. Nothing is blocked or "
+         "reported automatically – a person always makes the final call.")])
+    return f"""<div class="about">{page_head("About this tool", "Marketing teams handle links they didn’t write, and scammers copy "
+    "the brands those teams look after. This tool has one branch for each problem: Link Safety for links that come in, and "
+    "Brand Protection for fake websites that use your brand’s name.")}
 <div class="grid3">{feat}</div>
 <section class="card"><h3>The four risk levels</h3><p class="sub">The last column is how many links at each level turned out
 to be phishing in our tests with newer links the checker had never seen.</p>
@@ -1951,101 +1983,114 @@ EXAMPLES = [
 ]
 LABELS = ["Fake login page", "Fake brand page", "University website", "Student portal", "Known scam link"]
 
-ICON = {"Check a link": '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ICON = {"Link Safety": '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+        "Brand Protection": '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+        "Check a link": '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
         "Check a list": '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
         "Check a brand": '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
         "Brand monitor": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
         "About": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'}
+TOP_TABS = ["Link Safety", "Brand Protection", "About"]          # the two branches + About; each branch has its own sub-tabs
 def _icon_css():
     from urllib.parse import quote as _q
     out = ""
-    for k, (name, paths) in enumerate(ICON.items(), 1):
+    for k, name in enumerate(TOP_TABS, 1):
+        paths = ICON[name]
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" '
                f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg>')
-        out += (f'#tabs .tab-container button:nth-of-type({k})::before{{-webkit-mask-image:url("data:image/svg+xml,{_q(svg)}");'
+        out += (f'#tabs>.tab-wrapper .tab-container button:nth-of-type({k})::before{{-webkit-mask-image:url("data:image/svg+xml,{_q(svg)}");'
                 f'mask-image:url("data:image/svg+xml,{_q(svg)}")}}\n')
     return out
 
+CSS += '\n/* two branches: top pills = Link Safety / Brand Protection / About; each branch has underlined sub-tabs */\n#tabs .subtabs{background:transparent!important;border:none!important;position:static!important}\n#tabs .subtabs>.tab-wrapper{position:static!important;transform:none!important;left:auto!important;top:auto!important;margin:14px 0 0!important;\n  border-bottom:1px solid var(--line)!important;padding:0!important}\n#tabs .subtabs .tab-container[role=tablist]{background:transparent!important;border:none!important;border-radius:0!important;padding:0!important;gap:4px!important}\n#tabs .subtabs .tab-container button{border-radius:0!important;padding:9px 14px 10px!important;font-size:14px!important;font-weight:600!important;\n  color:var(--muted)!important;background:transparent!important;border-bottom:2px solid transparent!important;margin-bottom:-1px!important}\n#tabs .subtabs .tab-container button::before{display:none!important}\n#tabs .subtabs>.tab-wrapper{height:auto!important;display:block!important}#tabs .subtabs .tab-container{height:auto!important;border-bottom:none!important}\n#tabs .subtabs .tab-container button[aria-selected=true],#tabs .subtabs .tab-container button.selected{color:var(--brand)!important;\n  background:transparent!important;border-bottom:2px solid var(--brand)!important}\n#tabs .subtabs .tab-container button:not(.selected):hover{color:var(--ink)!important;background:transparent!important}\n#tabs .subtabs .tabitem{padding:26px 0 0!important}\n#tabs>.tabitem{padding-top:26px!important}\n.branch{font-size:12px!important;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)!important;margin:0!important}\n.app-head .name{font-size:17px;white-space:nowrap}\n#tabs>.tab-wrapper{left:auto!important;right:156px!important;transform:none!important}\n@media (max-width:1180px) and (min-width:761px){.app-head .badge{display:none}#tabs>.tab-wrapper{right:0!important}}\n@media (max-width:760px){#tabs>.tab-wrapper{right:auto!important}.app-head .name{font-size:15px;white-space:normal;line-height:1.2}}\n/* results by sector */\ntable.sectab{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}\ntable.sectab,table.sectab tr,table.sectab th,table.sectab td{border-left:0!important;border-right:0!important;border-top:0!important;background:transparent!important}table.sectab{border:0!important}\ntable.sectab th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}\ntable.sectab td{padding:12px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}\ntable.sectab th.num,table.sectab td.num{text-align:right;font-variant-numeric:tabular-nums;width:92px}\ntable.sectab td.sn{font-weight:600;color:var(--ink);width:38%}\ntable.sectab td.sn span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}\ntable.sectab td.sn span b{color:var(--ink)}\ntable.sectab td.sbar .bt{display:flex;height:10px;border-radius:5px;background:var(--line2);overflow:hidden;min-width:80px}\ntable.sectab td.sbar .bt span{height:100%}\n@media (max-width:760px){table.sectab th:nth-child(2),table.sectab td.sbar,table.sectab th:nth-child(6),table.sectab td:nth-child(6){display:none}\n  table.sectab td.sn{width:auto}table.sectab th.num,table.sectab td.num{width:auto}}\n'
 CSS += _icon_css()
 
-with gr.Blocks(title="ShieldMark – fake links and look-alike websites") as demo:
+with gr.Blocks(title="Phishing and Brand Impersonation Checker") as demo:
     gr.HTML(elem_classes="plain", padding=False, value=f"""
     <header class="app-head">
-      <div class="brandline"><span class="mark">{SHIELD}</span><span class="name">ShieldMark</span></div>
+      <div class="brandline"><span class="mark">{SHIELD}</span><span class="name">Phishing and Brand Impersonation Checker</span></div>
       <span class="badge">Research prototype</span>
     </header>""")
 
     with gr.Tabs(elem_id="tabs"):
-        with gr.Tab("Check a link"):
-            gr.HTML(page_head("Check a link", "Got a link from an ad, a comment, a DM or an email? See how risky it looks before "
-                              "you click, share or publish it. Only the address is read – the page is never opened."),
+        with gr.Tab("Link Safety", id="link-safety"):
+            gr.HTML('<p class="branch">Branch 1 · Link Safety – is a link that someone sends your team safe to open, share or publish?</p>',
                     elem_classes="plain", padding=False)
-            with gr.Column(elem_classes="card inputcard"):
-                with gr.Row(elem_id="checkbar", equal_height=True):
-                    url_input = gr.Textbox(show_label=False, placeholder="Paste a link, e.g. https://…", lines=1, max_lines=1,
-                                           container=False, scale=5, autofocus=True)
-                    check_button = gr.Button("Check link", elem_id="checkbtn", scale=1, min_width=120)
-                with gr.Row(elem_classes="under"):
-                    gr.Examples(EXAMPLES, inputs=url_input, example_labels=LABELS, label="Try", elem_id="examples")
-                    live_one = gr.Checkbox(value=True, label=LIVE_LABEL, info=LIVE_INFO, elem_classes="livecheck toggle", elem_id="liveone")
-            result = gr.HTML(EMPTY, elem_classes="plain", padding=False)
+            with gr.Tabs(elem_classes="subtabs", elem_id="sub-links"):
+                with gr.Tab("Check one link"):
+                    gr.HTML(page_head("Check one link", "Got a link from an ad, a comment, a DM or an email? See how risky it looks before "
+                                      "you click, share or publish it. Only the address is read – the page is never opened."),
+                            elem_classes="plain", padding=False)
+                    with gr.Column(elem_classes="card inputcard"):
+                        with gr.Row(elem_id="checkbar", equal_height=True):
+                            url_input = gr.Textbox(show_label=False, placeholder="Paste a link, e.g. https://…", lines=1, max_lines=1,
+                                                   container=False, scale=5, autofocus=True)
+                            check_button = gr.Button("Check link", elem_id="checkbtn", scale=1, min_width=120)
+                        with gr.Row(elem_classes="under"):
+                            gr.Examples(EXAMPLES, inputs=url_input, example_labels=LABELS, label="Try", elem_id="examples")
+                            live_one = gr.Checkbox(value=True, label=LIVE_LABEL, info=LIVE_INFO, elem_classes="livecheck toggle", elem_id="liveone")
+                    result = gr.HTML(EMPTY, elem_classes="plain", padding=False)
 
-        with gr.Tab("Check a list"):
-            gr.HTML(page_head("Check a list", "Check every link in a campaign at once – ad links, comment links, influencer "
-                              "links. Upload a CSV or Excel file with a <b>url</b> column (other columns, such as <b>channel</b>, "
-                              "are kept), or paste one link per line."), elem_classes="plain", padding=False)
-            with gr.Column(elem_classes="card inputcard"):
-                with gr.Row(elem_id="listbox"):
-                    with gr.Column(scale=1):
-                        file_in = gr.File(label="Upload a file (CSV or Excel)", file_types=[".csv", ".xlsx", ".xls"])
-                    with gr.Column(scale=1):
-                        paste_in = gr.Textbox(label="Or paste links, one per line", lines=6, max_lines=12,
-                                              placeholder="https://…\nhttps://…")
-                with gr.Row(elem_id="listctrl", equal_height=True):
-                    group_in = gr.Dropdown(["(none)"], value="(none)", label="Break down results by", scale=2, min_width=160)
-                    live_list = gr.Checkbox(value=True, label="Live check (Google + website age)", elem_classes="livecheck toggle",
-                                            scale=2, elem_id="livelist")
-                    demo_button = gr.Button("Use a sample campaign", elem_id="demobtn", scale=1, min_width=170)
-                    list_button = gr.Button("Check links", elem_id="listbtn", scale=1, min_width=130)
-            with gr.Row(elem_classes="reshrow", equal_height=False):
-                list_head = gr.HTML(elem_classes="plain", padding=False)
-                list_dl = gr.DownloadButton("Download report (Excel)", visible=False, elem_classes="dlbtn", scale=0, min_width=200)
-            summary_out = gr.HTML(LIST_EMPTY, elem_classes="plain", padding=False)
-            alerts_out = gr.HTML(elem_classes="plain", padding=False)
+                with gr.Tab("Check a list"):
+                    gr.HTML(page_head("Check a list", "Check every link in a campaign at once – ad links, comment links, influencer "
+                                      "links. Upload a CSV or Excel file with a <b>url</b> column (other columns, such as <b>channel</b>, "
+                                      "are kept), or paste one link per line."), elem_classes="plain", padding=False)
+                    with gr.Column(elem_classes="card inputcard"):
+                        with gr.Row(elem_id="listbox"):
+                            with gr.Column(scale=1):
+                                file_in = gr.File(label="Upload a file (CSV or Excel)", file_types=[".csv", ".xlsx", ".xls"])
+                            with gr.Column(scale=1):
+                                paste_in = gr.Textbox(label="Or paste links, one per line", lines=6, max_lines=12,
+                                                      placeholder="https://…\nhttps://…")
+                        with gr.Row(elem_id="listctrl", equal_height=True):
+                            group_in = gr.Dropdown(["(none)"], value="(none)", label="Break down results by", scale=2, min_width=160)
+                            live_list = gr.Checkbox(value=True, label="Live check (Google + website age)", elem_classes="livecheck toggle",
+                                                    scale=2, elem_id="livelist")
+                            demo_button = gr.Button("Use a sample campaign", elem_id="demobtn", scale=1, min_width=170)
+                            list_button = gr.Button("Check links", elem_id="listbtn", scale=1, min_width=130)
+                    with gr.Row(elem_classes="reshrow", equal_height=False):
+                        list_head = gr.HTML(elem_classes="plain", padding=False)
+                        list_dl = gr.DownloadButton("Download report (Excel)", visible=False, elem_classes="dlbtn", scale=0, min_width=200)
+                    summary_out = gr.HTML(LIST_EMPTY, elem_classes="plain", padding=False)
+                    alerts_out = gr.HTML(elem_classes="plain", padding=False)
 
-        with gr.Tab("Check a brand"):
-            gr.HTML(page_head("Check a brand", "Is someone copying your brand? Enter your brand name and official website. We look "
-                              "for look-alike websites that exist right now – misspellings, 0 instead of o, your brand plus words "
-                              "like “pay” or “login” – without ever opening them."), elem_classes="plain", padding=False)
-            with gr.Column(elem_classes="card inputcard"):
-                with gr.Row(elem_id="bcbar", equal_height=False):
-                    bc_name = gr.Textbox(label="Brand name", placeholder="e.g. Aramex", scale=2, max_lines=1)
-                    bc_site = gr.Textbox(label="Official website", placeholder="e.g. aramex.com", scale=2, max_lines=1)
-                    bc_btn = gr.Button("Check brand", elem_id="bcbtn", scale=1, min_width=130)
-                with gr.Accordion("More options", open=False, elem_id="bcmore"):
-                    with gr.Row():
-                        bc_extra = gr.Textbox(label="Other names or spellings (comma-separated, optional)", placeholder="e.g. myaramex", max_lines=1)
-                        bc_ar = gr.Textbox(label="Arabic name (optional)", placeholder="e.g. أرامكس", max_lines=1)
-                    bc_ct = gr.Checkbox(value=True, label="Also search new security certificates (finds copies on free website "
-                                        "builders; adds up to a minute)", elem_classes="livecheck toggle")
-            with gr.Row(elem_classes="reshrow", equal_height=False):
-                bc_head = gr.HTML(elem_classes="plain", padding=False)
-                bc_dl = gr.DownloadButton("Download report (Excel)", visible=False, elem_classes="dlbtn", scale=0, min_width=200)
-            bc_out = gr.HTML(BC_EMPTY, elem_classes="plain", padding=False)
-
-        with gr.Tab("Brand monitor"):
-            gr.HTML(page_head("Brand monitor", f"Fake websites copying {len(BW_BRANDS)} Egyptian and Gulf brands, checked every few "
-                              "hours without opening them – ranked so your team knows what to look at first."),
+        with gr.Tab("Brand Protection", id="brand-protection"):
+            gr.HTML('<p class="branch">Branch 2 · Brand Protection – is someone running fake websites in your brand’s name?</p>',
                     elem_classes="plain", padding=False)
-            with gr.Row(elem_id="bwbar"):
-                bw_brand = gr.Dropdown(bw_brands(), value="All", label="Brand", scale=3, min_width=120)
-                bw_sector = gr.Dropdown(bw_sectors(), value="All", label="Sector", scale=3, min_width=120)
-                bw_prio = gr.Dropdown(["All"] + PRIOS, value="All", label="Priority", scale=2, min_width=110)
-                bw_status = gr.Dropdown(["All"] + list(STATUS_FILTER), value="All", label="Website status", scale=3, min_width=140)
-                bw_period = gr.Dropdown(list(PERIODS), value="Whole study", label="Time period", scale=3, min_width=130)
-                bw_refresh = gr.Button("Refresh", elem_id="bwrefresh", scale=1, min_width=90)
-                bw_dl = gr.DownloadButton("Download (Excel)", visible=False, elem_classes="dlbtn", scale=1, min_width=150)
-            bw_out = gr.HTML(elem_classes="plain", padding=False)
+            with gr.Tabs(elem_classes="subtabs", elem_id="sub-brands"):
+                with gr.Tab("Brand scan"):
+                    gr.HTML(page_head("Brand scan", "Is someone copying your brand? Enter your brand name and official website. We look "
+                                      "for look-alike websites that exist right now – misspellings, 0 instead of o, your brand plus words "
+                                      "like “pay” or “login” – without ever opening them."), elem_classes="plain", padding=False)
+                    with gr.Column(elem_classes="card inputcard"):
+                        with gr.Row(elem_id="bcbar", equal_height=False):
+                            bc_name = gr.Textbox(label="Brand name", placeholder="e.g. Aramex", scale=2, max_lines=1)
+                            bc_site = gr.Textbox(label="Official website", placeholder="e.g. aramex.com", scale=2, max_lines=1)
+                            bc_btn = gr.Button("Check brand", elem_id="bcbtn", scale=1, min_width=130)
+                        with gr.Accordion("More options", open=False, elem_id="bcmore"):
+                            with gr.Row():
+                                bc_extra = gr.Textbox(label="Other names or spellings (comma-separated, optional)", placeholder="e.g. myaramex", max_lines=1)
+                                bc_ar = gr.Textbox(label="Arabic name (optional)", placeholder="e.g. أرامكس", max_lines=1)
+                            bc_ct = gr.Checkbox(value=True, label="Also search new security certificates (finds copies on free website "
+                                                "builders; adds up to a minute)", elem_classes="livecheck toggle")
+                    with gr.Row(elem_classes="reshrow", equal_height=False):
+                        bc_head = gr.HTML(elem_classes="plain", padding=False)
+                        bc_dl = gr.DownloadButton("Download report (Excel)", visible=False, elem_classes="dlbtn", scale=0, min_width=200)
+                    bc_out = gr.HTML(BC_EMPTY, elem_classes="plain", padding=False)
+
+                with gr.Tab("Brand monitor"):
+                    gr.HTML(page_head("Brand monitor", f"Fake websites copying {len(BW_BRANDS)} Egyptian and Gulf brands, checked every few "
+                                      "hours without opening them – ranked so your team knows what to look at first."),
+                            elem_classes="plain", padding=False)
+                    with gr.Row(elem_id="bwbar"):
+                        bw_brand = gr.Dropdown(bw_brands(), value="All", label="Brand", scale=3, min_width=120)
+                        bw_sector = gr.Dropdown(bw_sectors(), value="All", label="Sector", scale=3, min_width=120)
+                        bw_prio = gr.Dropdown(["All"] + PRIOS, value="All", label="Priority", scale=2, min_width=110)
+                        bw_status = gr.Dropdown(["All"] + list(STATUS_FILTER), value="All", label="Website status", scale=3, min_width=140)
+                        bw_period = gr.Dropdown(list(PERIODS), value="Whole study", label="Time period", scale=3, min_width=130)
+                        bw_refresh = gr.Button("Refresh", elem_id="bwrefresh", scale=1, min_width=90)
+                        bw_dl = gr.DownloadButton("Download (Excel)", visible=False, elem_classes="dlbtn", scale=1, min_width=150)
+                    bw_out = gr.HTML(elem_classes="plain", padding=False)
 
         with gr.Tab("About"):
             gr.HTML(about_html(), elem_classes="plain", padding=False)
