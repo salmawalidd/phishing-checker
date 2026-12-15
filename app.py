@@ -753,9 +753,9 @@ def _ci(ci):
     return f" (95% CI {ci[0]:.0%}–{ci[1]:.0%})" if ci else ""
 
 def _daily_svg(f, last, start, days=30):
-    """One bar per day since the study started (at least 7 days, at most 30), stacked by priority."""
+    """One bar per study day, from the first run to the latest (at most 30 days), stacked by priority; 0 on days with no finds."""
     end, first = dt.date.fromisoformat(last), dt.date.fromisoformat(start)
-    days = min(days, max(7, (end - first).days + 1))
+    days = max(1, min(days, (end - first).days + 1))
     dates = [(end - dt.timedelta(days=days - 1 - i)).isoformat() for i in range(days)]
     cnt = {d: {p: 0 for p in PRIOS} for d in dates}
     for d, p in zip(f["first_seen"], f["priority"]):
@@ -763,31 +763,29 @@ def _daily_svg(f, last, start, days=30):
             cnt[d][p] += 1
     mx = max([sum(v.values()) for v in cnt.values()] + [1])
     W, H, L, B, T = 480, 210, 26, 24, 34
-    bw = (W - L) / days
+    slot = (W - L) / days
+    bwid = min(slot - 6, 44)
     colors = {"Listed": "#8E1B1B", "High": "#C2410C", "Medium": "#B7791F", "Low": "#AEB8C4"}
-    pre = sum(1 for d in dates if d < start)
-    band = (f'<rect x="{L}" y="{T}" width="{pre * bw:.1f}" height="{H - B - T}" fill="#F1F3F6"/>'
-            f'<text x="{L + pre * bw / 2:.1f}" y="{T + 14}" text-anchor="middle">before the study</text>') if pre else ""
     bars = ""
     for i, d in enumerate(dates):
-        y, tot = H - B, sum(cnt[d].values())
+        y, tot, x0 = H - B, sum(cnt[d].values()), L + i * slot + (slot - bwid) / 2
         for p in PRIOS[::-1]:
             v = cnt[d][p]
             if v:
                 h = v / mx * (H - B - T - 4)
                 y -= h
-                bars += (f'<rect x="{L + i * bw + 2:.1f}" y="{y:.1f}" width="{max(bw - 4, 2):.1f}" height="{h:.1f}" rx="1.5" '
+                bars += (f'<rect x="{x0:.1f}" y="{y:.1f}" width="{bwid:.1f}" height="{h:.1f}" rx="1.5" '
                          f'fill="{colors[p]}"><title>{d}: {v} {p}</title></rect>')
-        if tot:
-            bars += f'<text x="{L + i * bw + bw / 2:.1f}" y="{y - 4:.1f}" text-anchor="middle" style="fill:#111A2B">{tot}</text>'
+        bars += (f'<text x="{L + i * slot + slot / 2:.1f}" y="{y - 4:.1f}" text-anchor="middle" '
+                 f'style="fill:{"#111A2B" if tot else "#9AA6B4"}">{tot}</text>')
     step = 1 if days <= 14 else 7
-    ticks = "".join(f'<text x="{L + i * bw + bw / 2:.1f}" y="{H - 6}" text-anchor="middle">'
+    ticks = "".join(f'<text x="{L + i * slot + slot / 2:.1f}" y="{H - 6}" text-anchor="middle">'
                     f'{dt.date.fromisoformat(dates[i]).strftime("%-d %b")}</text>' for i in range(0, days, step))
     grid = f'<line x1="{L}" x2="{W}" y1="{H - B}" y2="{H - B}" stroke="#D5DCE4"/>'
     legend = "".join(f'<rect x="{L + k * 74}" y="2" width="10" height="10" rx="2" fill="{colors[p]}"/>'
                      f'<text x="{L + k * 74 + 14}" y="11">{p}</text>' for k, p in enumerate(PRIOS))
     return (f'<svg viewBox="0 0 {W} {H}" class="daily" role="img" aria-label="New suspects per day, by priority">'
-            f'{legend}{band}{grid}{bars}{ticks}</svg>')
+            f'{legend}{grid}{bars}{ticks}</svg>')
 
 def _brand_bars(v):
     g = v.groupby("brand")["priority"].value_counts().unstack(fill_value=0).reindex(columns=PRIOS, fill_value=0)
@@ -1143,7 +1141,7 @@ def bw_view(brand="All", sector="All", prio="All", status="All", period="Whole s
             f'<section class="card"><h3>Copies by brand</h3><p class="sub">Coloured by priority</p>{_brand_bars(v)}</section></div>'
             f'<section class="card"><h3>All suspected copies</h3><p class="sub">Most urgent first · click a row to see why it was flagged, '
             f'the evidence and how to report it · nothing is sent automatically</p>{table}{more}</section>'
-            f'<div class="grid2"><section class="card"><h3>New suspects per day</h3><p class="sub">One bar per day: how many new suspected copies were found that day, coloured by priority</p>'
+            f'<div class="grid2"><section class="card"><h3>New suspects per day</h3><p class="sub">One bar per day since the study started: how many new suspected copies were found that day, coloured by priority (0 = none found)</p>'
             f'{_daily_svg(v, last, s.get("study_start") or runs["date"].min())}</section>'
             f'<section class="card"><h3>Linked groups</h3><p class="sub">Suspected copies that may come from the same source: they '
             f'run on the same server, or were registered with the same name servers and registrar within 14 days of each other. '
