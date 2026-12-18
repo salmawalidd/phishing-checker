@@ -1,51 +1,51 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 19,
+   "n": 20,
    "median": 6.3,
-   "p90": 13.659999999999995,
+   "p90": 12.730000000000015,
    "max": 23.9,
    "over_9h": 5
   },
   "phishdb": {
-   "n": 19,
+   "n": 20,
    "median": 6.3,
-   "p90": 13.659999999999995,
+   "p90": 12.730000000000015,
    "max": 23.9,
    "over_9h": 5
   }
  },
- "run_interval_hours": 6.3,
- "runs_full": 4,
- "last_run_at": "2026-12-18T01:01:44",
+ "run_interval_hours": 6.25,
+ "runs_full": 5,
+ "last_run_at": "2026-12-18T07:16:41",
  "updated": "2026-12-18",
- "last_finished_utc": "2026-12-18T01:41:23+00:00",
+ "last_finished_utc": "2026-12-18T07:57:03+00:00",
  "study_start": "2026-12-12",
- "runs": 20,
+ "runs": 21,
  "rules_version": "bw-3.7 (2026-12-13)",
- "finds": 7,
- "new_this_week": 7,
+ "finds": 12,
+ "new_this_week": 12,
  "priority": {
-  "Low": 3,
-  "Medium": 3,
-  "High": 1
+  "Medium": 6,
+  "High": 3,
+  "Low": 3
  },
  "dns_status": {
+  "live": 6,
   "no-dns": 3,
-  "live": 2,
-  "parked": 1,
-  "default-dns": 1
+  "default-dns": 2,
+  "parked": 1
  },
- "active_now": 2,
+ "active_now": 6,
  "listed": 0,
  "became_live": 0,
  "went_inactive": 1,
  "match_types": {
-  "name": 6,
+  "name": 11,
   "typo": 1
  },
  "channels": {
-  "new_domain_list_only": 7,
+  "new_domain_list_only": 12,
   "certificate_logs_only": 0,
   "both": 0,
   "unknown": 0,
@@ -56,12 +56,22 @@
   {
    "brand": "Aramex",
    "sector": "Post & delivery",
-   "finds": 5,
-   "active": 1,
+   "finds": 7,
+   "active": 3,
    "Listed": 0,
    "High": 0,
-   "Medium": 3,
+   "Medium": 5,
    "Low": 2
+  },
+  {
+   "brand": "Al Rajhi Bank",
+   "sector": "Bank",
+   "finds": 2,
+   "active": 2,
+   "Listed": 0,
+   "High": 2,
+   "Medium": 0,
+   "Low": 0
   },
   {
    "brand": "Etisalat / e&",
@@ -82,6 +92,16 @@
    "High": 0,
    "Medium": 0,
    "Low": 1
+  },
+  {
+   "brand": "Vodafone",
+   "sector": "Telecom",
+   "finds": 1,
+   "active": 0,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 1,
+   "Low": 0
   }
  ],
  "by_sector": [
@@ -94,10 +114,10 @@
     "Emirates NBD",
     "Mashreq"
    ],
-   "finds": 0,
-   "active": 0,
+   "finds": 2,
+   "active": 2,
    "Listed": 0,
-   "High": 0,
+   "High": 2,
    "Medium": 0,
    "Low": 0
   },
@@ -121,11 +141,11 @@
     "Ooredoo",
     "Vodafone"
    ],
-   "finds": 1,
+   "finds": 2,
    "active": 1,
    "Listed": 0,
    "High": 1,
-   "Medium": 0,
+   "Medium": 1,
    "Low": 0
   },
   {
@@ -137,11 +157,11 @@
     "Saudi Post (SPL)",
     "Talabat"
    ],
-   "finds": 5,
-   "active": 1,
+   "finds": 7,
+   "active": 3,
    "Listed": 0,
    "High": 0,
-   "Medium": 3,
+   "Medium": 5,
    "Low": 2
   },
   {
@@ -158,7 +178,36 @@
    "Low": 0
   }
  ],
- "clusters": [],
+ "clusters": [
+  {
+   "cluster": "C-DA0E1",
+   "size": 2,
+   "brands": [
+    "Aramex"
+   ],
+   "reason": "shared server 43.164.0.60",
+   "first": "2026-12-12",
+   "last": "2026-12-18",
+   "hosts": [
+    "aramex-au.beer",
+    "aramex-au.yoga"
+   ]
+  },
+  {
+   "cluster": "C-F3AE9",
+   "size": 2,
+   "brands": [
+    "Aramex"
+   ],
+   "reason": "shared registration set-up: name servers + registrar (SevenX LLC)",
+   "first": "2026-12-14",
+   "last": "2026-12-18",
+   "hosts": [
+    "aramex-im.eu.cc",
+    "aramexparw.eu.cc"
+   ]
+  }
+ ],
  "lead_time": {
   "basis": "OpenPhish + Phishing.Database snapshots at every run; same brand; find name = entry host or its parent",
   "unit": "hours",
@@ -229,24 +278,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-14",
-   "run_at": "2026-12-14T01:58:05",
-   "mode": "light",
-   "finished_utc": "2026-12-14T02:37:05+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "25",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "16",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "started 15.7 h after its scheduled time | certificate logs: 15 of 40 searches failed"
-  },
   {
    "date": "2026-12-14",
    "run_at": "2026-12-14T09:12:14",
@@ -480,12 +511,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 8 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-18",
+   "run_at": "2026-12-18T07:16:41",
+   "mode": "full",
+   "finished_utc": "2026-12-18T07:57:03+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "27",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "18",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 13 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "32/40",
+  "certificate searches": "27/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
