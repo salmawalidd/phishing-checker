@@ -35,3 +35,15 @@ date,at,host,brand,obs_status,dns_check,dns_status,ips,ipv6,mx,intel_status
 2026-12-18,2026-12-18T07:55:46,aramex-au.cyou,Aramex,ok,complete,no-dns,,,no,not listed
 2026-12-18,2026-12-18T07:55:46,aramex-im.eu.cc,Aramex,ok,complete,live,172.64.80.1,2606:4700:130:436c:6f75:6466:6c61:7265,no,not listed
 2026-12-18,2026-12-18T07:55:46,aramexpark.com,Aramex,ok,complete,default-dns,192.142.55.233,,no,not listed
+2026-12-19,2026-12-19T09:18:11,streetisanattitude.store,Etisalat / e&,ok,complete,live,23.227.38.70,2620:127:f00f:a::,no,not listed
+2026-12-19,2026-12-19T09:18:11,instapayout.xyz,InstaPay,ok,complete,parked,166.117.53.61;99.83.224.181,,no,not listed
+2026-12-19,2026-12-19T09:18:11,aramex-au.beer,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-19,2026-12-19T09:18:11,aramex-au.beauty,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-19,2026-12-19T09:18:11,aramex-au.cyou,Aramex,ok,complete,no-dns,,,no,not listed
+2026-12-19,2026-12-19T09:18:11,aramex-im.eu.cc,Aramex,ok,complete,live,104.21.84.189;172.67.196.22,2606:4700:3031::6815:54bd;2606:4700:3031::ac43:c416,no,not listed
+2026-12-19,2026-12-19T09:18:11,aramexpark.com,Aramex,ok,complete,default-dns,192.142.55.233,,no,not listed
+2026-12-19,2026-12-19T09:18:11,aramexparw.eu.cc,Aramex,ok,complete,live,192.142.55.233,,no,not listed
+2026-12-19,2026-12-19T09:18:11,vodafonedepartamentocomercial.es,Vodafone,ok,complete,default-dns,2.57.91.91,,yes,not listed
+2026-12-19,2026-12-19T09:18:11,alrajhiorg.org,Al Rajhi Bank,ok,complete,live,198.185.159.144;198.185.159.145;198.49.23.144;198.49.23.145,,yes,not listed
+2026-12-19,2026-12-19T09:18:11,nouraalrajhi.co.uk,Al Rajhi Bank,ok,complete,live,104.21.44.224;172.67.204.36,2606:4700:3030::6815:2ce0;2606:4700:3035::ac43:cc24,yes,not listed
+2026-12-19,2026-12-19T09:18:11,aramex-au.yoga,Aramex,ok,complete,live,43.164.0.60,,no,not listed
