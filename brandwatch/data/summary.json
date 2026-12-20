@@ -1,27 +1,27 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 27,
-   "median": 6.0,
-   "p90": 11.440000000000001,
+   "n": 28,
+   "median": 6.15,
+   "p90": 11.38,
    "max": 23.9,
    "over_9h": 6
   },
   "phishdb": {
-   "n": 27,
-   "median": 6.0,
-   "p90": 11.440000000000001,
+   "n": 28,
+   "median": 6.15,
+   "p90": 11.38,
    "max": 23.9,
    "over_9h": 6
   }
  },
- "run_interval_hours": 6.1,
- "runs_full": 6,
- "last_run_at": "2026-12-19T22:34:52",
- "updated": "2026-12-19",
- "last_finished_utc": "2026-12-19T23:14:21+00:00",
+ "run_interval_hours": 6.15,
+ "runs_full": 7,
+ "last_run_at": "2026-12-20T07:07:43",
+ "updated": "2026-12-20",
+ "last_finished_utc": "2026-12-20T07:46:28+00:00",
  "study_start": "2026-12-12",
- "runs": 28,
+ "runs": 29,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 12,
  "new_this_week": 7,
@@ -280,24 +280,6 @@
  "health": [
   {
    "date": "2026-12-16",
-   "run_at": "2026-12-16T07:42:38",
-   "mode": "light",
-   "finished_utc": "2026-12-16T08:24:40+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "20",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "13",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "started 15.4 h after its scheduled time | certificate logs: 20 of 40 searches failed (3 skipped, time limit)"
-  },
-  {
-   "date": "2026-12-16",
    "run_at": "2026-12-16T14:55:12",
    "mode": "light",
    "finished_utc": "2026-12-16T15:34:54+00:00",
@@ -529,12 +511,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 12 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-20",
+   "run_at": "2026-12-20T07:07:43",
+   "mode": "full",
+   "finished_utc": "2026-12-20T07:46:28+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "36",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "21",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 4 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "28/40",
+  "certificate searches": "36/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
