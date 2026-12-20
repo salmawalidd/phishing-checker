@@ -1,27 +1,27 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 30,
-   "median": 6.15,
-   "p90": 11.26,
+   "n": 31,
+   "median": 6.0,
+   "p90": 11.2,
    "max": 23.9,
    "over_9h": 6
   },
   "phishdb": {
-   "n": 30,
-   "median": 6.15,
-   "p90": 11.26,
+   "n": 31,
+   "median": 6.0,
+   "p90": 11.2,
    "max": 23.9,
    "over_9h": 6
   }
  },
- "run_interval_hours": 6.15,
+ "run_interval_hours": 6.1,
  "runs_full": 7,
- "last_run_at": "2026-12-20T18:53:48",
+ "last_run_at": "2026-12-20T22:53:16",
  "updated": "2026-12-20",
- "last_finished_utc": "2026-12-20T19:33:36+00:00",
+ "last_finished_utc": "2026-12-20T23:25:34+00:00",
  "study_start": "2026-12-12",
- "runs": 31,
+ "runs": 32,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 12,
  "new_this_week": 7,
@@ -280,24 +280,6 @@
  "health": [
   {
    "date": "2026-12-17",
-   "run_at": "2026-12-17T10:37:13",
-   "mode": "light",
-   "finished_utc": "2026-12-17T11:16:27+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "31",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "16",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 9 of 40 searches failed"
-  },
-  {
-   "date": "2026-12-17",
    "run_at": "2026-12-17T16:57:52",
    "mode": "light",
    "finished_utc": "2026-12-17T17:37:22+00:00",
@@ -529,12 +511,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 6 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-20",
+   "run_at": "2026-12-20T22:53:16",
+   "mode": "light",
+   "finished_utc": "2026-12-20T23:25:34+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "38",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "20",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 2 of 40 searches failed"
   }
  ],
  "sources_last_run": {
   "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "34/40",
+  "certificate searches": "38/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
