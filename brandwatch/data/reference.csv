@@ -292,3 +292,7 @@ aramex.track-qc.com,track-qc.com,Aramex,openphish,2026-12-18,2026-12-18T01:40:07
 aramex.track-qm.com,track-qm.com,Aramex,openphish,2026-12-18,2026-12-18T01:40:07,no,2026-12-17,2026-12-17T17:36:20,no,,8.1,https://aramex.track-qm.com/
 aramex.track-qb.com,track-qb.com,Aramex,openphish,2026-12-18,2026-12-18T01:40:07,no,2026-12-17,2026-12-17T17:36:20,no,,8.1,https://aramex.track-qb.com/
 aramex.track-wq.com,track-wq.com,Aramex,openphish,2026-12-18,2026-12-18T01:40:07,no,2026-12-17,2026-12-17T17:36:20,no,,8.1,https://aramex.track-wq.com/
+aramex.track-wg.com,track-wg.com,Aramex,openphish,2026-12-21,2026-12-21T20:03:13,no,2026-12-21,2026-12-21T10:23:51,yes,missed_poll,9.7,https://aramex.track-wg.com/
+aramex.track-wh.com,track-wh.com,Aramex,openphish,2026-12-21,2026-12-21T20:03:13,no,2026-12-21,2026-12-21T10:23:51,yes,missed_poll,9.7,https://aramex.track-wh.com/
+aramex.track-ws.com,track-ws.com,Aramex,openphish,2026-12-21,2026-12-21T20:03:13,no,2026-12-21,2026-12-21T10:23:51,yes,missed_poll,9.7,https://aramex.track-ws.com/
+aramex.track-wd.com,track-wd.com,Aramex,openphish,2026-12-21,2026-12-21T20:03:13,no,2026-12-21,2026-12-21T10:23:51,yes,missed_poll,9.7,https://aramex.track-wd.com/
