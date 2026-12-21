@@ -1,45 +1,45 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 31,
-   "median": 6.0,
-   "p90": 11.2,
+   "n": 32,
+   "median": 6.15,
+   "p90": 11.18,
    "max": 23.9,
-   "over_9h": 6
+   "over_9h": 7
   },
   "phishdb": {
-   "n": 31,
-   "median": 6.0,
-   "p90": 11.2,
+   "n": 32,
+   "median": 6.15,
+   "p90": 11.18,
    "max": 23.9,
-   "over_9h": 6
+   "over_9h": 7
   }
  },
- "run_interval_hours": 6.1,
- "runs_full": 7,
- "last_run_at": "2026-12-20T22:53:16",
- "updated": "2026-12-20",
- "last_finished_utc": "2026-12-20T23:25:34+00:00",
+ "run_interval_hours": 6.15,
+ "runs_full": 8,
+ "last_run_at": "2026-12-21T09:45:01",
+ "updated": "2026-12-21",
+ "last_finished_utc": "2026-12-21T10:24:37+00:00",
  "study_start": "2026-12-12",
- "runs": 32,
+ "runs": 33,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 12,
- "new_this_week": 7,
+ "new_this_week": 5,
  "priority": {
-  "Medium": 6,
-  "High": 3,
-  "Low": 3
+  "Medium": 5,
+  "Low": 4,
+  "High": 3
  },
  "dns_status": {
-  "live": 6,
-  "no-dns": 3,
+  "live": 5,
+  "no-dns": 4,
   "default-dns": 2,
   "parked": 1
  },
- "active_now": 6,
+ "active_now": 5,
  "listed": 0,
  "became_live": 0,
- "went_inactive": 1,
+ "went_inactive": 2,
  "match_types": {
   "name": 11,
   "typo": 1
@@ -57,11 +57,11 @@
    "brand": "Aramex",
    "sector": "Post & delivery",
    "finds": 7,
-   "active": 3,
+   "active": 2,
    "Listed": 0,
    "High": 0,
-   "Medium": 5,
-   "Low": 2
+   "Medium": 4,
+   "Low": 3
   },
   {
    "brand": "Al Rajhi Bank",
@@ -158,11 +158,11 @@
     "Talabat"
    ],
    "finds": 7,
-   "active": 3,
+   "active": 2,
    "Listed": 0,
    "High": 0,
-   "Medium": 5,
-   "Low": 2
+   "Medium": 4,
+   "Low": 3
   },
   {
    "sector": "Government services",
@@ -278,24 +278,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-17",
-   "run_at": "2026-12-17T16:57:52",
-   "mode": "light",
-   "finished_utc": "2026-12-17T17:37:22+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "28",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "16",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 12 of 40 searches failed"
-  },
   {
    "date": "2026-12-18",
    "run_at": "2026-12-18T01:01:44",
@@ -529,12 +511,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 2 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-21",
+   "run_at": "2026-12-21T09:45:01",
+   "mode": "full",
+   "finished_utc": "2026-12-21T10:24:37+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "29",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "20",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 11 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "38/40",
+  "certificate searches": "29/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
