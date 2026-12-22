@@ -1,9 +1,9 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 35,
-   "median": 6.3,
-   "p90": 11.12,
+   "n": 36,
+   "median": 6.4,
+   "p90": 11.1,
    "max": 23.9,
    "over_9h": 8
   },
@@ -15,13 +15,13 @@
    "over_9h": 8
   }
  },
- "run_interval_hours": 6.3,
+ "run_interval_hours": 6.35,
  "runs_full": 9,
- "last_run_at": "2026-12-22T09:36:20",
+ "last_run_at": "2026-12-22T17:16:30",
  "updated": "2026-12-22",
- "last_finished_utc": "2026-12-22T10:13:15+00:00",
+ "last_finished_utc": "2026-12-22T17:52:48+00:00",
  "study_start": "2026-12-12",
- "runs": 36,
+ "runs": 37,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 12,
  "new_this_week": 5,
@@ -280,24 +280,6 @@
  "health": [
   {
    "date": "2026-12-18",
-   "run_at": "2026-12-18T19:18:35",
-   "mode": "light",
-   "finished_utc": "2026-12-18T19:54:22+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "35",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "19",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 5 of 40 searches failed"
-  },
-  {
-   "date": "2026-12-18",
    "run_at": "2026-12-18T23:07:42",
    "mode": "light",
    "finished_utc": "2026-12-18T23:47:48+00:00",
@@ -529,12 +511,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 5 of 40 searches failed | Phishing.Database not available (HTTP 404)"
+  },
+  {
+   "date": "2026-12-22",
+   "run_at": "2026-12-22T17:16:30",
+   "mode": "light",
+   "finished_utc": "2026-12-22T17:52:48+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "34",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "18",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "no",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 6 of 40 searches failed | Phishing.Database not available (HTTP 404)"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "full",
+  "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "35/40",
+  "certificate searches": "34/40",
   "OpenPhish": "full",
   "Phishing.Database": "unavailable",
   "Google Safe Browsing": "full"
