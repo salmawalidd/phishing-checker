@@ -1,9 +1,9 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 33,
+   "n": 34,
    "median": 6.3,
-   "p90": 11.16,
+   "p90": 11.139999999999999,
    "max": 23.9,
    "over_9h": 8
   },
@@ -15,13 +15,13 @@
    "over_9h": 8
   }
  },
- "run_interval_hours": 6.2,
+ "run_interval_hours": 6.25,
  "runs_full": 8,
- "last_run_at": "2026-12-21T19:30:30",
- "updated": "2026-12-21",
- "last_finished_utc": "2026-12-21T20:04:16+00:00",
+ "last_run_at": "2026-12-22T01:54:33",
+ "updated": "2026-12-22",
+ "last_finished_utc": "2026-12-22T02:33:30+00:00",
  "study_start": "2026-12-12",
- "runs": 34,
+ "runs": 35,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 12,
  "new_this_week": 5,
@@ -280,24 +280,6 @@
  "health": [
   {
    "date": "2026-12-18",
-   "run_at": "2026-12-18T07:16:41",
-   "mode": "full",
-   "finished_utc": "2026-12-18T07:57:03+00:00",
-   "nrd_ok": "yes",
-   "ct_ok": "27",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "18",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 13 of 40 searches failed"
-  },
-  {
-   "date": "2026-12-18",
    "run_at": "2026-12-18T14:26:53",
    "mode": "light",
    "finished_utc": "2026-12-18T15:09:18+00:00",
@@ -529,14 +511,32 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 4 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-22",
+   "run_at": "2026-12-22T01:54:33",
+   "mode": "light",
+   "finished_utc": "2026-12-22T02:33:30+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "35",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "20",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "no",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 5 of 40 searches failed | Phishing.Database not available (HTTP 404)"
   }
  ],
  "sources_last_run": {
   "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "36/40",
+  "certificate searches": "35/40",
   "OpenPhish": "full",
-  "Phishing.Database": "full",
+  "Phishing.Database": "unavailable",
   "Google Safe Browsing": "full"
  }
 }
