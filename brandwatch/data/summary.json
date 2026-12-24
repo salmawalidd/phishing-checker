@@ -1,11 +1,11 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 40,
-   "median": 6.4,
-   "p90": 11.26,
+   "n": 41,
+   "median": 6.5,
+   "p90": 11.4,
    "max": 23.9,
-   "over_9h": 9
+   "over_9h": 10
   },
   "phishdb": {
    "n": 33,
@@ -15,13 +15,13 @@
    "over_9h": 8
   }
  },
- "run_interval_hours": 6.35,
+ "run_interval_hours": 6.4,
  "runs_full": 9,
- "last_run_at": "2026-12-23T23:33:17",
- "updated": "2026-12-23",
- "last_finished_utc": "2026-12-24T00:12:50+00:00",
+ "last_run_at": "2026-12-24T10:57:47",
+ "updated": "2026-12-24",
+ "last_finished_utc": "2026-12-24T11:36:51+00:00",
  "study_start": "2026-12-12",
- "runs": 41,
+ "runs": 42,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 12,
  "new_this_week": 5,
@@ -279,24 +279,6 @@
  },
  "health": [
   {
-   "date": "2026-12-19",
-   "run_at": "2026-12-19T22:34:52",
-   "mode": "light",
-   "finished_utc": "2026-12-19T23:14:21+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "28",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "16",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 12 of 40 searches failed"
-  },
-  {
    "date": "2026-12-20",
    "run_at": "2026-12-20T07:07:43",
    "mode": "full",
@@ -529,12 +511,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 11 of 40 searches failed | Phishing.Database not available (HTTP 404)"
+  },
+  {
+   "date": "2026-12-24",
+   "run_at": "2026-12-24T10:57:47",
+   "mode": "light",
+   "finished_utc": "2026-12-24T11:36:51+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "19",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "8",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "no",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 21 of 40 searches failed | Phishing.Database not available (HTTP 404)"
   }
  ],
  "sources_last_run": {
   "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "29/40",
+  "certificate searches": "19/40",
   "OpenPhish": "full",
   "Phishing.Database": "unavailable",
   "Google Safe Browsing": "full"
