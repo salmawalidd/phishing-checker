@@ -1,9 +1,9 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 46,
-   "median": 6.4,
-   "p90": 11.600000000000001,
+   "n": 47,
+   "median": 6.3,
+   "p90": 11.56,
    "max": 23.9,
    "over_9h": 11
   },
@@ -15,13 +15,13 @@
    "over_9h": 8
   }
  },
- "run_interval_hours": 6.35,
+ "run_interval_hours": 6.3,
  "runs_full": 10,
- "last_run_at": "2026-12-25T17:57:34",
+ "last_run_at": "2026-12-25T23:14:07",
  "updated": "2026-12-25",
- "last_finished_utc": "2026-12-25T18:36:29+00:00",
+ "last_finished_utc": "2026-12-25T23:53:07+00:00",
  "study_start": "2026-12-12",
- "runs": 47,
+ "runs": 48,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 15,
  "new_this_week": 3,
@@ -289,24 +289,6 @@
  },
  "health": [
   {
-   "date": "2026-12-21",
-   "run_at": "2026-12-21T19:30:30",
-   "mode": "light",
-   "finished_utc": "2026-12-21T20:04:16+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "36",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "20",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 4 of 40 searches failed"
-  },
-  {
    "date": "2026-12-22",
    "run_at": "2026-12-22T01:54:33",
    "mode": "light",
@@ -539,12 +521,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 10 of 40 searches failed | Phishing.Database not available (HTTP 404)"
+  },
+  {
+   "date": "2026-12-25",
+   "run_at": "2026-12-25T23:14:07",
+   "mode": "light",
+   "finished_utc": "2026-12-25T23:53:07+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "20",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "14",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "no",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 20 of 40 searches failed | Phishing.Database not available (HTTP 404)"
   }
  ],
  "sources_last_run": {
   "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "30/40",
+  "certificate searches": "20/40",
   "OpenPhish": "full",
   "Phishing.Database": "unavailable",
   "Google Safe Browsing": "full"

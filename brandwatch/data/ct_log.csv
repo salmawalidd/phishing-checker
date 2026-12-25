@@ -2921,3 +2921,72 @@ date,run_at,slot,rules_version,keyword,script,attempt,ok,rows,newest_logged,olde
 2026-12-25,2026-12-25T17:57:34,2,bw-3.7 (2026-12-13),xn--mgbp7cczid,arabic,3,no,0,,,,,,0,crt.sh failed for 'xn--mgbp7cczid' (HTTP 502)
 2026-12-25,2026-12-25T17:57:34,2,bw-3.7 (2026-12-13),xn--mgbaadi7c1hob,arabic,3,yes,0,,,0,,0,0,
 2026-12-25,2026-12-25T17:57:34,2,bw-3.7 (2026-12-13),xn--kgbeadi7c1hob,arabic,3,no,0,,,,,,0,crt.sh failed for 'xn--kgbeadi7c1hob' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),etisalat,latin,1,no,0,,,,,,0,crt.sh failed for 'etisalat' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),etisalat,latin,2,no,0,,,,,,0,crt.sh failed for 'etisalat' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),fawry,latin,1,no,0,,,,,,0,crt.sh failed for 'fawry' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),fawry,latin,2,no,0,,,,,,0,crt.sh failed for 'fawry' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),instapay,latin,1,no,0,,,,,,0,crt.sh failed for 'instapay' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),instapay,latin,2,no,0,,,,,,0,crt.sh failed for 'instapay' (HTTP 404)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),cibeg,latin,1,yes,25,,,0,2026-10-14T00:00:00,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),cibegypt,latin,1,no,0,,,,,,0,crt.sh failed for 'cibegypt' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),cibegypt,latin,2,no,0,,,,,,0,crt.sh failed for 'cibegypt' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),banquemisr,latin,1,yes,23,,,0,2026-10-02T00:34:55,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),egyptpost,latin,1,no,0,,,,,,0,crt.sh failed for 'egyptpost' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),egyptpost,latin,2,no,0,,,,,,0,crt.sh failed for 'egyptpost' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),talabat,latin,1,no,0,,,,,,0,crt.sh failed for 'talabat' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),talabat,latin,2,no,0,,,,,,0,crt.sh failed for 'talabat' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),aramex,latin,1,no,0,,,,,,0,crt.sh failed for 'aramex' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),aramex,latin,2,yes,215,,,0,2026-10-14T20:51:15,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),emiratespost,latin,1,no,0,,,,,,0,crt.sh failed for 'emiratespost' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),emiratespost,latin,2,yes,31,,,0,2026-10-13T22:59:57,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),splonline,latin,1,no,0,,,,,,0,crt.sh failed for 'splonline' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),splonline,latin,2,no,0,,,,,,0,crt.sh failed for 'splonline' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),saudipost,latin,1,no,0,,,,,,0,crt.sh failed for 'saudipost' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),saudipost,latin,2,no,0,,,,,,0,crt.sh failed for 'saudipost' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),emiratesnbd,latin,1,yes,77,,,0,2026-10-14T11:50:32,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),alrajhi,latin,1,no,0,,,,,,0,crt.sh failed for 'alrajhi' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),alrajhi,latin,2,no,0,,,,,,0,crt.sh failed for 'alrajhi' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),mashreq,latin,1,no,0,,,,,,0,crt.sh failed for 'mashreq' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),mashreq,latin,2,no,0,,,,,,0,crt.sh failed for 'mashreq' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),absher,latin,1,no,0,,,,,,0,crt.sh failed for 'absher' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),absher,latin,2,no,0,,,,,,0,crt.sh failed for 'absher' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),salik,latin,1,yes,180,,,0,2026-10-14T08:55:13,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),ooredoo,latin,1,no,0,,,,,,0,crt.sh failed for 'ooredoo' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),ooredoo,latin,2,no,0,,,,,,0,crt.sh failed for 'ooredoo' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbp7cczid,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbaadi7c1hob,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--mgbaadi7c1hob' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbaadi7c1hob,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn--mgbaadi7c1hob' (HTTP 404)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--kgbeadi7c1hob,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--kgbeadi7c1hob' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--kgbeadi7c1hob,arabic,2,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbaaacno0aq9ojdfbt6b4af,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--mgbaaacno0aq9ojdfbt6b4af' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbaaacno0aq9ojdfbt6b4af,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn--mgbaaacno0aq9ojdfbt6b4af' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn-----btdbabcss7at4slaegbv2c7ag,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--ngbsl9cke,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--ngbsl9cke' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--ngbsl9cke,arabic,2,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----0mc2ap2ene,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn----0mc2ap2ene' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----0mc2ap2ene,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn----0mc2ap2ene' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbac2ajc1a9iek5cg,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--mgbac2ajc1a9iek5cg' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbac2ajc1a9iek5cg,arabic,2,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----ymcbc9ald5a3kfl9ch,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--ngbofbt9g7a,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--ngbofbt9g7a' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--ngbofbt9g7a,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn--ngbofbt9g7a' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----0mcvhcx5ipb,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn----0mcvhcx5ipb' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----0mcvhcx5ipb,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn----0mcvhcx5ipb' (HTTP 404)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--igbi3aj3fl,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgba3aj3fl,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--kgbdbabq4ape1qma9c,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--kgbdbabq4ape1qma9c' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--kgbdbabq4ape1qma9c,arabic,2,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----vmcfbabt8arf0sna3d,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbac2abjq2cxfe0csh,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--mgbac2abjq2cxfe0csh' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbac2abjq2cxfe0csh,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn--mgbac2abjq2cxfe0csh' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn----ymcbc9ackt8c2ff4cti,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--kgbdbaafn4bp9d6gifx2a3af,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--kgbdbaafn4bp9d6gifx2a3af' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--kgbdbaafn4bp9d6gifx2a3af,arabic,2,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn-----4sdhbacgq5cs3f6hkf1a6a6ag,arabic,1,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbaper7iyb,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--mgbaper7iyb' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--mgbaper7iyb,arabic,2,yes,0,,,0,,0,0,
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--igbyf5gck,arabic,1,no,0,,,,,,0,crt.sh failed for 'xn--igbyf5gck' (HTTP 404)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),xn--igbyf5gck,arabic,2,no,0,,,,,,0,crt.sh failed for 'xn--igbyf5gck' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),vodafone,latin,1,no,0,,,,,,0,crt.sh failed for 'vodafone' (HTTP 502)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),vodafone,latin,2,no,0,,,,,,0,crt.sh failed for 'vodafone' (ReadTimeout)
+2026-12-25,2026-12-25T23:14:07,3,bw-3.7 (2026-12-13),etisalat,latin,3,no,0,,,,,,0,crt.sh failed for 'etisalat' (HTTP 502)
