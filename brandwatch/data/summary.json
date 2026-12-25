@@ -1,9 +1,9 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 44,
-   "median": 6.6,
-   "p90": 11.680000000000001,
+   "n": 45,
+   "median": 6.5,
+   "p90": 11.64,
    "max": 23.9,
    "over_9h": 11
   },
@@ -15,37 +15,37 @@
    "over_9h": 8
   }
  },
- "run_interval_hours": 6.550000000000001,
- "runs_full": 9,
- "last_run_at": "2026-12-25T11:08:42",
+ "run_interval_hours": 6.4,
+ "runs_full": 10,
+ "last_run_at": "2026-12-25T11:48:32",
  "updated": "2026-12-25",
- "last_finished_utc": "2026-12-25T11:47:39+00:00",
+ "last_finished_utc": "2026-12-25T12:27:29+00:00",
  "study_start": "2026-12-12",
- "runs": 45,
+ "runs": 46,
  "rules_version": "bw-3.7 (2026-12-13)",
- "finds": 12,
- "new_this_week": 0,
+ "finds": 15,
+ "new_this_week": 3,
  "priority": {
-  "Medium": 5,
-  "Low": 4,
-  "High": 3
+  "Medium": 6,
+  "Low": 5,
+  "High": 4
  },
  "dns_status": {
-  "live": 5,
-  "no-dns": 4,
-  "default-dns": 2,
-  "parked": 1
+  "live": 6,
+  "no-dns": 5,
+  "parked": 2,
+  "default-dns": 2
  },
- "active_now": 5,
+ "active_now": 6,
  "listed": 0,
  "became_live": 0,
  "went_inactive": 2,
  "match_types": {
-  "name": 11,
+  "name": 14,
   "typo": 1
  },
  "channels": {
-  "new_domain_list_only": 12,
+  "new_domain_list_only": 15,
   "certificate_logs_only": 0,
   "both": 0,
   "unknown": 0,
@@ -62,6 +62,16 @@
    "High": 0,
    "Medium": 4,
    "Low": 3
+  },
+  {
+   "brand": "InstaPay",
+   "sector": "Payments",
+   "finds": 3,
+   "active": 0,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 1,
+   "Low": 2
   },
   {
    "brand": "Al Rajhi Bank",
@@ -84,14 +94,14 @@
    "Low": 0
   },
   {
-   "brand": "InstaPay",
-   "sector": "Payments",
+   "brand": "Salik",
+   "sector": "Government",
    "finds": 1,
-   "active": 0,
+   "active": 1,
    "Listed": 0,
-   "High": 0,
+   "High": 1,
    "Medium": 0,
-   "Low": 1
+   "Low": 0
   },
   {
    "brand": "Vodafone",
@@ -127,12 +137,12 @@
     "Fawry",
     "InstaPay"
    ],
-   "finds": 1,
+   "finds": 3,
    "active": 0,
    "Listed": 0,
    "High": 0,
-   "Medium": 0,
-   "Low": 1
+   "Medium": 1,
+   "Low": 2
   },
   {
    "sector": "Telecom",
@@ -170,10 +180,10 @@
     "Absher",
     "Salik"
    ],
-   "finds": 0,
-   "active": 0,
+   "finds": 1,
+   "active": 1,
    "Listed": 0,
-   "High": 0,
+   "High": 1,
    "Medium": 0,
    "Low": 0
   }
@@ -234,17 +244,17 @@
  },
  "coverage": {
   "unit": "reference entry = host + brand",
-  "listed_fakes": 46,
-  "evaluable": 46,
+  "listed_fakes": 48,
+  "evaluable": 48,
   "covered": 0,
   "uncertain": 0,
   "share": 0.0,
   "ci": [
    0,
-   0.077
+   0.074
   ],
   "exact_host_covered": 0,
-  "exact_host_evaluable": 46,
+  "exact_host_evaluable": 48,
   "exact_host_share": 0.0,
   "fake_domains": 0,
   "fake_domains_covered": 0,
@@ -253,11 +263,11 @@
   "date_only_excluded": 0,
   "already_in_other_baseline": 0,
   "misses": {
-   "brand only inside someone else's site (hacked site or free hosting)": 46
+   "brand only inside someone else's site (hacked site or free hosting)": 48
   },
   "by_feed": {
    "openphish": {
-    "n": 46,
+    "n": 48,
     "covered": 0,
     "uncertain": 0,
     "share": 0.0
@@ -265,7 +275,7 @@
   },
   "by_brand": {
    "Aramex": {
-    "n": 46,
+    "n": 48,
     "covered": 0
    }
   },
@@ -278,24 +288,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-20",
-   "run_at": "2026-12-20T22:53:16",
-   "mode": "light",
-   "finished_utc": "2026-12-20T23:25:34+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "38",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "20",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 2 of 40 searches failed"
-  },
   {
    "date": "2026-12-21",
    "run_at": "2026-12-21T09:45:01",
@@ -529,12 +521,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 8 of 40 searches failed | Phishing.Database not available (HTTP 404)"
+  },
+  {
+   "date": "2026-12-25",
+   "run_at": "2026-12-25T11:48:32",
+   "mode": "full",
+   "finished_utc": "2026-12-25T12:27:29+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "25",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "17",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "no",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "started 7.5 h after its scheduled time | certificate logs: 15 of 40 searches failed | Phishing.Database not available (HTTP 404)"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "32/40",
+  "certificate searches": "25/40",
   "OpenPhish": "full",
   "Phishing.Database": "unavailable",
   "Google Safe Browsing": "full"
