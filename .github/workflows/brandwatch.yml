@@ -52,6 +52,10 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                 # the LATEST main when the job starts, not the commit from when the run was
+                                    # created: a run that waited in the queue behind another one would otherwise
+                                    # start from old data files and fail to save (rebase conflict, 21-24 Dec)
 
       - uses: actions/setup-python@v5
         with:
