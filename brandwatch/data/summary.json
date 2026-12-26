@@ -1,9 +1,9 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 48,
-   "median": 6.4,
-   "p90": 11.520000000000001,
+   "n": 49,
+   "median": 6.3,
+   "p90": 11.480000000000002,
    "max": 23.9,
    "over_9h": 12
   },
@@ -15,13 +15,13 @@
    "over_9h": 8
   }
  },
- "run_interval_hours": 6.35,
- "runs_full": 10,
- "last_run_at": "2026-12-26T10:38:57",
+ "run_interval_hours": 6.3,
+ "runs_full": 11,
+ "last_run_at": "2026-12-26T11:18:24",
  "updated": "2026-12-26",
- "last_finished_utc": "2026-12-26T11:17:30+00:00",
+ "last_finished_utc": "2026-12-26T11:57:47+00:00",
  "study_start": "2026-12-12",
- "runs": 49,
+ "runs": 50,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 15,
  "new_this_week": 3,
@@ -290,24 +290,6 @@
  "health": [
   {
    "date": "2026-12-22",
-   "run_at": "2026-12-22T09:36:20",
-   "mode": "full",
-   "finished_utc": "2026-12-22T10:13:15+00:00",
-   "nrd_ok": "yes",
-   "ct_ok": "35",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "19",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "no",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 5 of 40 searches failed | Phishing.Database not available (HTTP 404)"
-  },
-  {
-   "date": "2026-12-22",
    "run_at": "2026-12-22T17:16:30",
    "mode": "light",
    "finished_utc": "2026-12-22T17:52:48+00:00",
@@ -539,12 +521,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 15 of 40 searches failed | Phishing.Database not available (HTTP 404)"
+  },
+  {
+   "date": "2026-12-26",
+   "run_at": "2026-12-26T11:18:24",
+   "mode": "full",
+   "finished_utc": "2026-12-26T11:57:47+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "29",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "17",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "no",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "started 7.0 h after its scheduled time | certificate logs: 11 of 40 searches failed | Phishing.Database not available (HTTP 404)"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "25/40",
+  "certificate searches": "29/40",
   "OpenPhish": "full",
   "Phishing.Database": "unavailable",
   "Google Safe Browsing": "full"
