@@ -93,7 +93,11 @@ def fetch_ct(keyword, since, latin=True):
 # 3) Reference phishing lists – NOT used to collect or match candidate websites. They are used separately to record
 #    threat-intelligence status (the "Listed" level, triage) and to evaluate Brand Watch (lead time, coverage).
 OPENPHISH_URL = "https://openphish.com/feed.txt"
-PHISHDB_URL = "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-links-ACTIVE.txt"
+# The project's official download address (its README, "File Sources"). The old GitHub raw copy under
+# mitchellkrogza/Phishing.Database answers HTTP 404 since 22 Dec 2026; it stays as a fallback in case it returns.
+PHISHDB_URLS = ["https://phish.co.za/latest/phishing-links-ACTIVE.txt",
+                "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-links-ACTIVE.txt"]
+PHISHDB_URL = PHISHDB_URLS[0]
 
 def _urls(text):
     out = []
@@ -119,9 +123,14 @@ def fetch_openphish():
         return [], False, f"OpenPhish not available ({e})"
 
 def fetch_phishdb():
-    try:
-        r = _get(PHISHDB_URL, timeout=180)
-        u = _urls(r.text)
-        return u, bool(u), f"{len(u):,} Phishing.Database links"
-    except Exception as e:
-        return [], False, f"Phishing.Database not available ({e})"
+    errors = []
+    for url in PHISHDB_URLS:                                 # official address first, then the GitHub copy
+        try:
+            r = _get(url, timeout=180)
+            u = _urls(r.text)
+            if u:
+                return u, True, f"{len(u):,} Phishing.Database links"
+            errors.append("empty list")
+        except Exception as e:
+            errors.append(str(e))
+    return [], False, f"Phishing.Database not available ({'; '.join(errors)})"
