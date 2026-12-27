@@ -317,3 +317,6 @@ aramex.track-ej.com,track-ej.com,Aramex,openphish,2026-12-27,2026-12-27T14:39:14
 aramex.track-ey.com,track-ey.com,Aramex,openphish,2026-12-27,2026-12-27T14:39:14,no,2026-12-27,2026-12-27T07:17:13,no,,7.4,https://aramex.track-ey.com/
 aramex.track-ew.com,track-ew.com,Aramex,openphish,2026-12-27,2026-12-27T14:39:14,no,2026-12-27,2026-12-27T07:17:13,no,,7.4,https://aramex.track-ew.com/
 aramex.track-eb.com,track-eb.com,Aramex,openphish,2026-12-27,2026-12-27T14:39:14,no,2026-12-27,2026-12-27T07:17:13,no,,7.4,https://aramex.track-eb.com/
+absher-ksa-sa.com,absher-ksa-sa.com,Absher,phishdb,2026-12-27,2026-12-27T23:57:08,no,2026-12-21,2026-12-21T20:03:19,yes,failed_poll,147.9,http://absher-ksa-sa.com/abshar.sa/portal/form1.html
+activacion.vodafone-was.es,vodafone-was.es,Vodafone,phishdb,2026-12-27,2026-12-27T23:57:08,no,2026-12-21,2026-12-21T20:03:19,yes,failed_poll,147.9,http://activacion.vodafone-was.es/index.php
+ae-emir-atespost.pw,ae-emir-atespost.pw,Emirates Post,phishdb,2026-12-27,2026-12-27T23:57:08,no,2026-12-21,2026-12-21T20:03:19,yes,failed_poll,147.9,http://ae-emir-atespost.pw
