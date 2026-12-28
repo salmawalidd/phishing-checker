@@ -320,3 +320,6 @@ aramex.track-eb.com,track-eb.com,Aramex,openphish,2026-12-27,2026-12-27T14:39:14
 absher-ksa-sa.com,absher-ksa-sa.com,Absher,phishdb,2026-12-27,2026-12-27T23:57:08,no,2026-12-21,2026-12-21T20:03:19,yes,failed_poll,147.9,http://absher-ksa-sa.com/abshar.sa/portal/form1.html
 activacion.vodafone-was.es,vodafone-was.es,Vodafone,phishdb,2026-12-27,2026-12-27T23:57:08,no,2026-12-21,2026-12-21T20:03:19,yes,failed_poll,147.9,http://activacion.vodafone-was.es/index.php
 ae-emir-atespost.pw,ae-emir-atespost.pw,Emirates Post,phishdb,2026-12-27,2026-12-27T23:57:08,no,2026-12-21,2026-12-21T20:03:19,yes,failed_poll,147.9,http://ae-emir-atespost.pw
+aramex.track-el.com,track-el.com,Aramex,openphish,2026-12-28,2026-12-28T13:12:49,no,2026-12-27,2026-12-27T23:57:07,yes,missed_poll,13.3,https://aramex.track-el.com/
+aramex.deliverystatus-au.com,deliverystatus-au.com,Aramex,openphish,2026-12-28,2026-12-28T13:12:49,no,2026-12-27,2026-12-27T23:57:07,yes,missed_poll,13.3,https://aramex.deliverystatus-au.com/
+aramex.consignment-track.com,consignment-track.com,Aramex,openphish,2026-12-28,2026-12-28T13:12:49,no,2026-12-27,2026-12-27T23:57:07,yes,missed_poll,13.3,https://aramex.consignment-track.com/
