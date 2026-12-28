@@ -1,45 +1,45 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 56,
-   "median": 6.4,
-   "p90": 11.600000000000001,
+   "n": 57,
+   "median": 6.3,
+   "p90": 11.56,
    "max": 23.9,
    "over_9h": 13
   },
   "phishdb": {
-   "n": 35,
+   "n": 36,
    "median": 6.3,
-   "p90": 12.700000000000003,
+   "p90": 12.55,
    "max": 147.9,
    "over_9h": 10
   }
  },
- "run_interval_hours": 6.35,
- "runs_full": 12,
- "last_run_at": "2026-12-28T12:31:58",
+ "run_interval_hours": 6.3,
+ "runs_full": 13,
+ "last_run_at": "2026-12-28T13:13:42",
  "updated": "2026-12-28",
- "last_finished_utc": "2026-12-28T13:12:56+00:00",
+ "last_finished_utc": "2026-12-28T13:52:39+00:00",
  "study_start": "2026-12-12",
- "runs": 57,
+ "runs": 58,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 15,
  "new_this_week": 3,
  "priority": {
-  "Medium": 6,
-  "Low": 5,
+  "Low": 6,
+  "Medium": 5,
   "High": 4
  },
  "dns_status": {
-  "live": 6,
-  "no-dns": 5,
+  "no-dns": 6,
+  "live": 5,
   "parked": 2,
   "default-dns": 2
  },
- "active_now": 6,
+ "active_now": 5,
  "listed": 0,
  "became_live": 0,
- "went_inactive": 2,
+ "went_inactive": 3,
  "match_types": {
   "name": 14,
   "typo": 1
@@ -57,11 +57,11 @@
    "brand": "Aramex",
    "sector": "Post & delivery",
    "finds": 7,
-   "active": 2,
+   "active": 1,
    "Listed": 0,
    "High": 0,
-   "Medium": 4,
-   "Low": 3
+   "Medium": 3,
+   "Low": 4
   },
   {
    "brand": "InstaPay",
@@ -168,11 +168,11 @@
     "Talabat"
    ],
    "finds": 7,
-   "active": 2,
+   "active": 1,
    "Listed": 0,
    "High": 0,
-   "Medium": 4,
-   "Low": 3
+   "Medium": 3,
+   "Low": 4
   },
   {
    "sector": "Government services",
@@ -312,24 +312,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-24",
-   "run_at": "2026-12-24T23:16:44",
-   "mode": "light",
-   "finished_utc": "2026-12-24T23:55:44+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "17",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "10",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "no",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 23 of 40 searches failed | Phishing.Database not available (HTTP 404)"
-  },
   {
    "date": "2026-12-25",
    "run_at": "2026-12-25T11:08:42",
@@ -563,12 +545,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 12 of 40 searches failed (1 skipped, time limit)"
+  },
+  {
+   "date": "2026-12-28",
+   "run_at": "2026-12-28T13:13:42",
+   "mode": "full",
+   "finished_utc": "2026-12-28T13:52:39+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "31",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "17",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "started 8.9 h after its scheduled time | certificate logs: 9 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "28/40",
+  "certificate searches": "31/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
