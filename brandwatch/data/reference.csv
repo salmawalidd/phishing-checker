@@ -323,3 +323,4 @@ ae-emir-atespost.pw,ae-emir-atespost.pw,Emirates Post,phishdb,2026-12-27,2026-12
 aramex.track-el.com,track-el.com,Aramex,openphish,2026-12-28,2026-12-28T13:12:49,no,2026-12-27,2026-12-27T23:57:07,yes,missed_poll,13.3,https://aramex.track-el.com/
 aramex.deliverystatus-au.com,deliverystatus-au.com,Aramex,openphish,2026-12-28,2026-12-28T13:12:49,no,2026-12-27,2026-12-27T23:57:07,yes,missed_poll,13.3,https://aramex.deliverystatus-au.com/
 aramex.consignment-track.com,consignment-track.com,Aramex,openphish,2026-12-28,2026-12-28T13:12:49,no,2026-12-27,2026-12-27T23:57:07,yes,missed_poll,13.3,https://aramex.consignment-track.com/
+aramex.deliverystatus-qt.com,deliverystatus-qt.com,Aramex,openphish,2026-12-29,2026-12-29T01:17:03,no,2026-12-28,2026-12-28T23:42:15,no,,1.6,https://aramex.deliverystatus-qt.com/

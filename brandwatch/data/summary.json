@@ -1,27 +1,27 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 58,
-   "median": 6.4,
-   "p90": 11.520000000000001,
+   "n": 59,
+   "median": 6.3,
+   "p90": 11.480000000000002,
    "max": 23.9,
    "over_9h": 14
   },
   "phishdb": {
-   "n": 37,
+   "n": 38,
    "median": 6.3,
-   "p90": 12.399999999999999,
+   "p90": 12.250000000000007,
    "max": 147.9,
    "over_9h": 11
   }
  },
- "run_interval_hours": 6.35,
+ "run_interval_hours": 6.3,
  "runs_full": 13,
- "last_run_at": "2026-12-28T23:01:51",
- "updated": "2026-12-28",
- "last_finished_utc": "2026-12-28T23:42:22+00:00",
+ "last_run_at": "2026-12-29T00:37:59",
+ "updated": "2026-12-29",
+ "last_finished_utc": "2026-12-29T01:17:11+00:00",
  "study_start": "2026-12-12",
- "runs": 59,
+ "runs": 60,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 15,
  "new_this_week": 3,
@@ -245,8 +245,8 @@
  },
  "coverage": {
   "unit": "reference entry = host + brand",
-  "listed_fakes": 63,
-  "evaluable": 63,
+  "listed_fakes": 64,
+  "evaluable": 64,
   "covered": 0,
   "uncertain": 0,
   "share": 0.0,
@@ -255,7 +255,7 @@
    0.057
   ],
   "exact_host_covered": 0,
-  "exact_host_evaluable": 63,
+  "exact_host_evaluable": 64,
   "exact_host_share": 0.0,
   "fake_domains": 3,
   "fake_domains_covered": 0,
@@ -267,13 +267,13 @@
   "date_only_excluded": 0,
   "already_in_other_baseline": 0,
   "misses": {
-   "brand only inside someone else's site (hacked site or free hosting)": 60,
+   "brand only inside someone else's site (hacked site or free hosting)": 61,
    "country ending (.eg, .sa, .ae …) – not in the free new-domain list": 2,
    "registered before the study, or not in either channel": 1
   },
   "by_feed": {
    "openphish": {
-    "n": 60,
+    "n": 61,
     "covered": 0,
     "uncertain": 0,
     "share": 0.0
@@ -291,7 +291,7 @@
     "covered": 0
    },
    "Aramex": {
-    "n": 60,
+    "n": 61,
     "covered": 0
    },
    "Emirates Post": {
@@ -312,24 +312,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-25",
-   "run_at": "2026-12-25T11:48:32",
-   "mode": "full",
-   "finished_utc": "2026-12-25T12:27:29+00:00",
-   "nrd_ok": "yes",
-   "ct_ok": "25",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "17",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "no",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "started 7.5 h after its scheduled time | certificate logs: 15 of 40 searches failed | Phishing.Database not available (HTTP 404)"
-  },
   {
    "date": "2026-12-25",
    "run_at": "2026-12-25T17:57:34",
@@ -563,12 +545,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 11 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-29",
+   "run_at": "2026-12-29T00:37:59",
+   "mode": "light",
+   "finished_utc": "2026-12-29T01:17:11+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "27",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "15",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "started 8.3 h after its scheduled time | certificate logs: 13 of 40 searches failed"
   }
  ],
  "sources_last_run": {
   "new-domain list": "not run",
   "certificate logs": "partial",
-  "certificate searches": "29/40",
+  "certificate searches": "27/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
