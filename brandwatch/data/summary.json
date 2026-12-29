@@ -1,51 +1,51 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 59,
+   "n": 60,
    "median": 6.3,
-   "p90": 11.480000000000002,
+   "p90": 11.440000000000001,
    "max": 23.9,
    "over_9h": 14
   },
   "phishdb": {
-   "n": 38,
+   "n": 39,
    "median": 6.3,
-   "p90": 12.250000000000007,
+   "p90": 12.100000000000005,
    "max": 147.9,
    "over_9h": 11
   }
  },
- "run_interval_hours": 6.3,
- "runs_full": 13,
- "last_run_at": "2026-12-29T00:37:59",
+ "run_interval_hours": 6.25,
+ "runs_full": 14,
+ "last_run_at": "2026-12-29T05:00:00",
  "updated": "2026-12-29",
- "last_finished_utc": "2026-12-29T01:17:11+00:00",
+ "last_finished_utc": "2026-12-29T05:39:26+00:00",
  "study_start": "2026-12-12",
- "runs": 60,
+ "runs": 61,
  "rules_version": "bw-3.7 (2026-12-13)",
- "finds": 15,
- "new_this_week": 3,
+ "finds": 16,
+ "new_this_week": 4,
  "priority": {
   "Low": 6,
-  "Medium": 5,
+  "Medium": 6,
   "High": 4
  },
  "dns_status": {
+  "live": 6,
   "no-dns": 6,
-  "live": 5,
   "parked": 2,
   "default-dns": 2
  },
- "active_now": 5,
+ "active_now": 6,
  "listed": 0,
  "became_live": 0,
  "went_inactive": 3,
  "match_types": {
-  "name": 14,
+  "name": 15,
   "typo": 1
  },
  "channels": {
-  "new_domain_list_only": 15,
+  "new_domain_list_only": 16,
   "certificate_logs_only": 0,
   "both": 0,
   "unknown": 0,
@@ -101,6 +101,16 @@
    "Listed": 0,
    "High": 1,
    "Medium": 0,
+   "Low": 0
+  },
+  {
+   "brand": "Talabat",
+   "sector": "Delivery",
+   "finds": 1,
+   "active": 1,
+   "Listed": 0,
+   "High": 0,
+   "Medium": 1,
    "Low": 0
   },
   {
@@ -167,11 +177,11 @@
     "Saudi Post (SPL)",
     "Talabat"
    ],
-   "finds": 7,
-   "active": 1,
+   "finds": 8,
+   "active": 2,
    "Listed": 0,
    "High": 0,
-   "Medium": 3,
+   "Medium": 4,
    "Low": 4
   },
   {
@@ -312,24 +322,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-25",
-   "run_at": "2026-12-25T17:57:34",
-   "mode": "light",
-   "finished_utc": "2026-12-25T18:36:29+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "30",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "15",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "no",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 10 of 40 searches failed | Phishing.Database not available (HTTP 404)"
-  },
   {
    "date": "2026-12-25",
    "run_at": "2026-12-25T23:14:07",
@@ -563,12 +555,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "started 8.3 h after its scheduled time | certificate logs: 13 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-29",
+   "run_at": "2026-12-29T05:00:00",
+   "mode": "full",
+   "finished_utc": "2026-12-29T05:39:26+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "29",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "17",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 11 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "27/40",
+  "certificate searches": "29/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
