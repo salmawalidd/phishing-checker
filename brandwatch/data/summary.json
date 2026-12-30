@@ -1,51 +1,51 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 63,
-   "median": 6.3,
+   "n": 64,
+   "median": 6.4,
    "p90": 11.4,
    "max": 23.9,
    "over_9h": 14
   },
   "phishdb": {
-   "n": 42,
+   "n": 43,
    "median": 6.3,
-   "p90": 11.74,
+   "p90": 11.680000000000003,
    "max": 147.9,
    "over_9h": 11
   }
  },
- "run_interval_hours": 6.3,
- "runs_full": 14,
- "last_run_at": "2026-12-30T02:17:37",
+ "run_interval_hours": 6.35,
+ "runs_full": 15,
+ "last_run_at": "2026-12-30T09:55:55",
  "updated": "2026-12-30",
- "last_finished_utc": "2026-12-30T02:57:15+00:00",
+ "last_finished_utc": "2026-12-30T10:34:24+00:00",
  "study_start": "2026-12-12",
- "runs": 64,
+ "runs": 65,
  "rules_version": "bw-3.7 (2026-12-13)",
- "finds": 16,
- "new_this_week": 4,
+ "finds": 17,
+ "new_this_week": 5,
  "priority": {
-  "Low": 6,
-  "Medium": 6,
+  "Low": 8,
+  "Medium": 5,
   "High": 4
  },
  "dns_status": {
-  "live": 6,
-  "no-dns": 6,
+  "no-dns": 8,
+  "live": 5,
   "parked": 2,
   "default-dns": 2
  },
- "active_now": 6,
+ "active_now": 5,
  "listed": 0,
  "became_live": 0,
- "went_inactive": 3,
+ "went_inactive": 5,
  "match_types": {
-  "name": 15,
+  "name": 16,
   "typo": 1
  },
  "channels": {
-  "new_domain_list_only": 16,
+  "new_domain_list_only": 17,
   "certificate_logs_only": 0,
   "both": 0,
   "unknown": 0,
@@ -57,11 +57,21 @@
    "brand": "Aramex",
    "sector": "Post & delivery",
    "finds": 7,
-   "active": 1,
+   "active": 0,
    "Listed": 0,
    "High": 0,
-   "Medium": 3,
-   "Low": 4
+   "Medium": 2,
+   "Low": 5
+  },
+  {
+   "brand": "Al Rajhi Bank",
+   "sector": "Bank",
+   "finds": 3,
+   "active": 2,
+   "Listed": 0,
+   "High": 2,
+   "Medium": 0,
+   "Low": 1
   },
   {
    "brand": "InstaPay",
@@ -72,16 +82,6 @@
    "High": 0,
    "Medium": 1,
    "Low": 2
-  },
-  {
-   "brand": "Al Rajhi Bank",
-   "sector": "Bank",
-   "finds": 2,
-   "active": 2,
-   "Listed": 0,
-   "High": 2,
-   "Medium": 0,
-   "Low": 0
   },
   {
    "brand": "Etisalat / e&",
@@ -134,12 +134,12 @@
     "Emirates NBD",
     "Mashreq"
    ],
-   "finds": 2,
+   "finds": 3,
    "active": 2,
    "Listed": 0,
    "High": 2,
    "Medium": 0,
-   "Low": 0
+   "Low": 1
   },
   {
    "sector": "Payments",
@@ -178,11 +178,11 @@
     "Talabat"
    ],
    "finds": 8,
-   "active": 2,
+   "active": 1,
    "Listed": 0,
    "High": 0,
-   "Medium": 4,
-   "Low": 4
+   "Medium": 3,
+   "Low": 5
   },
   {
    "sector": "Government services",
@@ -322,24 +322,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-26",
-   "run_at": "2026-12-26T16:41:10",
-   "mode": "light",
-   "finished_utc": "2026-12-26T17:20:32+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "26",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "17",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "no",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 14 of 40 searches failed | Phishing.Database not available (HTTP 404)"
-  },
   {
    "date": "2026-12-27",
    "run_at": "2026-12-27T00:07:56",
@@ -573,12 +555,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "certificate logs: 8 of 40 searches failed"
+  },
+  {
+   "date": "2026-12-30",
+   "run_at": "2026-12-30T09:55:55",
+   "mode": "full",
+   "finished_utc": "2026-12-30T10:34:24+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "35",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "19",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 5 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
+  "new-domain list": "full",
   "certificate logs": "partial",
-  "certificate searches": "32/40",
+  "certificate searches": "35/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
