@@ -1,27 +1,27 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 73,
+   "n": 74,
    "median": 6.3,
-   "p90": 11.36,
+   "p90": 11.34,
    "max": 23.9,
    "over_9h": 15
   },
   "phishdb": {
-   "n": 52,
+   "n": 53,
    "median": 6.3,
-   "p90": 11.18,
+   "p90": 11.16,
    "max": 147.9,
    "over_9h": 12
   }
  },
- "run_interval_hours": 6.3,
+ "run_interval_hours": 6.25,
  "runs_full": 17,
- "last_run_at": "2027-01-01T18:17:28",
+ "last_run_at": "2027-01-01T18:35:19",
  "updated": "2027-01-01",
- "last_finished_utc": "2027-01-01T18:34:40+00:00",
+ "last_finished_utc": "2027-01-01T18:58:53+00:00",
  "study_start": "2026-12-12",
- "runs": 74,
+ "runs": 75,
  "rules_version": "bw-3.7 (2026-12-13)",
  "finds": 20,
  "new_this_week": 5,
@@ -360,24 +360,6 @@
  "health": [
   {
    "date": "2026-12-29",
-   "run_at": "2026-12-29T05:00:00",
-   "mode": "full",
-   "finished_utc": "2026-12-29T05:39:26+00:00",
-   "nrd_ok": "yes",
-   "ct_ok": "29",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "17",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 11 of 40 searches failed"
-  },
-  {
-   "date": "2026-12-29",
    "run_at": "2026-12-29T14:00:10",
    "mode": "light",
    "finished_utc": "2026-12-29T14:38:41+00:00",
@@ -609,6 +591,24 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": "started 8.0 h after its scheduled time | certificate logs: 1 of 40 searches failed"
+  },
+  {
+   "date": "2027-01-01",
+   "run_at": "2027-01-01T18:35:19",
+   "mode": "light",
+   "finished_utc": "2027-01-01T18:58:53+00:00",
+   "nrd_ok": "not run",
+   "ct_ok": "39",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "21",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 1 of 40 searches failed"
   }
  ],
  "sources_last_run": {
