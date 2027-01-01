@@ -331,3 +331,7 @@ aramex.deliverystatus-qo.com,deliverystatus-qo.com,Aramex,openphish,2026-12-30,2
 aramex.deliverystatus-qs.com,deliverystatus-qs.com,Aramex,openphish,2026-12-30,2026-12-30T18:23:40,no,2026-12-30,2026-12-30T10:34:19,no,,7.8,https://aramex.deliverystatus-qs.com/
 aramex.deliverystatus-qa.com,deliverystatus-qa.com,Aramex,openphish,2026-12-30,2026-12-30T18:23:40,no,2026-12-30,2026-12-30T10:34:19,no,,7.8,https://aramex.deliverystatus-qa.com/
 aramex.deliverystatus-qf.com,deliverystatus-qf.com,Aramex,openphish,2026-12-31,2026-12-31T16:26:04,no,2026-12-31,2026-12-31T08:07:48,no,,8.3,https://aramex.deliverystatus-qf.com/
+aramex.portal-qe.com,portal-qe.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.portal-qe.com/
+aramex.deliverystatus-qh.com,deliverystatus-qh.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.deliverystatus-qh.com/
+aramex.deliverystatus-qd.com,deliverystatus-qd.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.deliverystatus-qd.com/
+aramex.deliverystatus-qg.com,deliverystatus-qg.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.deliverystatus-qg.com/
