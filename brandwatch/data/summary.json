@@ -1,51 +1,52 @@
 {
  "feed_poll_gaps": {
   "openphish": {
-   "n": 75,
+   "n": 76,
    "median": 6.3,
-   "p90": 11.320000000000002,
+   "p90": 11.3,
    "max": 23.9,
    "over_9h": 15
   },
   "phishdb": {
-   "n": 54,
-   "median": 6.15,
-   "p90": 11.14,
+   "n": 55,
+   "median": 6.3,
+   "p90": 11.12,
    "max": 147.9,
    "over_9h": 12
   }
  },
- "run_interval_hours": 6.2,
- "runs_full": 17,
- "last_run_at": "2027-01-02T00:15:03",
+ "run_interval_hours": 6.25,
+ "runs_full": 18,
+ "last_run_at": "2027-01-02T07:13:43",
  "updated": "2027-01-02",
- "last_finished_utc": "2027-01-02T00:35:20+00:00",
+ "last_finished_utc": "2027-01-02T07:36:46+00:00",
  "study_start": "2026-12-12",
- "runs": 76,
+ "runs": 77,
  "rules_version": "bw-3.7 (2026-12-13)",
- "finds": 20,
- "new_this_week": 5,
+ "finds": 21,
+ "new_this_week": 6,
  "priority": {
   "Low": 8,
   "Medium": 7,
-  "High": 5
+  "High": 5,
+  "Listed": 1
  },
  "dns_status": {
+  "live": 8,
   "no-dns": 8,
-  "live": 7,
   "default-dns": 3,
   "parked": 2
  },
- "active_now": 7,
- "listed": 0,
+ "active_now": 8,
+ "listed": 1,
  "became_live": 0,
  "went_inactive": 5,
  "match_types": {
-  "name": 19,
+  "name": 20,
   "typo": 1
  },
  "channels": {
-  "new_domain_list_only": 20,
+  "new_domain_list_only": 21,
   "certificate_logs_only": 0,
   "both": 0,
   "unknown": 0,
@@ -56,9 +57,9 @@
   {
    "brand": "Aramex",
    "sector": "Post & delivery",
-   "finds": 8,
-   "active": 1,
-   "Listed": 0,
+   "finds": 9,
+   "active": 2,
+   "Listed": 1,
    "High": 0,
    "Medium": 3,
    "Low": 5
@@ -197,9 +198,9 @@
     "Saudi Post (SPL)",
     "Talabat"
    ],
-   "finds": 9,
-   "active": 2,
-   "Listed": 0,
+   "finds": 10,
+   "active": 3,
+   "Listed": 1,
    "High": 0,
    "Medium": 4,
    "Low": 5
@@ -283,7 +284,7 @@
   "mean_hours_ahead": null,
   "all_lead_hours": [],
   "google": {
-   "listed_at_detection": 0,
+   "listed_at_detection": 1,
    "listed_later": 0,
    "not_checked_at_detection": 0,
    "median_hours_later": null
@@ -358,24 +359,6 @@
   "reviewed": 0
  },
  "health": [
-  {
-   "date": "2026-12-29",
-   "run_at": "2026-12-29T21:37:00",
-   "mode": "light",
-   "finished_utc": "2026-12-29T22:17:15+00:00",
-   "nrd_ok": "not run",
-   "ct_ok": "24",
-   "ct_searches": "40",
-   "ct_status": "partial",
-   "ct_arabic_ok": "14",
-   "ct_arabic_searches": "21",
-   "openphish_ok": "yes",
-   "phishdb_ok": "yes",
-   "google_ok": "yes",
-   "google_status": "full",
-   "dns_errors": "0",
-   "notes": "certificate logs: 16 of 40 searches failed (1 skipped, time limit)"
-  },
   {
    "date": "2026-12-30",
    "run_at": "2026-12-30T02:17:37",
@@ -609,12 +592,30 @@
    "google_status": "full",
    "dns_errors": "0",
    "notes": ""
+  },
+  {
+   "date": "2027-01-02",
+   "run_at": "2027-01-02T07:13:43",
+   "mode": "full",
+   "finished_utc": "2027-01-02T07:36:46+00:00",
+   "nrd_ok": "yes",
+   "ct_ok": "39",
+   "ct_searches": "40",
+   "ct_status": "partial",
+   "ct_arabic_ok": "21",
+   "ct_arabic_searches": "21",
+   "openphish_ok": "yes",
+   "phishdb_ok": "yes",
+   "google_ok": "yes",
+   "google_status": "full",
+   "dns_errors": "0",
+   "notes": "certificate logs: 1 of 40 searches failed"
   }
  ],
  "sources_last_run": {
-  "new-domain list": "not run",
-  "certificate logs": "full",
-  "certificate searches": "40/40",
+  "new-domain list": "full",
+  "certificate logs": "partial",
+  "certificate searches": "39/40",
   "OpenPhish": "full",
   "Phishing.Database": "full",
   "Google Safe Browsing": "full"
