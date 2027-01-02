@@ -335,3 +335,5 @@ aramex.portal-qe.com,portal-qe.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:
 aramex.deliverystatus-qh.com,deliverystatus-qh.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.deliverystatus-qh.com/
 aramex.deliverystatus-qd.com,deliverystatus-qd.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.deliverystatus-qd.com/
 aramex.deliverystatus-qg.com,deliverystatus-qg.com,Aramex,openphish,2027-01-01,2027-01-01T13:11:33,no,2027-01-01,2027-01-01T02:30:32,yes,missed_poll,10.7,https://aramex.deliverystatus-qg.com/
+aramex.deliverystatus-qp.com,deliverystatus-qp.com,Aramex,openphish,2027-01-02,2027-01-02T00:35:13,no,2027-01-01,2027-01-01T18:58:46,no,,5.6,https://aramex.deliverystatus-qp.com/
+aramex.portal-qw.com,portal-qw.com,Aramex,openphish,2027-01-02,2027-01-02T00:35:13,no,2027-01-01,2027-01-01T18:58:46,no,,5.6,https://aramex.portal-qw.com/
